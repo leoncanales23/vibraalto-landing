@@ -1,8 +1,9 @@
 name: Deploy VibraAlto Landing
 
+# Desactivado: el sitio se publica en Cloudflare Pages (proyecto vibraalto-landing)
+# en cada push a main. El proyecto Firebase/GCP vibraaltoai-11f55 está suspendido.
+# Queda solo ejecución manual por si se recupera Firebase.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
