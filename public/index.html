@@ -15,7 +15,6 @@
 <link rel="manifest" href="/manifest.json">
 <title>VIBRAALTO — Eleva tu frecuencia</title>
 <link rel="preconnect" href="https://compute.vibraalto.cl" crossorigin>
-<link rel="preconnect" href="https://nerhia.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -1093,7 +1092,7 @@ footer {
 /* iframe area */
 .os-iframe-wrap {
   position: relative;
-  height: 560px;
+  height: 420px;
   overflow: hidden;
   background: #050510;
 }
@@ -1103,6 +1102,89 @@ footer {
   border: none;
   display: block;
 }
+
+/* Panel de acceso: nerhia.com no se deja incrustar (X-Frame-Options: DENY) */
+.os-launch {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  text-decoration: none;
+  color: rgba(255,255,255,0.85);
+  background: radial-gradient(ellipse at 50% 45%, rgba(0,217,255,0.10) 0%, rgba(5,5,16,0) 60%), #050510;
+  overflow: hidden;
+}
+.os-launch-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,217,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,217,255,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+.os-launch-pulse {
+  position: relative;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 0 0 rgba(0,217,255,0.5);
+  animation: osLaunchPulse 2.4s ease-out infinite;
+  margin-bottom: 8px;
+}
+@keyframes osLaunchPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0,217,255,0.45); }
+  100% { box-shadow: 0 0 0 28px rgba(0,217,255,0); }
+}
+.os-launch-host {
+  position: relative;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(0,217,255,0.6);
+}
+.os-launch-title {
+  position: relative;
+  font-size: clamp(22px, 3.2vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.os-launch-text {
+  position: relative;
+  max-width: 440px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.55);
+}
+.os-launch-btn {
+  position: relative;
+  margin-top: 10px;
+  padding: 12px 22px;
+  border: 1px solid rgba(0,217,255,0.45);
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #00d9ff;
+  background: rgba(0,217,255,0.06);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.os-launch:hover .os-launch-btn,
+.os-launch:focus-visible .os-launch-btn {
+  background: rgba(0,217,255,0.14);
+  border-color: #00d9ff;
+  transform: translateY(-1px);
+}
+.os-launch:focus-visible { outline: 2px solid #00d9ff; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .os-launch-pulse { animation: none; } }
 
 /* Gradient fade at bottom */
 .os-fade {
@@ -1155,7 +1237,7 @@ footer {
 }
 
 @media(max-width: 768px) {
-  .os-iframe-wrap { height: 400px; }
+  .os-iframe-wrap { height: 340px; }
   .nerhia-window-wrap { padding: 56px 16px; }
 }
 
@@ -4885,20 +4967,20 @@ html.deck-mode .va-chapters{ display:none; }
       <!-- Toolbar -->
       <div class="os-toolbar">
         <a class="os-tb-btn primary" href="https://nerhia.com" target="_blank" rel="noopener" data-i="nerhia_open">↗ Abrir en pantalla completa</a>
-        <span class="os-tb-btn" onclick="document.getElementById('nerhia-frame').src='https://nerhia.com'">↺ Recargar</span>
         <span class="os-tb-spacer"></span>
         <span class="os-status">NERHIA · <span id="nerhia-city-tag">BUIN · CHILE</span></span>
       </div>
 
       <!-- iframe -->
       <div class="os-iframe-wrap">
-        <iframe
-          id="nerhia-frame"
-          src="https://nerhia.com"
-          title="NERHIA Urban Intelligence"
-          allow="fullscreen"
-          loading="lazy"
-        ></iframe>
+        <a class="os-launch" href="https://nerhia.com" target="_blank" rel="noopener" aria-label="Abrir NERHIA Urban Intelligence en nerhia.com">
+          <span class="os-launch-grid" aria-hidden="true"></span>
+          <span class="os-launch-pulse" aria-hidden="true"></span>
+          <span class="os-launch-host">nerhia.com</span>
+          <span class="os-launch-title">NERHIA · Urban Intelligence</span>
+          <span class="os-launch-text" data-i="nerhia_launch">NERHIA corre en su propio dominio. Ábrelo para ver las señales de la ciudad en vivo.</span>
+          <span class="os-launch-btn" data-i="nerhia_open">↗ Abrir en pantalla completa</span>
+        </a>
         <div class="os-scanlines"></div>
         <div class="os-fade"></div>
       </div>
@@ -5510,21 +5592,21 @@ html.deck-mode .va-chapters{ display:none; }
 
       <!-- Toolbar -->
       <div class="os-toolbar">
-        <a class="os-tb-btn primary" href="https://nerhia.com/twin.html" target="_blank" rel="noopener" data-i="twin_open">↗ Abrir en pantalla completa</a>
-        <span class="os-tb-btn" onclick="document.getElementById('twin-frame').src='https://nerhia.com/twin.html'">↺ Recargar</span>
+        <a class="os-tb-btn primary" href="https://nerhia.com/twin" target="_blank" rel="noopener" data-i="twin_open">↗ Abrir en pantalla completa</a>
         <span class="os-tb-spacer"></span>
         <span class="os-status">DIGITAL TWIN · <span>NERHIA v2</span></span>
       </div>
 
       <!-- iframe -->
-      <div class="os-iframe-wrap" style="height:620px">
-        <iframe
-          id="twin-frame"
-          src="https://nerhia.com/twin.html"
-          title="NERHIA Digital Twin"
-          allow="fullscreen"
-          loading="lazy"
-        ></iframe>
+      <div class="os-iframe-wrap">
+        <a class="os-launch" href="https://nerhia.com/twin" target="_blank" rel="noopener" aria-label="Abrir el Digital Twin de NERHIA en nerhia.com">
+          <span class="os-launch-grid" aria-hidden="true"></span>
+          <span class="os-launch-pulse" aria-hidden="true"></span>
+          <span class="os-launch-host">nerhia.com/twin</span>
+          <span class="os-launch-title">NERHIA · Digital Twin</span>
+          <span class="os-launch-text" data-i="twin_launch">El gemelo digital se abre en nerhia.com, a pantalla completa.</span>
+          <span class="os-launch-btn" data-i="twin_open">↗ Abrir en pantalla completa</span>
+        </a>
         <div class="os-scanlines"></div>
         <div class="os-fade"></div>
       </div>
@@ -5630,12 +5712,14 @@ const T = {
     nerhia_h2:'El sistema que escucha <em>las ciudades.</em>',
     nerhia_sub:'Esto no es una demo. Es NERHIA corriendo en vivo — señales reales, ciudades reales, inteligencia activa ahora mismo.',
     nerhia_open:'↗ Abrir en pantalla completa',
+    nerhia_launch:'NERHIA corre en su propio dominio. Ábrelo para ver las señales de la ciudad en vivo.',
     nav_nerhia:'Ingresar a la inteligencia',
     footer_loc:'hecho desde el sur',
     lab_tag:'NERHIA Lab · Gemelo Digital · Simulación urbana',
     lab_h2:'El sistema que <em>escucha</em> las ciudades.',
     lab_sub:'NERHIA procesa señales en tiempo real — gemelo digital vivo, zonas, congestión y métricas de cada ciudad de la red global.',
     twin_open:'↗ Abrir en pantalla completa',
+    twin_launch:'El gemelo digital se abre en nerhia.com, a pantalla completa.',
   },
   en:{
     eyebrow:'Vibraalto Lab · Experimental Systems · EST 2025',
@@ -5689,12 +5773,14 @@ const T = {
     nerhia_h2:'The system that listens to <em>cities.</em>',
     nerhia_sub:'This is not a demo. NERHIA is running live — real signals, real cities, active intelligence right now.',
     nerhia_open:'↗ Open fullscreen',
+    nerhia_launch:'NERHIA runs on its own domain. Open it to see the city signals live.',
     nav_nerhia:'Enter the intelligence',
     footer_loc:'made from the south',
     lab_tag:'NERHIA Lab · Digital Twin · Urban simulation',
     lab_h2:'The system that <em>listens</em> to cities.',
     lab_sub:'NERHIA processes real-time signals — live digital twin, zones, congestion and metrics for every city in the global network.',
     twin_open:'↗ Open fullscreen',
+    twin_launch:'The digital twin opens on nerhia.com, fullscreen.',
   },
   zh:{
     eyebrow:'Vibraalto Lab · 实验系统 · EST 2025',
@@ -5748,12 +5834,14 @@ const T = {
     nerhia_h2:'聆听<em>城市</em>的系统。',
     nerhia_sub:'这不是演示。NERHIA正在实时运行——真实信号，真实城市，现在就活跃着。',
     nerhia_open:'↗ 全屏打开',
+    nerhia_launch:'NERHIA 运行在自己的域名上。打开它，实时查看城市信号。',
     nav_nerhia:'进入智能系统',
     footer_loc:'从南方制作',
     lab_tag:'NERHIA Lab · 数字孪生 · 城市模拟',
     lab_h2:'<em>聆听</em>城市的系统。',
     lab_sub:'NERHIA实时处理信号——实时数字孪生、区域、拥堵和全球城市网络的指标。',
     twin_open:'↗ 全屏打开',
+    twin_launch:'数字孪生在 nerhia.com 上全屏打开。',
   }
 };
 
