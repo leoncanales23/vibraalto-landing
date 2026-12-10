@@ -1,3 +1,5 @@
 # Cloudflare Pages — equivalente a "redirects" de firebase.json
 /hub    https://hub.vibraalto.cl/  302
 /hub/*  https://hub.vibraalto.cl/  302
+/nerhia    https://nerhia.com/  302
+/nerhia/*  https://nerhia.com/:splat  302
