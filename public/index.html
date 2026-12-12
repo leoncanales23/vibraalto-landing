@@ -1102,6 +1102,8 @@ footer {
   display: block;
 }
 
+/* NERHIA en vivo: página real de nerhia.com (permite frame-ancestors vibraalto.cl) */
+.os-iframe-wrap--nerhia { height: 640px; }
 /* Panel de acceso: nerhia.com no se deja incrustar (X-Frame-Options: DENY) */
 .os-launch {
   position: absolute;
@@ -1237,6 +1239,7 @@ footer {
 
 @media(max-width: 768px) {
   .os-iframe-wrap { height: 340px; }
+  .os-iframe-wrap--nerhia { height: 560px; }
   .nerhia-window-wrap { padding: 56px 16px; }
 }
 
@@ -3912,7 +3915,6 @@ html.deck-mode .va-chapters{ display:none; }
 
     <div class="cta-row">
       <a class="btn btn-primary" href="#mempalace"><span data-i="btn_mempalace">Conoce MemPalace</span> →</a>
-      <a class="btn btn-secondary" href="#demos"><span data-i="btn_demos">Demo Gratis 3D</span></a>
     </div>
     <div class="cta-row">
       <a class="btn btn-wa" href="https://wa.me/56971747072" target="_blank" rel="noopener">
@@ -4972,15 +4974,14 @@ html.deck-mode .va-chapters{ display:none; }
       </div>
 
       <!-- iframe -->
-      <div class="os-iframe-wrap">
-        <a class="os-launch" href="https://nerhia.com" target="_blank" rel="noopener" aria-label="Abrir NERHIA Urban Intelligence en nerhia.com">
-          <span class="os-launch-grid" aria-hidden="true"></span>
-          <span class="os-launch-pulse" aria-hidden="true"></span>
-          <span class="os-launch-host">nerhia.com</span>
-          <span class="os-launch-title">NERHIA · Urban Intelligence</span>
-          <span class="os-launch-text" data-i="nerhia_launch">NERHIA corre en su propio dominio. Ábrelo para ver las señales de la ciudad en vivo.</span>
-          <span class="os-launch-btn" data-i="nerhia_open">↗ Abrir en pantalla completa</span>
-        </a>
+      <div class="os-iframe-wrap os-iframe-wrap--nerhia">
+        <iframe
+          class="os-nerhia-frame"
+          src="https://nerhia.com/"
+          title="NERHIA Urban Intelligence"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
         <div class="os-scanlines"></div>
         <div class="os-fade"></div>
       </div>
@@ -5119,31 +5120,6 @@ html.deck-mode .va-chapters{ display:none; }
   </div>
 </section>
 
-<!-- DEMOS -->
-<section class="section" id="demos">
-  <div class="container">
-    <div class="demos-intro">
-      <div class="section-eyebrow" style="justify-content:center" data-i="demos_tag">Demo gratuita · Sin registro</div>
-      <h2 class="section-h2" data-i="demos_h2">Toca la tecnología. Gratis.</h2>
-      <p class="section-sub" style="margin:12px auto 0" data-i="demos_sub">Demo en vivo. Sin cuenta, sin costo, sin límites.</p>
-    </div>
-    <div class="demos-grid" style="grid-template-columns:1fr;max-width:820px;margin:0 auto">
-      <div class="demo-card">
-        <div class="demo-header">
-          <div>
-            <div class="demo-title" data-i="demo1_title">⚗️ Laboratorio 3D · Fabricación</div>
-            <div class="demo-desc" data-i="demo1_desc">Diseño · Visor holográfico · Export STL · Cola de impresión</div>
-          </div>
-          <span class="demo-badge badge-live">LIVE</span>
-        </div>
-        <div class="demo-frame-wrap">
-          <iframe id="frame-lab" src="https://3d.vibraalto.cl/fabricacion-3d" title="Laboratorio 3D VibraAlto" allow="fullscreen" loading="lazy"></iframe>
-          <a class="demo-overlay-btn" href="https://3d.vibraalto.cl/fabricacion-3d" target="_blank" rel="noopener noreferrer" data-i="demo_full">↗ Pantalla completa</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- MEMPALACE -->
 <section class="section" id="mempalace">
@@ -5563,78 +5539,6 @@ html.deck-mode .va-chapters{ display:none; }
   </div>
 </section>
 
-<!-- ════ DIGITAL TWIN ════ -->
-<section class="nerhia-window-section" id="lab">
-  <div class="nerhia-window-wrap">
-
-    <div class="nerhia-window-header">
-      <div class="section-eyebrow" data-i="lab_tag">NERHIA Lab · Gemelo Digital · Simulación urbana</div>
-      <h2 data-i="lab_h2">El sistema que <em>escucha</em> las ciudades.</h2>
-      <p data-i="lab_sub">NERHIA procesa señales en tiempo real — gemelo digital vivo, zonas, congestión y métricas de cada ciudad de la red global.</p>
-    </div>
-
-    <!-- OS Window — Digital Twin -->
-    <div class="os-window">
-
-      <!-- Title bar -->
-      <div class="os-titlebar">
-        <div class="os-dots">
-          <span class="os-dot red"></span>
-          <span class="os-dot yellow"></span>
-          <span class="os-dot green"></span>
-        </div>
-        <span class="os-sep"></span>
-        <span class="os-path">vibraalto.cl / nerhia / <span>twin</span></span>
-        <div style="margin-left:auto">
-          <span class="os-live-badge"><span class="os-live-dot"></span>SIMULANDO</span>
-        </div>
-      </div>
-
-      <!-- Toolbar -->
-      <div class="os-toolbar">
-        <a class="os-tb-btn primary" href="https://nerhia.com/twin" target="_blank" rel="noopener" data-i="twin_open">↗ Abrir en pantalla completa</a>
-        <span class="os-tb-spacer"></span>
-        <span class="os-status">DIGITAL TWIN · <span>NERHIA v2</span></span>
-      </div>
-
-      <!-- iframe -->
-      <div class="os-iframe-wrap">
-        <a class="os-launch" href="https://nerhia.com/twin" target="_blank" rel="noopener" aria-label="Abrir el Digital Twin de NERHIA en nerhia.com">
-          <span class="os-launch-grid" aria-hidden="true"></span>
-          <span class="os-launch-pulse" aria-hidden="true"></span>
-          <span class="os-launch-host">nerhia.com/twin</span>
-          <span class="os-launch-title">NERHIA · Digital Twin</span>
-          <span class="os-launch-text" data-i="twin_launch">El gemelo digital se abre en nerhia.com, a pantalla completa.</span>
-          <span class="os-launch-btn" data-i="twin_open">↗ Abrir en pantalla completa</span>
-        </a>
-        <div class="os-scanlines"></div>
-        <div class="os-fade"></div>
-      </div>
-
-      <!-- Bottom bar -->
-      <div class="os-bottombar">
-        <div class="os-bb-item"><span>●</span> TWIN ACTIVO</div>
-        <span class="os-bb-sep"></span>
-        <div class="os-bb-item">NERHIA · URBAN INTELLIGENCE</div>
-        <span class="os-bb-sep"></span>
-        <div class="os-bb-item">SIMULACIÓN <span>EN VIVO</span></div>
-        <div style="flex:1"></div>
-        <div class="os-bb-item">nerhia.com</div>
-      </div>
-
-    </div><!-- /os-window -->
-
-    <!-- Ecosystem nav strip -->
-    <div class="eco-strip">
-      <span class="eco-strip-label">ECOSISTEMA</span>
-      <a class="eco-strip-item" href="https://nerhia.com" target="_blank" rel="noopener noreferrer">NERHIA HOME</a>
-      <a class="eco-strip-item active" href="https://nerhia.com/twin.html" target="_blank" rel="noopener noreferrer">DIGITAL TWIN</a>
-      <a class="eco-strip-item" href="https://nerhia.com/lab.html" target="_blank" rel="noopener noreferrer">LAB</a>
-      <a class="eco-strip-item" href="https://nerhia.com" target="_blank" rel="noopener noreferrer">↗ NERHIA CORE</a>
-    </div>
-
-  </div>
-</section>
 
 
 
@@ -6035,7 +5939,7 @@ window.addEventListener("load", function ReactorScene(){
     window.vaRecalc=function(){
       Object.keys(inView).forEach(function(k){ window.vaVisible[k]=inView[k]&&slideShown(els[k]); });
     };
-    var sIds=['nerhia-live','protocol','demos','mempalace','experiments','kaldi','nexus-va','contact','lab'];
+    var sIds=['nerhia-live','protocol','mempalace','experiments','kaldi','nexus-va','contact'];
     var perfObs=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         // .hero tiene id="top": antes quedaba registrado como "top" y vaVisible.hero
@@ -7153,7 +7057,7 @@ atTick();
   // ═══ CHAPTER SIDEBAR — SCROLL TRACKING ═══
   document.addEventListener('DOMContentLoaded',function(){
     var chs=document.querySelectorAll('.ch');
-    var sectionIds=['hero','nerhia-live','protocol','manifesto','dmf-signal','demos','mempalace','experiments','kaldi','nexus-va','licencia-va','contact','lab'];
+    var sectionIds=['hero','nerhia-live','protocol','manifesto','dmf-signal','mempalace','experiments','kaldi','nexus-va','licencia-va','contact'];
 
     // Click → smooth scroll
     chs.forEach(function(ch){
@@ -7192,14 +7096,12 @@ atTick();
   <div class="ch" data-target="protocol"><span class="ch-label">III · Protocolo</span><span class="ch-dot"></span></div>
   <div class="ch" data-target="manifesto"><span class="ch-label">IV · Manifiesto</span><span class="ch-dot"></span></div>
   <div class="ch" data-target="dmf-signal"><span class="ch-label">V · DMF</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="demos"><span class="ch-label">VI · Demos</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="mempalace"><span class="ch-label">VII · MemPalace</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="experiments"><span class="ch-label">VIII · Lab</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="kaldi"><span class="ch-label">IX · Kaldi</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="nexus-va"><span class="ch-label">X · Nexus</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="licencia-va"><span class="ch-label">XI · Licencia</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="contact"><span class="ch-label">XII · Contacto</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="lab"><span class="ch-label">XIII · Twin</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="mempalace"><span class="ch-label">VI · MemPalace</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="experiments"><span class="ch-label">VII · Lab</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="kaldi"><span class="ch-label">VIII · Kaldi</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="nexus-va"><span class="ch-label">IX · Nexus</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="licencia-va"><span class="ch-label">X · Licencia</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="contact"><span class="ch-label">XI · Contacto</span><span class="ch-dot"></span></div>
 </nav>
 
 <!-- ═══ LICENCIA VA SCRIPT ═══ -->
