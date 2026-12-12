@@ -5072,6 +5072,34 @@ html.deck-mode .va-chapters{ display:none; }
 @keyframes cstBeacon{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
 @keyframes cstSweep{0%{top:0;opacity:0}8%{opacity:.8}80%{opacity:.5}86%{top:86%;opacity:0}100%{top:86%;opacity:0}}
 @keyframes cstBlink{0%,100%{opacity:.45}50%{opacity:.85}}
+/* Radar de proximidad: franja estilo agentes con distancias que orbitan y barrido. */
+.cst-radar{position:relative;margin:0 0 18px;padding:10px 14px 10px 150px;background:linear-gradient(180deg,rgba(6,14,26,.92),rgba(4,10,19,.92));border:1px solid rgba(0,180,255,.12);overflow:hidden;font-family:'Geist Mono',monospace;}
+.cst-radar::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#00d4ff,#39e575,#f5a623,#ff3dc8);opacity:.8;}
+.cst-radar::after{content:'';position:absolute;inset:5px;pointer-events:none;opacity:.6;background:
+  linear-gradient(#00d4ff,#00d4ff) top left/10px 1px no-repeat,linear-gradient(#00d4ff,#00d4ff) top left/1px 10px no-repeat,
+  linear-gradient(#ff3dc8,#ff3dc8) bottom right/10px 1px no-repeat,linear-gradient(#ff3dc8,#ff3dc8) bottom right/1px 10px no-repeat;}
+.cst-rlabel{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.18em;color:rgba(0,212,255,.75);text-transform:uppercase;}
+.cst-rscope{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,212,255,.35);position:relative;flex-shrink:0;
+  background:repeating-radial-gradient(circle,transparent 0 5px,rgba(0,212,255,.15) 5px 6px);}
+.cst-rscope::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,212,255,.55),transparent 28%);}
+.cst-rrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:2;}
+.cst-contact{display:flex;align-items:center;gap:8px;min-width:0;font-size:10px;letter-spacing:.1em;color:rgba(220,240,235,.55);white-space:nowrap;transition:color .3s;}
+.cst-contact i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px var(--ac);opacity:.55;flex-shrink:0;transition:transform .3s,opacity .3s;}
+.cst-contact .n{color:var(--ac);font-weight:500;}
+.cst-contact b{font-weight:500;color:#e8f6ff;font-variant-numeric:tabular-nums;min-width:3.2em;display:inline-block;text-align:right;}
+.cst-contact em{font-style:normal;font-size:8px;letter-spacing:.14em;padding:1px 5px;border:1px solid rgba(255,255,255,.08);color:rgba(160,190,210,.6);overflow:hidden;text-overflow:ellipsis;}
+.cst-contact.near em{color:#39e575;border-color:rgba(57,229,117,.35);}
+.cst-contact.hot{color:#e8f6ff;}.cst-contact.hot i{opacity:1;transform:scale(1.5);}
+.cst-contact.hot em{color:var(--ac);border-color:var(--ac);}
+.cst-contact.ping i{animation:cstPing .7s ease-out;}
+@keyframes cstPing{0%{box-shadow:0 0 0 0 var(--ac),0 0 6px var(--ac);opacity:1}100%{box-shadow:0 0 0 12px transparent,0 0 6px var(--ac);opacity:.55}}
+.cst-rsweep{position:absolute;top:0;bottom:0;left:var(--sx,-10%);width:90px;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,transparent,rgba(0,212,255,.10) 70%,rgba(0,212,255,.45) 98%,transparent);}
+.cst-section.is-live .cst-rscope::after{animation:cstScope 3s linear infinite;}
+@keyframes cstScope{to{transform:rotate(360deg)}}
+@media(max-width:900px){.cst-radar{padding:40px 12px 10px;}.cst-rlabel{top:16px;transform:none;}.cst-rrow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px;}}
+@media(max-width:420px){.cst-contact{font-size:9px;gap:6px;}.cst-contact em{display:none;}}
+@media(prefers-reduced-motion:reduce){.cst-rsweep{display:none;}.cst-section .cst-rscope::after{animation:none!important;}}
 @media(max-width:900px){.cst-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:420px){.cst-inner{padding:56px 14px 64px;}.cst-grid{gap:10px;}.cst-body{padding:.7rem;}.cst-name{font-size:1rem;}}
 @media(prefers-reduced-motion:reduce){.cst-card,.cst-img,.cst-img img{transition:none;}.cst-card:hover .cst-scan,.cst-section .cst-gyro i,.cst-section .cst-beacon,.cst-section .cst-sweep,.cst-section .cst-data{animation:none!important;}}
@@ -5087,6 +5115,11 @@ html.deck-mode .va-chapters{ display:none; }
       </div>
       <p class="cst-sub">Cuatro inteligencias con personalidad propia. Elige una y conversa con ella aquí mismo.</p>
       <div class="cst-pill"><span class="cst-pdot"></span>4 agentes en línea · señal VBC</div>
+    </div>
+    <div class="cst-radar" id="cst-radar" role="img" aria-label="Radar de proximidad de los cuatro agentes">
+      <span class="cst-rlabel"><span class="cst-rscope"></span>Radar · prox</span>
+      <div class="cst-rrow"><span class="cst-contact" data-agent="vibraalto" style="--ac:#00d4ff"><i></i><span class="n">VIBRAALTO</span><b>0.42</b>UA<em>ÓRBITA</em></span><span class="cst-contact" data-agent="rhymez" style="--ac:#39e575"><i></i><span class="n">RHYMEZ</span><b>1.08</b>UA<em>ÓRBITA</em></span><span class="cst-contact" data-agent="exoleon" style="--ac:#f5a623"><i></i><span class="n">EXOLEÓN</span><b>0.17</b>UA<em>ÓRBITA</em></span><span class="cst-contact" data-agent="monday" style="--ac:#ff3dc8"><i></i><span class="n">MONDAY</span><b>3.90</b>UA<em>ÓRBITA</em></span></div>
+      <span class="cst-rsweep" aria-hidden="true"></span>
     </div>
     <div class="cst-grid">
       <button type="button" class="cst-card" data-agent="vibraalto" style="--ac:#00d4ff;--ac-line:linear-gradient(90deg,#00d4ff,#1e6fff);--ac-bg:rgba(0,212,255,.08);--ac-b:rgba(0,212,255,.3);--ac-glow:rgba(0,212,255,.22);">
@@ -5159,8 +5192,8 @@ html.deck-mode .va-chapters{ display:none; }
     document.getElementById('cst-mname').textContent=a.name;document.getElementById('cst-mstatus').textContent=a.status;
     msgs.textContent='';chips.textContent='';
     a.chips.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='cst-chip';b.textContent=c;b.addEventListener('click',function(){ask(c);});chips.appendChild(b);});
-    add(a.greet,'bot');ov.hidden=false;ov.classList.add('open');document.body.style.overflow='hidden';inp.focus();track('agent_open',id);}
-  function shut(){ov.classList.remove('open');ov.hidden=true;document.body.style.overflow='';current=null;if(opener)opener.focus();}
+    add(a.greet,'bot');radar.link(id);ov.hidden=false;ov.classList.add('open');document.body.style.overflow='hidden';inp.focus();track('agent_open',id);}
+  function shut(){radar.link(null);ov.classList.remove('open');ov.hidden=true;document.body.style.overflow='';current=null;if(opener)opener.focus();}
   async function ask(text){text=String(text||'').trim();if(!text||busy||!current)return;
     var a=AGENTS[current],id=current;add(text,'usr');inp.value='';chips.textContent='';
     hist.push({role:'user',content:text});hist=hist.slice(-MAX_HISTORY);busy=true;send.disabled=true;
@@ -5180,6 +5213,34 @@ html.deck-mode .va-chapters{ display:none; }
   }
   document.querySelectorAll('.cst-card[data-agent]').forEach(function(c){c.addEventListener('click',function(){open(c.getAttribute('data-agent'),c);});});
   var sec=document.getElementById('agentes'),still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Radar de proximidad (distancias de ambientación, no reales).
+  var radar=(function(){
+    var root=document.getElementById('cst-radar'),sweep=root&&root.querySelector('.cst-rsweep'),C={},linked=null,hover=null,t0=performance.now(),last=0,sx=-.15;
+    var cfg={vibraalto:[.55,.3,.00021,0],rhymez:[1.2,.55,.00017,1.7],exoleon:[.3,.22,.00025,3.1],monday:[3.4,1.1,.00012,4.4]};
+    if(!root)return {link:function(){}};
+    root.querySelectorAll('.cst-contact').forEach(function(el){var id=el.getAttribute('data-agent');C[id]={el:el,b:el.querySelector('b'),em:el.querySelector('em'),d:cfg[id][0],shown:cfg[id][0],pinged:false};});
+    function target(id,t){var c=cfg[id];if(id===linked||id===hover)return 0;return Math.max(.05,c[0]+c[1]*Math.sin(t*c[2]+c[3]));}
+    function frame(now){
+      if(!sec||!sec.classList.contains('is-live')){requestAnimationFrame(frame);return;}
+      var t=now-t0,nearest=null,best=1e9;
+      sx+= (now-last>100?0:(now-last))/4200; if(sx>1.1)sx=-.15; last=now;
+      if(sweep)sweep.style.setProperty('--sx',(sx*100).toFixed(1)+'%');
+      var rb=root.getBoundingClientRect();
+      Object.keys(C).forEach(function(id){var c=C[id],tg=target(id,t);
+        c.shown+=(tg-c.shown)*((id===linked||id===hover)?.12:.04);
+        c.b.textContent=c.shown.toFixed(2);
+        if(id!==linked&&id!==hover&&c.shown<best){best=c.shown;nearest=id;}
+        var r=c.el.getBoundingClientRect(),cx=(r.left+12-rb.left)/rb.width;
+        if(Math.abs(sx-cx)<.02){if(!c.pinged){c.pinged=true;c.el.classList.remove('ping');void c.el.offsetWidth;c.el.classList.add('ping');}}else c.pinged=false;});
+      Object.keys(C).forEach(function(id){var c=C[id],st=id===linked?'ENLAZADO':id===hover?'CONTACTO':id===nearest?'EN RANGO':'ÓRBITA';
+        if(c.em.textContent!==st)c.em.textContent=st;c.el.classList.toggle('near',st==='EN RANGO');c.el.classList.toggle('hot',st==='ENLAZADO'||st==='CONTACTO');});
+      requestAnimationFrame(frame);}
+    if(!still)requestAnimationFrame(frame);
+    document.querySelectorAll('.cst-card[data-agent]').forEach(function(card){var id=card.getAttribute('data-agent');
+      ['pointerenter','focus'].forEach(function(ev){card.addEventListener(ev,function(){hover=id;if(still&&C[id]){C[id].b.textContent='0.00';C[id].em.textContent='CONTACTO';}});});
+      ['pointerleave','blur'].forEach(function(ev){card.addEventListener(ev,function(){if(hover===id)hover=null;});});});
+    return {link:function(id){linked=id;}};
+  })();
   if(sec&&'IntersectionObserver' in window){new IntersectionObserver(function(es){sec.classList.toggle('is-live',es[0].isIntersecting);},{rootMargin:'80px'}).observe(sec);}
   if(!still&&window.matchMedia&&window.matchMedia('(hover: hover)').matches){
     var em=document.getElementById('cst-emblem');
