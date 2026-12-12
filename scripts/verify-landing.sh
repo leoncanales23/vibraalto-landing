@@ -142,6 +142,14 @@ grep -Fq 'href="/favicon.svg?v=github-style-1"' "$landing"
 grep -Fq '<circle cx="1125" cy="1125" r="1070" fill="#0d1117"/>' public/favicon.svg
 grep -Fq '<circle cx="1125" cy="1125" r="112" fill="#00d4ff"/>' public/favicon.svg
 
+# Constelación de Agentes: las 4 fichas del Hub con su escudo, conversando por el VBC.
+grep -Fq 'id="agentes"' "$landing"
+test "$(grep -c 'class="cst-card" data-agent=' "$landing")" -eq 4
+for agent in vibraalto rhymez exoleon monday; do
+  test -s "public/assets/agentes/$agent.webp"
+done
+grep -Fq "var VBC_AURA='https://compute.vibraalto.cl/aura/chat'" "$landing"
+
 node scripts/test-exoleon-ui.js
 node scripts/test-exoleon-orbit.js
 
