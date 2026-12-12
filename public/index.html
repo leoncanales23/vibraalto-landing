@@ -847,7 +847,6 @@ footer {
   display: flex; gap: 12px; align-items: center; z-index: 100;
   background: rgba(9,9,11,0.92); border: 1px solid var(--border-2);
   border-radius: 8px; padding: 6px 16px;
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
 }
 #controls label {
   font-family: var(--f-mono); font-size: 9px; color: var(--fg-3);
@@ -2045,7 +2044,6 @@ body { cursor: none; }
   position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%);
   z-index: 300; display: flex; align-items: center;
   background: rgba(9,9,11,.94); border: 1px solid rgba(255,255,255,.07);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   font-family: 'Geist Mono','JetBrains Mono',monospace;
   font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase;
   color: rgba(255,255,255,.68); pointer-events: none; white-space: nowrap;
@@ -2968,7 +2966,6 @@ html.deck-mode #deck-counter { display: flex; align-items: baseline; gap: 2px; }
 
 </style>
 
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 <div id="deck-counter"><span class="dc-cur" id="dc-cur">1</span><span class="dc-sep">/</span><span id="dc-tot">12</span></div>
@@ -3154,7 +3151,7 @@ html.deck-mode #deck-counter { display: flex; align-items: baseline; gap: 2px; }
   </div>
 </div>
 <style>
-#vb-nav{position:fixed;top:0;left:0;right:0;height:34px;background:rgba(3,5,8,0.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,217,255,0.1);display:flex;align-items:center;padding:0 14px;z-index:9999;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;}
+#vb-nav{position:fixed;top:0;left:0;right:0;height:34px;background:rgba(3,5,8,0.96);border-bottom:1px solid rgba(0,217,255,0.1);display:flex;align-items:center;padding:0 14px;z-index:9999;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;}
 .vb-brand{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:2px;color:#00d9ff;font-weight:700;flex-shrink:0;margin-right:12px;white-space:nowrap;}
 .vb-dot{width:5px;height:5px;border-radius:50%;background:#00e676;box-shadow:0 0 6px rgba(0,230,118,0.5);animation:vb-blink 1.8s ease-in-out infinite;flex-shrink:0;}
 .vb-mandala{width:20px;height:20px;fill:#00d9ff;flex-shrink:0;filter:drop-shadow(0 0 4px rgba(0,217,255,0.4));}
@@ -3234,6 +3231,9 @@ html.deck-mode .va-chapters{ display:none; }
   transform-origin:center center;
   will-change:transform,opacity;
 }
+/* Rendimiento: animaciones CSS en pausa en diapositivas ocultas y secciones fuera de pantalla */
+.va-slide-idle, .va-slide-idle *,
+.va-offscreen, .va-offscreen *{ animation-play-state:paused !important; }
 /* Todos los paneles salvo la portada empiezan detrás de la puerta */
 .hero-slide:not(:first-child){
   visibility:hidden;
@@ -5890,7 +5890,7 @@ window.addEventListener("load", function ReactorScene(){
     return;
   }
   renderer.setSize(920,920);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=2.1;
   renderer.setClearColor(0x000000,0);
@@ -5967,7 +5967,7 @@ window.addEventListener("load", function ReactorScene(){
     const mat=new THREE.MeshStandardMaterial({color:isW?0xffaa00:0x00d4ff,emissive:isW?0xff6600:0x00aaff,emissiveIntensity:2.5,metalness:0,roughness:0});
     const m=new THREE.Mesh(new THREE.SphereGeometry(.048,10,8),mat);
     m.userData.t=i*(1/12);m.userData.spd=.0022+Math.random()*.002;
-    const pl=new THREE.PointLight(isW?0xff8800:0x00d4ff,1.2,1);m.add(pl);scene.add(m);return m;});
+    scene.add(m);return m;});
 
   let running=true,spd=3,tiltDeg=22,ry=0,t3=0;
   document.getElementById('spd').oninput=e=>{spd=+e.target.value;document.getElementById('spdv').textContent=e.target.value;};
@@ -6022,17 +6022,35 @@ window.addEventListener("load", function ReactorScene(){
 
   // ═══ INTERSECTION OBSERVER — ANIMATION PERFORMANCE ═══
   // Pause canvas animations outside viewport to save GPU/CPU
+  // Una animación corre solo si su sección está en pantalla Y, si vive dentro del
+  // carrusel del inicio (.hero-slide), si esa diapositiva es la que se ve. Las 4
+  // diapositivas están apiladas en el mismo lugar: sin esto animaban todas a la vez.
   window.vaVisible={hero:true};
   (function(){
+    var inView={hero:true}, els={};
+    function slideShown(el){
+      var slide=el&&el.closest?el.closest('.hero-slide'):null;
+      return !slide||slide.style.visibility!=='hidden';
+    }
+    window.vaRecalc=function(){
+      Object.keys(inView).forEach(function(k){ window.vaVisible[k]=inView[k]&&slideShown(els[k]); });
+    };
     var sIds=['nerhia-live','protocol','demos','mempalace','experiments','kaldi','nexus-va','contact','lab'];
     var perfObs=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        var key=e.target.id||(e.target.classList.contains('hero')?'hero':'');
-        if(key) window.vaVisible[key]=e.isIntersecting;
+        // .hero tiene id="top": antes quedaba registrado como "top" y vaVisible.hero
+        // nunca cambiaba, así que el reactor 3D no se pausaba al hacer scroll.
+        var key=e.target.classList.contains('hero')?'hero':e.target.id;
+        if(key){ inView[key]=e.isIntersecting; els[key]=e.target; }
       });
+      window.vaRecalc();
     },{rootMargin:'200px 0px',threshold:0});
     var hero=document.querySelector('.hero');
     if(hero) perfObs.observe(hero);
+    var secObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target.classList.toggle('va-offscreen',!e.isIntersecting); });
+    },{rootMargin:'300px 0px',threshold:0});
+    document.querySelectorAll('body > section, body > footer').forEach(function(el){ secObs.observe(el); });
     sIds.forEach(function(id){ var el=document.getElementById(id); if(el) perfObs.observe(el); });
   })();
 
@@ -6932,29 +6950,44 @@ document.addEventListener('touchmove',function(e){
 },{passive:true});
 document.addEventListener('touchend',function(){ throwY.endDrag(); throwX.endDrag(); });
 
-/* ── Magnetic buttons ── */
+/* ── Magnetic buttons ──
+   Solo anima mientras el mouse se mueve o algún botón vuelve a su lugar;
+   lee todas las posiciones antes de escribir y no corre en pantallas táctiles. */
 var mags=[];
-document.querySelectorAll('.btn,.nav-cta,.mp-cta,.btn-intelligence').forEach(function(el){
-  el.style.willChange='transform';
-  mags.push({el:el,tx:0,ty:0,vx:0,vy:0});
-});
-var magMx=0, magMy=0;
-document.addEventListener('mousemove',function(e){ magMx=e.clientX; magMy=e.clientY; });
+var magFine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+var magCalm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(magFine&&!magCalm){
+  document.querySelectorAll('.btn,.nav-cta,.mp-cta,.btn-intelligence').forEach(function(el){
+    mags.push({el:el,tx:0,ty:0,vx:0,vy:0});
+  });
+}
+var magMx=-9999, magMy=-9999, magRaf=0, magLastMove=0;
+document.addEventListener('mousemove',function(e){
+  magMx=e.clientX; magMy=e.clientY; magLastMove=performance.now();
+  if(mags.length&&!magRaf) magRaf=requestAnimationFrame(animMag);
+},{passive:true});
 function animMag(){
-  requestAnimationFrame(animMag);
-  for(var i=0;i<mags.length;i++){
-    var m=mags[i];
-    var r=m.el.getBoundingClientRect();
-    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+  magRaf=0;
+  var vh=window.innerHeight, rects=[], i, m, moving=false;
+  for(i=0;i<mags.length;i++) rects.push(mags[i].el.getBoundingClientRect());
+  for(i=0;i<mags.length;i++){
+    m=mags[i]; var r=rects[i];
+    if(r.bottom<-100||r.top>vh+100){ if(m.tx||m.ty){m.tx=m.ty=m.vx=m.vy=0;m.el.style.transform='';} continue; }
+    var cx=r.left+r.width/2-m.tx, cy=r.top+r.height/2-m.ty;
     var dx=magMx-cx, dy=magMy-cy, dist=Math.hypot(dx,dy);
     if(dist<82){ var f=1-dist/82; m.vx=(m.vx+dx*.38*f)*.78; m.vy=(m.vy+dy*.38*f)*.78; }
     else { m.vx=(m.vx-m.tx*.18)*.78; m.vy=(m.vy-m.ty*.18)*.78; }
     m.tx+=m.vx; m.ty+=m.vy;
     var mag=Math.hypot(m.tx,m.ty); if(mag>14){ m.tx*=14/mag; m.ty*=14/mag; }
+    if(Math.abs(m.tx)<.05&&Math.abs(m.ty)<.05&&Math.abs(m.vx)<.05&&Math.abs(m.vy)<.05){
+      if(m.el.style.transform){ m.tx=m.ty=m.vx=m.vy=0; m.el.style.transform=''; }
+      continue;
+    }
+    moving=true;
     m.el.style.transform='translate('+m.tx.toFixed(2)+'px,'+m.ty.toFixed(2)+'px)';
   }
+  if(moving||performance.now()-magLastMove<120) magRaf=requestAnimationFrame(animMag);
 }
-animMag();
 
 /* ── Main render tick — hero tilt + HUD ── */
 var velV=document.getElementById('va-vval');
@@ -7314,7 +7347,9 @@ atTick();
     slides[i].style.transform=PERSP+'rotateY(0deg)';
     slides[i].style.visibility=(i===0)?'visible':'hidden';
     slides[i].style.opacity=(i===0)?'1':'0';
+    slides[i].classList.toggle('va-slide-idle',i!==0);
   }
+  if(window.vaRecalc) window.vaRecalc();
 
   function goTo(idx,dir){
     var next=((idx%total)+total)%total;
@@ -7338,6 +7373,8 @@ atTick();
     nxtSlide.style.transition='none';
     nxtSlide.style.transform=PERSP+'rotateY('+(dirSign*110)+'deg)';
     nxtSlide.style.visibility='visible';
+    nxtSlide.classList.remove('va-slide-idle');
+    if(window.vaRecalc) window.vaRecalc();
     nxtSlide.style.opacity='0';
     nxtSlide.offsetHeight; /* force reflow */
 
@@ -7351,6 +7388,8 @@ atTick();
     /* Cleanup after animation */
     setTimeout(function(){
       curSlide.style.visibility='hidden';
+      curSlide.classList.add('va-slide-idle');
+      if(window.vaRecalc) window.vaRecalc();
       curSlide.classList.remove('door-rotating');
       nxtSlide.classList.remove('door-rotating');
       current=next;
