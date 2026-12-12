@@ -158,6 +158,8 @@ grep -Fq "var VBC_AURA='https://compute.vibraalto.cl/aura/chat'" "$landing"
 grep -Fq '/assets/agentes/titulo-agentes-galacticos.webp' "$landing"
 test -s public/assets/agentes/titulo-agentes-galacticos.webp
 grep -Fq 'id="cst-emblem"' "$landing"
+grep -Fq 'id="cst-radar"' "$landing"
+test "$(grep -o 'class="cst-contact" data-agent=' "$landing" | wc -l)" -eq 4
 test "$(grep -o 'class="cst-ring r' "$landing" | wc -l)" -eq 3
 test "$(grep -c 'class="cst-tela"' "$landing")" -eq 4
 test "$(grep -c 'class="cst-gyro"' "$landing")" -eq 4
