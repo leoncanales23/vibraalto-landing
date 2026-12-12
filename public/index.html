@@ -4936,6 +4936,7 @@ html.deck-mode .va-chapters{ display:none; }
 </script>
 
 <!-- ════ CONSTELACIÓN DE AGENTES · mismas fichas del Hub ════ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap" media="print" onload="this.media='all'">
 <style>
 .cst-section{background:#020508;position:relative;overflow:hidden;border-top:1px solid rgba(0,212,255,.1);border-bottom:1px solid rgba(0,212,255,.12);}
 .cst-inner{position:relative;max-width:1200px;margin:0 auto;padding:72px 24px 80px;}
@@ -4954,7 +4955,7 @@ html.deck-mode .va-chapters{ display:none; }
 .cst-card:focus-visible{outline:2px solid var(--ac);outline-offset:3px;}
 .cst-img{position:relative;aspect-ratio:2/3;overflow:hidden;background:#040c14;}
 .cst-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) contrast(1.04);transition:transform .5s ease,filter .4s ease;}
-.cst-card:hover .cst-img img{transform:scale(1.04);filter:saturate(1.25) contrast(1.08);}
+.cst-card:hover .cst-img img{filter:saturate(1.25) contrast(1.08);}
 /* Marco de targeting del Hub: esquinas + franjas laterales. No tapa el escudo VIBRAALTO.CL. */
 .cst-frame{position:absolute;inset:8px;pointer-events:none;z-index:2;
   background:
@@ -4973,7 +4974,7 @@ html.deck-mode .va-chapters{ display:none; }
 .cst-badge{left:.75rem;border:1px solid var(--ac-b);background:var(--ac-bg);color:var(--ac);}
 .cst-id{right:.75rem;background:rgba(3,5,10,.7);border:1px solid rgba(255,255,255,.07);color:rgba(220,240,235,.45);}
 .cst-body{padding:.9rem .9rem 1rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
-.cst-name{font-family:'Geist',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.02em;line-height:1;color:var(--ac);text-shadow:0 0 16px var(--ac-glow);}
+.cst-name{font-family:'Syne','Geist',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:.03em;line-height:1.05;color:var(--ac);text-shadow:0 0 16px var(--ac),0 2px 6px rgba(0,0,0,.8);}
 .cst-role{font-size:.8rem;color:rgba(220,240,235,.55);}
 .cst-btn{margin-top:auto;padding:.6rem;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-align:center;border:1px solid var(--ac-b);background:var(--ac-bg);color:var(--ac);transition:background .2s,border-color .2s;}
 .cst-card:hover .cst-btn{border-color:var(--ac);}
@@ -4983,7 +4984,7 @@ html.deck-mode .va-chapters{ display:none; }
 .cst-modal{width:min(560px,100%);height:min(78vh,680px);background:#060d18;color:#e8f6ff;border:1px solid rgba(0,212,255,.15);border-bottom:0;border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -24px 64px rgba(0,212,255,.1);overflow:hidden;}
 .cst-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(0,180,255,.08);background:rgba(4,12,20,.95);}
 .cst-avatar{width:38px;height:38px;border-radius:8px;object-fit:cover;object-position:50% 20%;border:1px solid var(--ac-b);}
-.cst-mname{font-family:'Geist',sans-serif;font-weight:700;font-size:.95rem;color:var(--ac);}
+.cst-mname{font-family:'Syne','Geist',sans-serif;font-weight:800;font-size:1rem;letter-spacing:.03em;color:var(--ac);text-shadow:0 0 12px var(--ac-glow);}
 .cst-mstatus{font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.08em;color:#39e575;display:flex;align-items:center;gap:5px;margin-top:2px;}
 .cst-mstatus::before{content:'';width:5px;height:5px;border-radius:50%;background:#39e575;box-shadow:0 0 4px #39e575;}
 .cst-close{margin-left:auto;width:30px;height:30px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(220,240,235,.6);cursor:pointer;font-size:.9rem;}
@@ -5001,9 +5002,42 @@ html.deck-mode .va-chapters{ display:none; }
 .cst-in:focus{border-color:var(--ac);}
 .cst-send{width:42px;border-radius:7px;background:linear-gradient(135deg,#1e6fff,#9f5fff);border:none;color:#fff;cursor:pointer;font-size:1rem;}
 .cst-send:disabled{opacity:.5;cursor:wait;}
+/* Tela digital del Hub sobre la foto: tinte, bandas laterales, datos flotantes y barrido.
+   Se detiene sobre el escudo VIBRAALTO.CL (último ~14% de la imagen) para no taparlo. */
+.cst-img{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:50% 100%;transition:transform .45s cubic-bezier(.23,1,.32,1);}
+.cst-tela{position:absolute;inset:0 0 14% 0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 30%,transparent) 0%,color-mix(in srgb,var(--ac) 6%,transparent) 28%,transparent 55%,color-mix(in srgb,var(--ac) 22%,transparent) 100%);mix-blend-mode:screen;}
+.cst-tela::before,.cst-tela::after{content:'';position:absolute;top:0;bottom:0;width:11%;background:color-mix(in srgb,var(--ac) 13%,transparent);border-right:1px solid color-mix(in srgb,var(--ac) 35%,transparent);}
+.cst-tela::before{left:0;}
+.cst-tela::after{right:0;border-right:0;border-left:1px solid color-mix(in srgb,var(--ac) 35%,transparent);}
+.cst-data{position:absolute;top:46%;font:500 8px/1.7 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ac);opacity:.55;font-style:normal;text-shadow:0 0 6px var(--ac);}
+.cst-data.l{left:13%;}.cst-data.r{right:13%;text-align:right;}
+.cst-sweep{position:absolute;left:0;right:0;top:0;height:2px;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:0;}
+/* Cápsula: anillos giroscópicos y balizas alrededor de la cabeza del agente (como la cápsula de ExoLeón). */
+.cst-gyro{position:absolute;left:var(--hx,50%);top:var(--hy,26%);width:var(--hs,52%);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;pointer-events:none;transform-style:preserve-3d;opacity:.9;}
+.cst-gyro i{position:absolute;inset:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 25%,transparent);}
+.cst-gyro i::before{content:'';position:absolute;top:10%;left:18%;width:5px;height:5px;border-radius:50%;background:#e4fdff;box-shadow:0 0 6px #fff,0 0 14px var(--ac);}
+.cst-gyro .g1{transform:rotateX(72deg);}
+.cst-gyro .g2{inset:8%;border-style:dashed;border-color:color-mix(in srgb,var(--ac) 40%,transparent);transform:rotateY(68deg) rotateZ(20deg);}
+.cst-beacon{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;pointer-events:none;background:var(--ac);box-shadow:0 0 7px #fff,0 0 18px var(--ac);opacity:.25;}
+.cst-beacon.b1{left:15%;top:62%;}.cst-beacon.b2{right:16%;top:34%;}
+.cst-section.is-live .cst-gyro .g1{animation:cstGyroA 12s linear infinite;}
+.cst-section.is-live .cst-gyro .g2{animation:cstGyroB 17s linear infinite reverse;}
+.cst-section.is-live .cst-beacon{animation:cstBeacon 5s ease-in-out infinite;}
+.cst-section.is-live .cst-beacon.b2{animation-delay:1.7s;}
+.cst-section.is-live .cst-sweep{animation:cstSweep 6s linear infinite;}
+.cst-section.is-live .cst-data{animation:cstBlink 4s ease-in-out infinite;}
+.cst-section.is-live .cst-data.r{animation-delay:1.5s;}
+.cst-card:hover .cst-gyro{opacity:1;}
+.cst-card:hover .cst-gyro .g1,.cst-card:hover .cst-gyro .g2{animation-duration:4s;}
+@keyframes cstGyroA{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes cstGyroB{from{transform:rotateY(68deg) rotateZ(20deg)}to{transform:rotateY(68deg) rotateZ(380deg)}}
+@keyframes cstBeacon{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes cstSweep{0%{top:0;opacity:0}8%{opacity:.8}80%{opacity:.5}86%{top:86%;opacity:0}100%{top:86%;opacity:0}}
+@keyframes cstBlink{0%,100%{opacity:.45}50%{opacity:.85}}
 @media(max-width:900px){.cst-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:420px){.cst-inner{padding:56px 14px 64px;}.cst-grid{gap:10px;}.cst-body{padding:.7rem;}.cst-name{font-size:1rem;}}
-@media(prefers-reduced-motion:reduce){.cst-card,.cst-img img{transition:none;}.cst-card:hover .cst-scan{animation:none;}}
+@media(prefers-reduced-motion:reduce){.cst-card,.cst-img,.cst-img img{transition:none;}.cst-card:hover .cst-scan,.cst-section .cst-gyro i,.cst-section .cst-beacon,.cst-section .cst-sweep,.cst-section .cst-data{animation:none!important;}}
 </style>
 
 <section class="cst-section" id="agentes" aria-labelledby="cst-title">
@@ -5017,25 +5051,25 @@ html.deck-mode .va-chapters{ display:none; }
     <div class="cst-grid">
       <button type="button" class="cst-card" data-agent="vibraalto" style="--ac:#00d4ff;--ac-line:linear-gradient(90deg,#00d4ff,#1e6fff);--ac-bg:rgba(0,212,255,.08);--ac-b:rgba(0,212,255,.3);--ac-glow:rgba(0,212,255,.22);">
         <span class="cst-scan"></span>
-        <span class="cst-img"><img src="/assets/agentes/vibraalto.webp" width="600" height="900" loading="lazy" decoding="async" alt="VibraAlto, figura de luz con el escudo VIBRAALTO.CL"><span class="cst-frame"></span>
+        <span class="cst-img"><img src="/assets/agentes/vibraalto.webp" width="600" height="900" loading="lazy" decoding="async" alt="VibraAlto, figura de luz con el escudo VIBRAALTO.CL"><span class="cst-tela" aria-hidden="true"><i class="cst-data l">VBR:97%<br>BIENESTAR</i><i class="cst-data r">ORÁCULO<br>V1.0</i></span><span class="cst-sweep" aria-hidden="true"></span><span class="cst-gyro" aria-hidden="true" style="--hx:50%;--hy:27%;--hs:56%"><i class="g1"></i><i class="g2"></i></span><span class="cst-beacon b1" aria-hidden="true"></span><span class="cst-beacon b2" aria-hidden="true"></span><span class="cst-frame"></span>
           <span class="cst-badge">Oráculo</span><span class="cst-id">AG-002</span></span>
         <span class="cst-body"><span class="cst-name">VIBRAALTO</span><span class="cst-role">Oráculo del Bienestar Total</span><span class="cst-btn">◉ Conversar</span></span>
       </button>
       <button type="button" class="cst-card" data-agent="rhymez" style="--ac:#39e575;--ac-line:linear-gradient(90deg,#39e575,#00d4ff);--ac-bg:rgba(57,229,117,.08);--ac-b:rgba(57,229,117,.3);--ac-glow:rgba(57,229,117,.2);">
         <span class="cst-scan"></span>
-        <span class="cst-img"><img src="/assets/agentes/rhymez.webp" width="600" height="900" loading="lazy" decoding="async" alt="Profe Rhymez con micrófono y el escudo VIBRAALTO.CL"><span class="cst-frame"></span>
+        <span class="cst-img"><img src="/assets/agentes/rhymez.webp" width="600" height="900" loading="lazy" decoding="async" alt="Profe Rhymez con micrófono y el escudo VIBRAALTO.CL"><span class="cst-tela" aria-hidden="true"><i class="cst-data l">432HZ ●<br>FLOW:96</i><i class="cst-data r">BEATS ●<br>RIMAS</i></span><span class="cst-sweep" aria-hidden="true"></span><span class="cst-gyro" aria-hidden="true" style="--hx:46%;--hy:24%;--hs:46%"><i class="g1"></i><i class="g2"></i></span><span class="cst-beacon b1" aria-hidden="true"></span><span class="cst-beacon b2" aria-hidden="true"></span><span class="cst-frame"></span>
           <span class="cst-badge">Ritmo</span><span class="cst-id">AG-003</span></span>
         <span class="cst-body"><span class="cst-name">PROFE RHYMEZ</span><span class="cst-role">Guardián del Ritmo · 432hz</span><span class="cst-btn">◉ Conversar</span></span>
       </button>
       <button type="button" class="cst-card" data-agent="exoleon" style="--ac:#f5a623;--ac-line:linear-gradient(90deg,#f5a623,#ff6b35);--ac-bg:rgba(245,166,35,.08);--ac-b:rgba(245,166,35,.3);--ac-glow:rgba(245,166,35,.2);">
         <span class="cst-scan"></span>
-        <span class="cst-img"><img src="/assets/agentes/exoleon.webp" width="600" height="900" loading="lazy" decoding="async" alt="ExoLeón, león con armadura cósmica y el escudo VIBRAALTO.CL"><span class="cst-frame"></span>
+        <span class="cst-img"><img src="/assets/agentes/exoleon.webp" width="600" height="900" loading="lazy" decoding="async" alt="ExoLeón, león con armadura cósmica y el escudo VIBRAALTO.CL"><span class="cst-tela" aria-hidden="true"><i class="cst-data l">FORGE ●<br>3D:ON</i><i class="cst-data r">COSMOS<br>V3.1</i></span><span class="cst-sweep" aria-hidden="true"></span><span class="cst-gyro" aria-hidden="true" style="--hx:50%;--hy:17%;--hs:50%"><i class="g1"></i><i class="g2"></i></span><span class="cst-beacon b1" aria-hidden="true"></span><span class="cst-beacon b2" aria-hidden="true"></span><span class="cst-frame"></span>
           <span class="cst-badge">Arquitecto</span><span class="cst-id">AG-004</span></span>
         <span class="cst-body"><span class="cst-name">EXOLEÓN</span><span class="cst-role">Arquitecto del Espíritu · 3D</span><span class="cst-btn">◉ Conversar</span></span>
       </button>
       <button type="button" class="cst-card" data-agent="monday" style="--ac:#ff3dc8;--ac-line:linear-gradient(90deg,#ff3dc8,#9f5fff);--ac-bg:rgba(255,61,200,.08);--ac-b:rgba(255,61,200,.3);--ac-glow:rgba(255,61,200,.2);">
         <span class="cst-scan"></span>
-        <span class="cst-img"><img src="/assets/agentes/monday.webp" width="600" height="900" loading="lazy" decoding="async" alt="Monday, silueta cósmica con taza SARCASMO ON y el escudo VIBRAALTO.CL"><span class="cst-frame"></span>
+        <span class="cst-img"><img src="/assets/agentes/monday.webp" width="600" height="900" loading="lazy" decoding="async" alt="Monday, silueta cósmica con taza SARCASMO ON y el escudo VIBRAALTO.CL"><span class="cst-tela" aria-hidden="true"><i class="cst-data l">CAOS:∞<br>LUNES ●</i><i class="cst-data r">ENT:05<br>TIRED</i></span><span class="cst-sweep" aria-hidden="true"></span><span class="cst-gyro" aria-hidden="true" style="--hx:52%;--hy:16%;--hs:44%"><i class="g1"></i><i class="g2"></i></span><span class="cst-beacon b1" aria-hidden="true"></span><span class="cst-beacon b2" aria-hidden="true"></span><span class="cst-frame"></span>
           <span class="cst-badge">Multiverso</span><span class="cst-id">AG-005</span></span>
         <span class="cst-body"><span class="cst-name">MONDAY</span><span class="cst-role">Entidad Cansada del Multiverso</span><span class="cst-btn">◉ Conversar</span></span>
       </button>
@@ -5105,6 +5139,15 @@ html.deck-mode .va-chapters{ display:none; }
     }finally{clearTimeout(tmo);busy=false;send.disabled=false;if(current)inp.focus();}
   }
   document.querySelectorAll('.cst-card[data-agent]').forEach(function(c){c.addEventListener('click',function(){open(c.getAttribute('data-agent'),c);});});
+  var sec=document.getElementById('agentes'),still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(sec&&'IntersectionObserver' in window){new IntersectionObserver(function(es){sec.classList.toggle('is-live',es[0].isIntersecting);},{rootMargin:'80px'}).observe(sec);}
+  if(!still&&window.matchMedia&&window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.cst-card .cst-img').forEach(function(im){
+      im.addEventListener('pointermove',function(e){var b=im.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+        im.style.setProperty('--ry',(x*6).toFixed(2)+'deg');im.style.setProperty('--rx',(-y*4).toFixed(2)+'deg');});
+      im.addEventListener('pointerleave',function(){im.style.setProperty('--ry','0deg');im.style.setProperty('--rx','0deg');});
+    });
+  }
   form.addEventListener('submit',function(e){e.preventDefault();ask(inp.value);});
   document.getElementById('cst-close').addEventListener('click',shut);
   ov.addEventListener('click',function(e){if(e.target===ov)shut();});

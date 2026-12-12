@@ -149,6 +149,9 @@ for agent in vibraalto rhymez exoleon monday; do
   test -s "public/assets/agentes/$agent.webp"
 done
 grep -Fq "var VBC_AURA='https://compute.vibraalto.cl/aura/chat'" "$landing"
+test "$(grep -c 'class="cst-tela"' "$landing")" -eq 4
+test "$(grep -c 'class="cst-gyro"' "$landing")" -eq 4
+grep -Fq "family=Syne:wght@800" "$landing"
 
 node scripts/test-exoleon-ui.js
 node scripts/test-exoleon-orbit.js
