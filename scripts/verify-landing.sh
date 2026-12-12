@@ -108,10 +108,12 @@ dmf_line="$(grep -n '<!-- SLIDE 2: DMF ACADEMY -->' "$landing" | cut -d: -f1)"
 vbc_line="$(grep -n '<!-- SLIDE 3: PUERTA GIRATORIA -->' "$landing" | cut -d: -f1)"
 manifesto_line="$(grep -n '<!-- MANIFESTO -->' "$landing" | cut -d: -f1)"
 signal_line="$(grep -n '<!-- DMF SIGNAL GATEWAY -->' "$landing" | cut -d: -f1)"
-demos_line="$(grep -n '<!-- DEMOS -->' "$landing" | cut -d: -f1)"
 test "$dmf_line" -lt "$vbc_line"
 test "$manifesto_line" -lt "$signal_line"
-test "$signal_line" -lt "$demos_line"
+if grep -Fq '<!-- DEMOS -->' "$landing"; then
+  echo 'The free 3D demos section was removed from the landing' >&2
+  exit 1
+fi
 grep -Fq '<section class="kaldi-strip" id="kaldi">' "$landing"
 
 # Lighthouse and NERHIA observatory resilience.
@@ -126,7 +128,6 @@ grep -Fq 'id="reactor-fallback"' "$landing"
 grep -Fq "probeCanvas.getContext('webgl2')" "$landing"
 grep -Fq "ROUTER+'/router/status'" "$landing"
 grep -Fq "ROUTER+'/observatory/snapshot'" "$landing"
-grep -Fq 'href="https://3d.vibraalto.cl/fabricacion-3d" target="_blank"' "$landing"
 test "$(grep -c '<h3 data-i="p[1-4]_h">' "$landing")" -eq 4
 if grep -Fq 'href="javascript:void(0)"' "$landing"   || grep -Fq 'nerhia-api-852702111467.us-central1.run.app/status' "$landing"   || grep -Fq 'https://vibraalto.cl/api/nerhia/constellation/overview' "$landing"; then
   echo 'Legacy non-crawlable or direct NERHIA endpoints remain' >&2
