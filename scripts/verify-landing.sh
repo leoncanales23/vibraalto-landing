@@ -138,9 +138,15 @@ fi
 grep -Fq 'grid-template-columns: auto auto' "$landing"
 grep -Fq 'grid-column: 1 / -1' "$landing"
 grep -Fq 'text-indent: 0.11em' "$landing"
-grep -Fq 'href="/favicon.svg?v=github-style-1"' "$landing"
-grep -Fq '<circle cx="1125" cy="1125" r="1070" fill="#0d1117"/>' public/favicon.svg
-grep -Fq '<circle cx="1125" cy="1125" r="112" fill="#00d4ff"/>' public/favicon.svg
+grep -Fq 'href="/favicon.svg?v=mandala-violeta-1"' "$landing"
+grep -Fq '<circle cx="1125" cy="1125" r="1070" fill="url(#bg)"/>' public/favicon.svg
+grep -Fq '<circle cx="1125" cy="1125" r="860" fill="#6d28d9"/>' public/favicon.svg
+if grep -Fq '#00d4ff' public/favicon.svg; then
+  echo 'The VibraAlto mandala has no cyan center circle' >&2
+  exit 1
+fi
+for icon in icon-192 icon-512 apple-touch-icon; do test -s "public/icons/$icon.png"; done
+grep -Fq '/icons/icon-512.png' public/manifest.json
 
 # Constelación de Agentes: las 4 fichas del Hub con su escudo, conversando por el VBC.
 grep -Fq 'id="agentes"' "$landing"
