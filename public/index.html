@@ -2148,12 +2148,17 @@ html.deck-mode .nexus-strip,
 html.deck-mode .nerhia-window-section,
 html.deck-mode .cta-section {
   scroll-snap-align: start;
-  height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+/* Solo la portada se fija a una pantalla. Las secciones crecen con su contenido:
+   con alto fijo + overflow:hidden se recortaban en móvil y en laptops bajos. */
+html.deck-mode .hero { height: 100vh; max-height: 100vh; overflow: hidden; }
+@media (max-width: 960px), (max-height: 760px) {
+  html.deck-mode { scroll-snap-type: y proximity; }
+  html.deck-mode .hero { height: auto; max-height: none; }
 }
 html.deck-mode .hero { justify-content: flex-end; padding-bottom: 40px; }
 html.deck-mode footer {
@@ -4382,10 +4387,12 @@ html.deck-mode .va-chapters{ display:none; }
   position:relative;overflow:hidden;background:#070707;isolation:isolate;
   border-block:1px solid rgba(215,25,31,0.22);
 }
-.cn-strip::before{
-  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 55% 70% at 22% 45%,rgba(215,25,31,0.14),transparent 70%);
-}
+/* Una sola luz: nace bajo la sección y baña bandera y panel. Sube al entrar y se apaga si es menor. */
+.cn-strip::before,.cn-strip::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity 900ms var(--ease-out)}
+.cn-strip::before{background:radial-gradient(ellipse 80% 52% at 50% 108%,rgba(215,25,31,0.34),rgba(215,25,31,0.1) 48%,transparent 72%)}
+.cn-strip::after{opacity:0;background:radial-gradient(ellipse 95% 80% at 50% 112%,rgba(255,74,78,0.3),rgba(215,25,31,0.13) 46%,transparent 74%)}
+.cn-strip:has([data-state="adult"])::after{opacity:1}
+.cn-strip:has([data-state="minor"])::before{opacity:0.25}
 .cn-inner{
   max-width:var(--maxw);margin:0 auto;padding:56px 24px;width:100%;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;
@@ -4402,23 +4409,25 @@ html.deck-mode .va-chapters{ display:none; }
 }
 .cn-wordmark span{display:block}
 .cn-flag.is-cloth .cn-wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.cn-origin{font-family:var(--f-mono);font-size:12px;letter-spacing:0.08em;color:rgba(255,255,255,0.72)}
 .cn-manifesto{margin-top:12px;font-size:clamp(18px,1.9vw,22px);line-height:1.42;color:var(--fg-1);max-width:30em;text-wrap:pretty}
 .cn-manifesto em{font-style:normal;color:#fff;font-weight:600}
 .cn-ship{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;line-height:1.45;color:var(--fg-2);border-top:1px solid rgba(255,255,255,0.1);padding-top:18px}
 .cn-ship dt{color:#fff;font-weight:600}
 .cn-ship dd{margin:0}
 
-/* Ventana */
+/* Panel de marca: carbón mate con canto metálico */
 .cn-window{
-  position:relative;border-radius:10px;overflow:hidden;background:#0c0b0a;
-  border:1px solid rgba(255,255,255,0.12);box-shadow:0 30px 80px -24px rgba(0,0,0,0.9);
+  position:relative;border-radius:14px;overflow:hidden;border:1px solid transparent;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.014) 0 1px,transparent 1px 3px) padding-box,
+    linear-gradient(#12100f,#0c0b0a 40%) padding-box,
+    linear-gradient(160deg,#8d8a86,#3a3836 26%,#262422 62%,#6b6865) border-box;
+  box-shadow:0 40px 90px -30px #000,0 8px 24px rgba(0,0,0,0.5);
 }
-.cn-bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:rgba(255,255,255,0.03)}
-.cn-dots{display:flex;gap:5px}
-.cn-dots span{width:9px;height:9px;border-radius:50%}
-.cn-path{flex:1;font-family:var(--f-mono);font-size:11px;color:rgba(255,255,255,0.6);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.cn-badge{font-family:var(--f-mono);font-size:11px;font-weight:700;color:#fff;background:var(--cn-red);border-radius:3px;padding:2px 7px}
+.cn-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 18px}
+.cn-head b{display:block;font-family:'Syne',var(--f-sans);font-weight:800;font-size:17px;line-height:1.15;text-transform:uppercase;color:var(--cn-paper)}
+.cn-head small{display:block;margin-top:3px;font-family:var(--f-mono);font-size:11px;line-height:1.35;letter-spacing:0.04em;text-transform:uppercase;color:#b3afa9}
+.cn-badge{flex-shrink:0;font-family:'Syne',var(--f-sans);font-weight:800;font-size:14px;line-height:1;color:#fff;background:var(--cn-red);border-radius:999px;padding:8px 12px}
 
 /* Advertencia legal (Ley 19.925, art. 40 bis; reglamento DS 1/2023 Minsal, art. 7):
    recuadro negro, letras blancas mayúsculas, esquina superior derecha, >=15% del aviso. */
@@ -4430,9 +4439,11 @@ html.deck-mode .va-chapters{ display:none; }
 .cn-warning strong{font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:0.06em}
 .cn-warning span{font-size:clamp(14px,1.45vw,17px);font-weight:700;letter-spacing:0.02em;line-height:1.25;max-width:30ch}
 
-.cn-body{position:relative;padding:18px}
-.cn-shop{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px 18px;transition:filter 500ms var(--ease-out),opacity 500ms var(--ease-out)}
-.cn-window:not([data-state="adult"]) .cn-shop{filter:blur(14px) saturate(0.4);opacity:0.35;pointer-events:none;user-select:none}
+.cn-body{position:relative;display:grid;padding:18px}
+.cn-body>*{grid-area:1/1;min-width:0}
+.cn-shop{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px 18px;transition:filter 600ms var(--ease-out),opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+.cn-window:not([data-state="adult"]) .cn-shop{filter:blur(12px) saturate(0.55);opacity:0.4;transform:scale(0.965);pointer-events:none;user-select:none}
+.cn-window[data-state="minor"] .cn-shop{filter:blur(18px) saturate(0);opacity:0.14}
 .cn-shop fieldset{border:0;min-width:0}
 .cn-shop legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cn-shop input{position:absolute;opacity:0;width:1px;height:1px}
@@ -4472,7 +4483,7 @@ html.deck-mode .va-chapters{ display:none; }
 .cn-beer[hidden]{display:none}
 .cn-beers[data-n="3"] .cn-beer{padding-block:17px}
 .cn-beer:hover{background:rgba(255,255,255,0.05)}
-.cn-beer:has(:checked){background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4)}
+.cn-beer:has(:checked){background:rgba(255,255,255,0.08);border-color:var(--cn-red-2)}
 .cn-beer i{width:14px;height:14px;border-radius:50%;background:var(--b);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28)}
 .cn-beer b{font-size:14px;font-weight:600;color:#fff;line-height:1.3}
 .cn-beer small{grid-column:2;font-size:12px;line-height:1.35;color:var(--fg-2)}
@@ -4501,26 +4512,61 @@ html.deck-mode .va-chapters{ display:none; }
   .cn-btn{width:100%}
 }
 
-/* Aviso +18 */
-.cn-gate{position:absolute;inset:18px;z-index:3;display:flex;align-items:center;justify-content:center}
-.cn-window[data-state="adult"] .cn-gate{display:none}
-.cn-gate-card{width:min(380px,100%);text-align:center;background:#0b0a09;border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:24px 22px 22px}
-@media(max-width:520px){.cn-gate{inset:14px;align-items:flex-start}}
-.cn-gate-seal{display:block;width:72px;height:72px;margin:0 auto 14px}
-.cn-gate h3{font-size:19px;font-weight:700;color:#fff;line-height:1.25;margin:0 0 8px;text-wrap:balance}
-.cn-gate p{font-size:14px;color:var(--fg-2);line-height:1.5;margin:0 0 18px}
-.cn-gate-actions{display:flex;flex-direction:column;gap:8px}
-.cn-gate-btn{width:100%;min-height:46px;padding:0 16px;border-radius:6px;cursor:pointer;font-family:var(--f-sans);font-size:15px;font-weight:600;transition:background 150ms var(--ease-out),border-color 150ms var(--ease-out)}
-.cn-gate-btn.yes{background:#fff;color:#000;border:1px solid #fff}
-.cn-gate-btn.yes:hover{background:#dedbd4}
-.cn-gate-btn.no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.28)}
-.cn-gate-btn.no:hover{border-color:rgba(255,255,255,0.6)}
-.cn-gate-btn:focus-visible{outline:2px solid var(--cn-red-2);outline-offset:2px}
-.cn-gate-minor{display:none}
-.cn-window[data-state="minor"] .cn-gate-ask{display:none}
-.cn-window[data-state="minor"] .cn-gate-minor{display:block}
-.cn-gate-minor p{margin-bottom:0}
-html.deck-mode .cn-inner{padding-block:44px 16px}
+/* Acceso +18 */
+.cn-gate{z-index:3;display:grid;place-items:center;transition:opacity 420ms var(--ease-out) 160ms,visibility 0s 580ms}
+.cn-window[data-state="adult"] .cn-gate{position:absolute;inset:18px;opacity:0;visibility:hidden;pointer-events:none}
+.cn-window:not([data-state="adult"]) .cn-gate{transition:none}
+.cn-gate-card{
+  display:grid;width:min(456px,100%);padding:26px;border-radius:12px;border:1px solid transparent;
+  background:linear-gradient(rgba(16,14,13,0.95),rgba(9,8,8,0.97)) padding-box,linear-gradient(170deg,rgba(255,255,255,0.42),rgba(255,255,255,0.09) 34%,rgba(255,255,255,0.05) 70%,rgba(215,25,31,0.55)) border-box;
+  box-shadow:0 28px 60px -18px #000;
+}
+.cn-gate-ask,.cn-gate-minor{grid-area:1/1;transition:opacity 320ms var(--ease-out),transform 320ms var(--ease-out),visibility 0s}
+.cn-gate-minor{align-self:center}
+.cn-window:not([data-state="minor"]) .cn-gate-minor,.cn-window[data-state="minor"] .cn-gate-ask{opacity:0;visibility:hidden;transform:translateY(8px)}
+.cn-gate-top{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center}
+.cn-gate-cap{display:block;width:104px;height:104px;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,0.7));transition:transform 520ms var(--ease-out),opacity 320ms var(--ease-out) 120ms}
+.cn-window[data-state="adult"] .cn-gate-cap{transform:translateY(-54px) rotate(-22deg) scale(1.08);opacity:0}
+.cn-gate-minor .cn-gate-cap{filter:grayscale(1);opacity:0.55}
+.cn-gate-tag{font-family:var(--f-mono);font-size:11px;line-height:1.4;letter-spacing:0.06em;color:#ff7b7e}
+.cn-gate h3{font-family:'Syne',var(--f-sans);font-size:25px;font-weight:800;color:var(--cn-paper);line-height:1.12;margin:6px 0 0;text-wrap:balance}
+.cn-gate h3:focus{outline:none}
+.cn-gate p{font-size:14px;color:#cfcbc4;line-height:1.5;margin:18px 0 0;text-wrap:pretty}
+.cn-gate p.cn-gate-law{margin-top:6px;font-size:13px;color:#aaa69f}
+.cn-gate-actions{display:grid;gap:10px;margin-top:20px}
+.cn-gate-btn{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none;text-align:center;
+  font-family:var(--f-sans);font-size:14px;font-weight:700;line-height:1.25;letter-spacing:0.03em;text-transform:uppercase;
+  transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out),transform 160ms var(--ease-out);
+}
+.cn-gate-btn.yes{background:var(--cn-red);color:#fff;border:1px solid var(--cn-red);box-shadow:inset 0 1px 0 rgba(255,255,255,0.24),0 12px 26px -14px var(--cn-red)}
+.cn-gate-btn.yes:hover{background:#bd1319;box-shadow:inset 0 1px 0 rgba(255,255,255,0.24),0 16px 30px -12px var(--cn-red)}
+.cn-gate-btn.no{min-height:48px;background:transparent;color:#dedad3;border:1px solid #76726c;font-weight:600}
+.cn-gate-btn.no:hover{border-color:var(--cn-paper);color:#fff;background:rgba(255,255,255,0.05)}
+.cn-gate-btn:active{transform:translateY(1px) scale(0.99)}
+.cn-gate-btn:focus-visible{outline:2px solid var(--cn-paper);outline-offset:3px}
+.cn-gate-foot{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:12px;line-height:1.4;color:#aaa69f}
+.cn-gate-foot svg{width:18px;height:12px;flex-shrink:0}
+
+/* Entrada: el panel se arma una vez, al llegar a la sección */
+.cn-gate-card,.cn-window{transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out)}
+.cn-gate-card{transition-delay:220ms}
+.cn-window.cn-wait{opacity:0;transform:translateY(22px)}
+.cn-window.cn-wait .cn-gate-card{opacity:0;transform:translateY(18px) scale(0.985)}
+@media(max-width:960px){
+  /* Mientras está cerrado, el panel mide lo que mide el acceso, no la tienda completa. */
+  .cn-window:not([data-state="adult"]) .cn-shop{position:absolute;inset:18px;overflow:hidden}
+}
+@media(max-width:480px){
+  .cn-gate-card{padding:20px 18px}
+  .cn-gate-top{grid-template-columns:76px 1fr;gap:14px}
+  .cn-gate-cap{width:76px;height:76px}
+  .cn-gate h3{font-size:20px}
+  .cn-gate-tag{font-size:10.5px;letter-spacing:0}
+  .cn-gate-btn{font-size:13px;letter-spacing:0.01em}
+  .cn-head{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){.cn-strip *,.cn-strip::before,.cn-strip::after{transition-delay:0s!important}}
 </style>
 
 <section class="cn-strip" id="cuello-negro" aria-labelledby="cn-title">
@@ -4529,13 +4575,14 @@ html.deck-mode .cn-inner{padding-block:44px 16px}
       <radialGradient id="cnShine" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></radialGradient>
       <linearGradient id="cnAlu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f2f3"/><stop offset="0.5" stop-color="#a9adb1"/><stop offset="1" stop-color="#d9dbdd"/></linearGradient>
       <symbol id="cnCap" viewBox="0 0 48 48"><path fill="currentColor" d="M45.0 22.5Q46.5 24.0 45.0 25.5Q43.6 27.0 44.5 28.8Q45.5 30.6 43.7 31.6Q41.8 32.6 42.2 34.6Q42.6 36.7 40.6 37.1Q38.5 37.5 38.3 39.5Q38.0 41.6 36.0 41.4Q33.9 41.1 33.1 43.0Q32.2 44.9 30.3 44.1Q28.4 43.3 27.0 44.9Q25.7 46.4 24.1 45.1Q22.5 43.7 20.8 44.8Q19.0 45.9 17.9 44.2Q16.8 42.4 14.8 43.0Q12.8 43.5 12.2 41.5Q11.7 39.5 9.6 39.4Q7.5 39.3 7.6 37.2Q7.6 35.2 5.7 34.5Q3.7 33.8 4.4 31.8Q5.1 29.8 3.4 28.6Q1.8 27.4 3.0 25.7Q4.2 24.0 3.0 22.3Q1.8 20.6 3.4 19.4Q5.1 18.2 4.4 16.2Q3.7 14.2 5.7 13.5Q7.6 12.8 7.6 10.8Q7.5 8.7 9.6 8.6Q11.7 8.5 12.2 6.5Q12.7 4.5 14.8 5.0Q16.8 5.6 17.9 3.8Q19.0 2.1 20.8 3.2Q22.5 4.3 24.1 2.9Q25.7 1.6 27.0 3.1Q28.4 4.7 30.3 3.9Q32.2 3.1 33.1 5.0Q33.9 6.9 36.0 6.6Q38.0 6.4 38.3 8.5Q38.5 10.5 40.6 10.9Q42.6 11.3 42.2 13.4Q41.8 15.4 43.7 16.4Q45.5 17.4 44.5 19.2Q43.6 21.0 45.0 22.5Z"/><circle cx="24" cy="24" r="16.5" fill="currentColor" stroke="#000" stroke-opacity="0.35"/><path d="M16.5 19 31.5 29M31.5 19 16.5 29" stroke="#f4f1ea" stroke-width="3.2" stroke-linecap="round"/><path fill="url(#cnShine)" d="M45.0 22.5Q46.5 24.0 45.0 25.5Q43.6 27.0 44.5 28.8Q45.5 30.6 43.7 31.6Q41.8 32.6 42.2 34.6Q42.6 36.7 40.6 37.1Q38.5 37.5 38.3 39.5Q38.0 41.6 36.0 41.4Q33.9 41.1 33.1 43.0Q32.2 44.9 30.3 44.1Q28.4 43.3 27.0 44.9Q25.7 46.4 24.1 45.1Q22.5 43.7 20.8 44.8Q19.0 45.9 17.9 44.2Q16.8 42.4 14.8 43.0Q12.8 43.5 12.2 41.5Q11.7 39.5 9.6 39.4Q7.5 39.3 7.6 37.2Q7.6 35.2 5.7 34.5Q3.7 33.8 4.4 31.8Q5.1 29.8 3.4 28.6Q1.8 27.4 3.0 25.7Q4.2 24.0 3.0 22.3Q1.8 20.6 3.4 19.4Q5.1 18.2 4.4 16.2Q3.7 14.2 5.7 13.5Q7.6 12.8 7.6 10.8Q7.5 8.7 9.6 8.6Q11.7 8.5 12.2 6.5Q12.7 4.5 14.8 5.0Q16.8 5.6 17.9 3.8Q19.0 2.1 20.8 3.2Q22.5 4.3 24.1 2.9Q25.7 1.6 27.0 3.1Q28.4 4.7 30.3 3.9Q32.2 3.1 33.1 5.0Q33.9 6.9 36.0 6.6Q38.0 6.4 38.3 8.5Q38.5 10.5 40.6 10.9Q42.6 11.3 42.2 13.4Q41.8 15.4 43.7 16.4Q45.5 17.4 44.5 19.2Q43.6 21.0 45.0 22.5Z"/></symbol>
+      <linearGradient id="cnSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaf7"/><stop offset="0.35" stop-color="#85817c"/><stop offset="0.6" stop-color="#d8d5cf"/><stop offset="1" stop-color="#55524e"/></linearGradient>
+      <symbol id="cnSeal" viewBox="0 0 48 48"><path fill="url(#cnSteel)" d="M45.0 22.5Q46.5 24.0 45.0 25.5Q43.6 27.0 44.5 28.8Q45.5 30.6 43.7 31.6Q41.8 32.6 42.2 34.6Q42.6 36.7 40.6 37.1Q38.5 37.5 38.3 39.5Q38.0 41.6 36.0 41.4Q33.9 41.1 33.1 43.0Q32.2 44.9 30.3 44.1Q28.4 43.3 27.0 44.9Q25.7 46.4 24.1 45.1Q22.5 43.7 20.8 44.8Q19.0 45.9 17.9 44.2Q16.8 42.4 14.8 43.0Q12.8 43.5 12.2 41.5Q11.7 39.5 9.6 39.4Q7.5 39.3 7.6 37.2Q7.6 35.2 5.7 34.5Q3.7 33.8 4.4 31.8Q5.1 29.8 3.4 28.6Q1.8 27.4 3.0 25.7Q4.2 24.0 3.0 22.3Q1.8 20.6 3.4 19.4Q5.1 18.2 4.4 16.2Q3.7 14.2 5.7 13.5Q7.6 12.8 7.6 10.8Q7.5 8.7 9.6 8.6Q11.7 8.5 12.2 6.5Q12.7 4.5 14.8 5.0Q16.8 5.6 17.9 3.8Q19.0 2.1 20.8 3.2Q22.5 4.3 24.1 2.9Q25.7 1.6 27.0 3.1Q28.4 4.7 30.3 3.9Q32.2 3.1 33.1 5.0Q33.9 6.9 36.0 6.6Q38.0 6.4 38.3 8.5Q38.5 10.5 40.6 10.9Q42.6 11.3 42.2 13.4Q41.8 15.4 43.7 16.4Q45.5 17.4 44.5 19.2Q43.6 21.0 45.0 22.5Z"/><circle cx="24" cy="24" r="19" fill="#070707"/><circle cx="24" cy="24" r="16.9" fill="none" stroke="#d7191f" stroke-width="0.9"/><text x="23.4" y="28.5" text-anchor="middle" font-family="Syne,Geist,sans-serif" font-weight="800" font-size="12.5" fill="#fff">+18</text></symbol>
       <symbol id="cnCan" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="currentColor"/><circle cx="24" cy="24" r="18" fill="url(#cnAlu)" stroke="#5d6165" stroke-width="0.8"/><circle cx="24" cy="24" r="15" fill="none" stroke="#6f7478" stroke-width="0.9"/><path d="M17.5 17.500a6.5 5 0 0 1 13 0c0 3-3 4.5-6.5 4.500s-6.5-1.5-6.5-4.500Z" fill="none" stroke="#6f7478" stroke-width="1"/><rect x="19.5" y="21" width="9" height="14" rx="4.5" fill="currentColor" stroke="#000" stroke-opacity="0.4" stroke-width="0.8"/><circle cx="24" cy="30.5" r="2.3" fill="#8d9296"/></symbol>
     </defs>
   </svg>
   <div class="cn-inner">
     <div class="cn-left">
       <div class="cn-flag" id="cn-flag"><h2 class="cn-wordmark" id="cn-title"><span>Cuello</span> <span>Negro</span></h2></div>
-      <p class="cn-origin" data-i="cn_origin">Cerveza artesanal hecha en Valdivia</p>
       <p class="cn-manifesto" data-i="cn_manifesto">Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em></p>
       <dl class="cn-ship">
         <dt data-i="cn_rm">Región Metropolitana</dt><dd data-i="cn_rm_t">4 a 6 días hábiles</dd>
@@ -4544,11 +4591,10 @@ html.deck-mode .cn-inner{padding-block:44px 16px}
     </div>
 
     <div class="cn-window" id="cn-window" data-state="gate">
-      <div class="cn-bar">
-        <div class="cn-dots" aria-hidden="true"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
-        <span class="cn-path">vibraalto / cuello-negro</span>
+      <header class="cn-head">
+        <div><b>Cuello Negro</b><small data-i="cn_head">Cerveza artesanal · Valdivia, Chile</small></div>
         <span class="cn-badge">+18</span>
-      </div>
+      </header>
 
       <div class="cn-warning" role="note" lang="es">
         <strong>Advertencia</strong>
@@ -4587,18 +4633,31 @@ html.deck-mode .cn-inner{padding-block:44px 16px}
 
         <div class="cn-gate" role="group" aria-labelledby="cn-gate-title" aria-describedby="cn-gate-desc">
           <div class="cn-gate-card">
-            <svg class="cn-gate-seal" viewBox="0 0 72 72" aria-hidden="true"><path d="M22 2h28l20 20v28L50 70H22L2 50V22Z" fill="#000" stroke="#fff" stroke-width="3"/><text x="36" y="46" text-anchor="middle" font-family="Geist,sans-serif" font-weight="800" font-size="27" fill="#fff">+18</text></svg>
             <div class="cn-gate-ask">
-              <h3 id="cn-gate-title" data-i="cn_gate_h">¿Eres mayor de 18 años?</h3>
-              <p id="cn-gate-desc" data-i="cn_gate_p">Confírmalo para armar tu caja. En Chile está prohibida la venta de alcohol a menores de 18 años.</p>
-              <div class="cn-gate-actions">
-                <button type="button" class="cn-gate-btn yes" data-age="adult" data-i="cn_gate_yes">Soy mayor de 18 años</button>
-                <button type="button" class="cn-gate-btn no" data-age="minor" data-i="cn_gate_no">Soy menor de 18</button>
+              <div class="cn-gate-top">
+                <svg class="cn-gate-cap" aria-hidden="true"><use href="#cnSeal"/></svg>
+                <div>
+                  <div class="cn-gate-tag" lang="en">CUELLO NEGRO EXPERIENCE</div>
+                  <h3 id="cn-gate-title" data-i="cn_gate_h">¿Eres mayor de 18 años?</h3>
+                </div>
               </div>
+              <div id="cn-gate-desc">
+                <p data-i="cn_gate_p">Confirma tu edad para acceder a nuestra selección de cervezas artesanales.</p>
+                <p class="cn-gate-law" data-i="cn_gate_law">En Chile está prohibida la venta de alcohol a menores de 18 años.</p>
+              </div>
+              <div class="cn-gate-actions">
+                <button type="button" class="cn-gate-btn yes" data-age="adult" data-i="cn_gate_yes">Sí, soy mayor de 18 años</button>
+                <button type="button" class="cn-gate-btn no" data-age="minor" data-i="cn_gate_no">Soy menor de 18 años</button>
+              </div>
+              <div class="cn-gate-foot"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#f4f1ea"/><path d="M2 1.5 28 18.5M28 1.5 2 18.5" stroke="#d7191f" stroke-width="3.6"/></svg><span data-i="cn_origin">Cerveza artesanal hecha en Valdivia.</span></div>
             </div>
-            <div class="cn-gate-minor" aria-live="polite">
-              <h3 data-i="cn_minor_h">Gracias por tu honestidad</h3>
+            <div class="cn-gate-minor">
+              <div class="cn-gate-top">
+                <svg class="cn-gate-cap" aria-hidden="true"><use href="#cnSeal"/></svg>
+                <h3 id="cn-minor-title" tabindex="-1" data-i="cn_minor_h">Gracias por tu honestidad</h3>
+              </div>
               <p data-i="cn_minor_p">Esta sección es solo para mayores de 18 años. Sigue explorando el resto de VibraAlto, que es para todos.</p>
+              <div class="cn-gate-actions"><a class="cn-gate-btn no" href="#agentes" data-i="cn_minor_go">Conocer a los agentes</a></div>
             </div>
           </div>
         </div>
@@ -4708,9 +4767,15 @@ html.deck-mode .cn-inner{padding-block:44px 16px}
     var s=b.dataset.age;
     try{if(s==='adult')sessionStorage.setItem(KEY,'adult');}catch(e){}
     setState(s);track('cn_age_gate',s);
-    if(s==='adult')shop.querySelector('input:checked').focus({preventScroll:true});
+    (s==='adult'?shop.querySelector('input:checked'):$('cn-minor-title')).focus({preventScroll:true});
   });
   new MutationObserver(function(){render(false);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  // Entrada progresiva, una sola vez. Sin IntersectionObserver o con movimiento reducido, se ve de inmediato.
+  if('IntersectionObserver' in window&&!still.matches){
+    win.classList.add('cn-wait');
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){win.classList.remove('cn-wait');o.disconnect();}},{threshold:0.08}).observe(win);
+  }
 
   // El recuadro ADVERTENCIA cubre al menos el 15% de la ventana del aviso (usamos 16%).
   function sizeWarning(){
@@ -6305,7 +6370,7 @@ html.deck-mode .cn-inner{padding-block:44px 16px}
 <script>
 const T = {
   es:{
-    cn_origin:'Cerveza artesanal hecha en Valdivia',cn_manifesto:'Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em>',cn_rm:'Región Metropolitana',cn_rm_t:'4 a 6 días hábiles',cn_reg:'Principales ciudades de regiones',cn_reg_t:'5 a 7 días hábiles',cn_l_format:'Formato',cn_l_beer:'Variedad de la caja',cn_bottle:'Botella 330 cc',cn_can:'Lata 473 ml',cn_buy:'Comprar esta caja',cn_note:'Venta por encargo, solo a mayores de 18 años. Bebe con moderación.',cn_gate_h:'¿Eres mayor de 18 años?',cn_gate_p:'Confírmalo para armar tu caja. En Chile está prohibida la venta de alcohol a menores de 18 años.',cn_gate_yes:'Soy mayor de 18 años',cn_gate_no:'Soy menor de 18',cn_minor_h:'Gracias por tu honestidad',cn_minor_p:'Esta sección es solo para mayores de 18 años. Sigue explorando el resto de VibraAlto, que es para todos.',
+    cn_origin:'Cerveza artesanal hecha en Valdivia.',cn_manifesto:'Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em>',cn_rm:'Región Metropolitana',cn_rm_t:'4 a 6 días hábiles',cn_reg:'Principales ciudades de regiones',cn_reg_t:'5 a 7 días hábiles',cn_l_format:'Formato',cn_l_beer:'Variedad de la caja',cn_bottle:'Botella 330 cc',cn_can:'Lata 473 ml',cn_buy:'Comprar esta caja',cn_note:'Venta por encargo, solo a mayores de 18 años. Bebe con moderación.',cn_gate_h:'¿Eres mayor de 18 años?',cn_gate_p:'Confirma tu edad para acceder a nuestra selección de cervezas artesanales.',cn_gate_law:'En Chile está prohibida la venta de alcohol a menores de 18 años.',cn_head:'Cerveza artesanal · Valdivia, Chile',cn_minor_go:'Conocer a los agentes',cn_gate_yes:'Sí, soy mayor de 18 años',cn_gate_no:'Soy menor de 18 años',cn_minor_h:'Gracias por tu honestidad',cn_minor_p:'Esta sección es solo para mayores de 18 años. Sigue explorando el resto de VibraAlto, que es para todos.',
     eyebrow:'Vibraalto Lab · Sistemas experimentales · EST 2025',
     headline_sub:'Eleva tu frecuencia',
     lede:'Un taller de sistemas compuestos. Afinamos 3D, IA, código y craft a la misma frecuencia hasta que el conjunto suena como una sola cosa. Aquí no se ensamblan herramientas — se compone software con oído.',
@@ -6367,7 +6432,7 @@ const T = {
     twin_launch:'El gemelo digital se abre en nerhia.com, a pantalla completa.',
   },
   en:{
-    cn_origin:'Craft beer brewed in Valdivia, Chile',cn_manifesto:'Support our free technology and help open the digital age to everyone. <em>Choose Cuello Negro beer.</em>',cn_rm:'Santiago Metropolitan Region',cn_rm_t:'4 to 6 business days',cn_reg:'Main cities in other regions',cn_reg_t:'5 to 7 business days',cn_l_format:'Format',cn_l_beer:'Beer in the box',cn_bottle:'330 cc bottle',cn_can:'473 ml can',cn_buy:'Buy this box',cn_note:'Made to order, for adults over 18 only. Drink in moderation.',cn_gate_h:'Are you over 18?',cn_gate_p:'Confirm to build your box. Selling alcohol to anyone under 18 is prohibited in Chile.',cn_gate_yes:'I am over 18',cn_gate_no:'I am under 18',cn_minor_h:'Thanks for being honest',cn_minor_p:'This section is only for adults over 18. Keep exploring the rest of VibraAlto, which is for everyone.',
+    cn_origin:'Craft beer brewed in Valdivia, Chile.',cn_manifesto:'Support our free technology and help open the digital age to everyone. <em>Choose Cuello Negro beer.</em>',cn_rm:'Santiago Metropolitan Region',cn_rm_t:'4 to 6 business days',cn_reg:'Main cities in other regions',cn_reg_t:'5 to 7 business days',cn_l_format:'Format',cn_l_beer:'Beer in the box',cn_bottle:'330 cc bottle',cn_can:'473 ml can',cn_buy:'Buy this box',cn_note:'Made to order, for adults over 18 only. Drink in moderation.',cn_gate_h:'Are you over 18?',cn_gate_p:'Confirm your age to access our selection of craft beers.',cn_gate_law:'Selling alcohol to anyone under 18 is prohibited in Chile.',cn_head:'Craft beer · Valdivia, Chile',cn_minor_go:'Meet the agents',cn_gate_yes:'Yes, I am over 18',cn_gate_no:'I am under 18',cn_minor_h:'Thanks for being honest',cn_minor_p:'This section is only for adults over 18. Keep exploring the rest of VibraAlto, which is for everyone.',
     eyebrow:'Vibraalto Lab · Experimental Systems · EST 2025',
     headline_sub:'Elevate your frequency',
     lede:'A compound systems workshop. We tune 3D, AI, code and craft to the same frequency until the whole thing sounds like one thing. We don\'t assemble tools — we compose software by ear.',
@@ -6429,7 +6494,7 @@ const T = {
     twin_launch:'The digital twin opens on nerhia.com, fullscreen.',
   },
   zh:{
-    cn_origin:'智利瓦尔迪维亚精酿啤酒',cn_manifesto:'支持我们的免费技术，让数字时代惠及每一个人。<em>选择 Cuello Negro 啤酒。</em>',cn_rm:'圣地亚哥首都大区',cn_rm_t:'4 至 6 个工作日',cn_reg:'其他大区主要城市',cn_reg_t:'5 至 7 个工作日',cn_l_format:'规格',cn_l_beer:'箱内品种',cn_bottle:'330 cc 瓶装',cn_can:'473 ml 罐装',cn_buy:'购买这一箱',cn_note:'按订单供货，仅限 18 岁以上成年人购买。请适量饮酒。',cn_gate_h:'您已年满 18 岁吗？',cn_gate_p:'请确认后再选购。智利禁止向 18 岁以下人士出售酒类。',cn_gate_yes:'我已年满 18 岁',cn_gate_no:'我未满 18 岁',cn_minor_h:'感谢您的诚实',cn_minor_p:'本区域仅限 18 岁以上人士。欢迎继续浏览 VibraAlto 的其他内容。',
+    cn_origin:'智利瓦尔迪维亚精酿啤酒。',cn_manifesto:'支持我们的免费技术，让数字时代惠及每一个人。<em>选择 Cuello Negro 啤酒。</em>',cn_rm:'圣地亚哥首都大区',cn_rm_t:'4 至 6 个工作日',cn_reg:'其他大区主要城市',cn_reg_t:'5 至 7 个工作日',cn_l_format:'规格',cn_l_beer:'箱内品种',cn_bottle:'330 cc 瓶装',cn_can:'473 ml 罐装',cn_buy:'购买这一箱',cn_note:'按订单供货，仅限 18 岁以上成年人购买。请适量饮酒。',cn_gate_h:'您已年满 18 岁吗？',cn_gate_p:'请确认您的年龄，以浏览我们的精酿啤酒。',cn_gate_law:'智利禁止向 18 岁以下人士出售酒类。',cn_head:'精酿啤酒 · 智利瓦尔迪维亚',cn_minor_go:'认识智能体',cn_gate_yes:'是，我已年满 18 岁',cn_gate_no:'我未满 18 岁',cn_minor_h:'感谢您的诚实',cn_minor_p:'本区域仅限 18 岁以上人士。欢迎继续浏览 VibraAlto 的其他内容。',
     eyebrow:'Vibraalto Lab · 实验系统 · EST 2025',
     headline_sub:'提升你的频率',
     lede:'一个复合系统工作室。我们将3D、AI、代码和工艺调谐到同一频率，直到整体听起来像一件事。我们不组装工具——我们用耳朵创作软件。',

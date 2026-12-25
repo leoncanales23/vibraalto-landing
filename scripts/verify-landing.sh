@@ -173,6 +173,15 @@ grep -Fq 'El consumo nocivo de alcohol daña tu salud.' "$landing"
 test "$(grep -c 'data-age="' "$landing")" -eq 2
 test "$(grep -c "cn_origin:'" "$landing")" -eq 3
 grep -Fq 'data-target="cuello-negro"' "$landing"
+grep -Fq 'CUELLO NEGRO EXPERIENCE' "$landing"
+grep -Fq 'class="cn-head"' "$landing"
+test "$(grep -o "cn_gate_law:'" "$landing" | wc -l)" -eq 3
+for event in cn_age_gate cn_box_select cn_shop_click; do grep -Fq "track('$event'" "$landing"; done
+# El modo presentación no fija el alto de las secciones: recortaba contenido en móvil.
+if sed -n '/^html.deck-mode .cta-section {/,/^}/p' "$landing" | grep -Eq 'overflow: *hidden|[^-]height: *100vh|max-height'; then
+  echo 'Deck mode must not clip sections' >&2
+  exit 1
+fi
 for variant in 68936927936808 68936927969576 68936928002344 68936922038568 68936922071336 68936922104104 68936922136872 68936922169640; do
   grep -Fq "'$variant'" "$landing"
 done
