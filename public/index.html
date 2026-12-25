@@ -4595,7 +4595,11 @@ html.deck-mode .va-chapters{ display:none; }
   .cn-logo{width:40px;height:40px}
   .cn-head b{font-size:12.5px}
 }
-@media(prefers-reduced-motion:reduce){.cn-strip *,.cn-strip::before,.cn-strip::after{transition-delay:0s!important}}
+/* Movimiento reducido: botellas, acceso y luz cambian de estado sin transición ni desplazamiento. */
+@media(prefers-reduced-motion:reduce){
+  .cn-strip::before,.cn-strip::after,.cn-strip *,.cn-strip *::before,.cn-strip *::after{transition:none!important}
+  .cn-lineup img,.cn-gate-ask,.cn-gate-minor,.cn-gate-cap,.cn-gate-btn:active{transform:none!important}
+}
 </style>
 
 <section class="cn-strip" id="cuello-negro" aria-labelledby="cn-title">

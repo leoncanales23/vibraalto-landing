@@ -175,6 +175,7 @@ test "$(grep -c "cn_origin:'" "$landing")" -eq 3
 grep -Fq 'data-target="cuello-negro"' "$landing"
 grep -Fq 'CUELLO NEGRO EXPERIENCE' "$landing"
 grep -Fq 'class="cn-head"' "$landing"
+grep -Fq '.cn-strip *::after{transition:none!important}' "$landing"
 for asset in logo botella-ambar botella-stout lata-ambar lata-stout lata-ipa lata-lager; do test -s "public/assets/cuello-negro/$asset.webp"; done
 test "$(grep -o "cn_gate_law:'" "$landing" | wc -l)" -eq 3
 for event in cn_age_gate cn_box_select cn_shop_click; do grep -Fq "track('$event'" "$landing"; done
