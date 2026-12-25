@@ -4401,7 +4401,23 @@ html.deck-mode .va-chapters{ display:none; }
 @media(max-width:480px){.cn-inner{padding:48px 16px}}
 
 /* Bandera */
-.cn-flag{position:relative;width:100%;aspect-ratio:3/2.15;margin:0 0 20px}
+/* Escenario: la bandera es el telón y las botellas van delante, como producto y título en un mismo plano. */
+.cn-stage{position:relative;aspect-ratio:1/0.84;margin:0 0 20px}
+.cn-flag{position:relative;width:86%;aspect-ratio:3/2.15}
+.cn-lineup{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-end;pointer-events:none;transition:opacity 500ms var(--ease-out)}
+.cn-lineup::before{content:'';position:absolute;right:-10%;bottom:-16%;width:72%;height:42%;background:radial-gradient(closest-side,rgba(255,74,78,0.5),rgba(215,25,31,0.18) 50%,transparent);opacity:0.55;transition:opacity 900ms var(--ease-out)}
+.cn-lineup[data-n="4"]::before{width:100%}
+.cn-lineup[data-n="1"]{padding-right:5%}
+.cn-lineup[data-n="1"]::before{width:56%;right:-12%}
+.cn-lineup img{position:relative;display:block;width:auto;height:94%;margin-left:-3%;opacity:0;transform:translateY(14px);filter:brightness(0.4) saturate(0.8) drop-shadow(0 14px 16px rgba(0,0,0,0.6));transition:opacity 420ms var(--ease-out),transform 520ms var(--ease-out),filter 900ms var(--ease-out)}
+.cn-lineup img:nth-child(even){z-index:1}
+.cn-lineup img.on{opacity:1;transform:none}
+.cn-lineup[data-f="lata"] img{height:66%;margin-left:0}
+.cn-lineup[data-n="4"] img{height:46%;margin-left:-1.5%}
+.cn-lineup[data-f="lata"][data-n="1"] img{height:72%}
+.cn-strip:has([data-state="adult"]) .cn-lineup img{filter:brightness(1) saturate(1) drop-shadow(0 14px 16px rgba(0,0,0,0.6))}
+.cn-strip:has([data-state="adult"]) .cn-lineup::before{opacity:1}
+.cn-strip:has([data-state="minor"]) .cn-lineup{opacity:0}
 .cn-flag canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .cn-wordmark{
   font-family:'Syne',var(--f-sans);font-weight:800;line-height:0.9;text-transform:uppercase;
@@ -4425,6 +4441,8 @@ html.deck-mode .va-chapters{ display:none; }
   box-shadow:0 40px 90px -30px #000,0 8px 24px rgba(0,0,0,0.5);
 }
 .cn-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 18px}
+.cn-logo{flex-shrink:0;width:48px;height:48px;border-radius:50%}
+.cn-head>div{flex:1;min-width:0}
 .cn-head b{display:block;font-family:'Syne',var(--f-sans);font-weight:800;font-size:17px;line-height:1.15;text-transform:uppercase;color:var(--cn-paper)}
 .cn-head small{display:block;margin-top:3px;font-family:var(--f-mono);font-size:11px;line-height:1.35;letter-spacing:0.04em;text-transform:uppercase;color:#b3afa9}
 .cn-badge{flex-shrink:0;font-family:'Syne',var(--f-sans);font-weight:800;font-size:14px;line-height:1;color:#fff;background:var(--cn-red);border-radius:999px;padding:8px 12px}
@@ -4564,15 +4582,18 @@ html.deck-mode .va-chapters{ display:none; }
   .cn-gate h3{font-size:20px}
   .cn-gate-tag{font-size:10.5px;letter-spacing:0}
   .cn-gate-btn{font-size:13px;letter-spacing:0.01em}
-  .cn-head{padding-inline:16px}
+  .cn-head{padding-inline:14px;gap:12px}
+  .cn-logo{width:44px;height:44px}
+  .cn-head b{font-size:14px}
+  .cn-head small{font-size:10px;letter-spacing:0}
 }
 @media(max-width:380px){
   .cn-gate-top{grid-template-columns:64px minmax(0,1fr);gap:12px}
   .cn-gate-cap{width:64px;height:64px}
   .cn-gate h3{font-size:17px}
-  .cn-head{gap:10px;padding-inline:14px}
-  .cn-head b{font-size:15px}
-  .cn-head small{font-size:10px;letter-spacing:0}
+  .cn-head{gap:10px}
+  .cn-logo{width:40px;height:40px}
+  .cn-head b{font-size:12.5px}
 }
 @media(prefers-reduced-motion:reduce){.cn-strip *,.cn-strip::before,.cn-strip::after{transition-delay:0s!important}}
 </style>
@@ -4590,7 +4611,10 @@ html.deck-mode .va-chapters{ display:none; }
   </svg>
   <div class="cn-inner">
     <div class="cn-left">
+      <div class="cn-stage">
       <div class="cn-flag" id="cn-flag"><h2 class="cn-wordmark" id="cn-title"><span>Cuello</span> <span>Negro</span></h2></div>
+      <div class="cn-lineup" id="cn-lineup" aria-hidden="true"></div>
+      </div>
       <p class="cn-manifesto" data-i="cn_manifesto">Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em></p>
       <dl class="cn-ship">
         <dt data-i="cn_rm">Región Metropolitana</dt><dd data-i="cn_rm_t">4 a 6 días hábiles</dd>
@@ -4600,6 +4624,7 @@ html.deck-mode .va-chapters{ display:none; }
 
     <div class="cn-window" id="cn-window" data-state="gate">
       <header class="cn-head">
+        <img class="cn-logo" src="/assets/cuello-negro/logo.webp" width="48" height="48" alt="" loading="lazy" decoding="async">
         <div><b>Cuello Negro</b><small data-i="cn_head">Cerveza artesanal · Valdivia, Chile</small></div>
         <span class="cn-badge">+18</span>
       </header>
@@ -4723,7 +4748,21 @@ html.deck-mode .va-chapters{ display:none; }
       return m.length===2?m[i%6<3?0:1]:m[Math.floor(i/6)];   // mitad y mitad, o una fila por variedad
     });
   }
+  // Botellas o latas delante de la bandera: siempre lo mismo que hay en la caja elegida.
+  var lineup=$('cn-lineup'),SIZE={'botella-ambar':286,'botella-stout':284,'lata-ambar':396,'lata-stout':400,'lata-ipa':374,'lata-lager':366};
+  function stage(){
+    var list=beer==='mixta'?BOX[fmt].mix:[beer],key=fmt+list;
+    if(lineup.dataset.k===key)return;
+    lineup.dataset.k=key;lineup.dataset.f=fmt;lineup.dataset.n=list.length;
+    lineup.replaceChildren.apply(lineup,list.map(function(k,i){
+      var m=new Image();m.alt='';m.loading='lazy';m.decoding='async';m.height=1000;m.width=SIZE[fmt+'-'+k];
+      m.style.transitionDelay=i*60+'ms,'+i*60+'ms,0ms';
+      m.onload=function(){requestAnimationFrame(function(){m.classList.add('on');});};
+      m.src='/assets/cuello-negro/'+fmt+'-'+k+'.webp';return m;
+    }));
+  }
   function render(drop){
+    stage();
     var t=tx(),b=BOX[fmt],list=contents();
     cells.forEach(function(c,i){
       var id=fmt+list[i],changed=c.dataset.k!==id,svg=c.firstChild;
@@ -4812,11 +4851,11 @@ html.deck-mode .va-chapters{ display:none; }
       });
       c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
       c.font="800 200px Syne, Geist, sans-serif";
-      var size=200*TW*0.86/Math.max(c.measureText('CUELLO').width,c.measureText('NEGRO').width);
+      var size=200*TW*0.72/Math.max(c.measureText('CUELLO').width,c.measureText('NEGRO').width);
       c.font='800 '+size+'px Syne, Geist, sans-serif';
       [['CUELLO',TH/2-size*0.43],['NEGRO',TH/2+size*0.47]].forEach(function(l){
-        c.strokeStyle='#f4f1ea';c.lineWidth=30;c.strokeText(l[0],TW/2,l[1]);
-        c.fillStyle='#0a0a0a';c.fillText(l[0],TW/2,l[1]);
+        c.strokeStyle='#f4f1ea';c.lineWidth=30;c.strokeText(l[0],TW*0.405,l[1]);
+        c.fillStyle='#0a0a0a';c.fillText(l[0],TW*0.405,l[1]);
       });
     }
     var W=0,H=0,t=2.2,wind=1,gust=0,raf=0,last=0,seen=false;
