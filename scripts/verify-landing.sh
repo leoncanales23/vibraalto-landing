@@ -165,6 +165,18 @@ test "$(grep -c 'class="cst-tela"' "$landing")" -eq 4
 test "$(grep -c 'class="cst-gyro"' "$landing")" -eq 4
 grep -Fq "family=Syne:wght@800" "$landing"
 
+# Cuello Negro: aviso +18, ADVERTENCIA legal y caja de 24 con las variantes reales de Shopify.
+grep -Fq '<section class="cn-strip" id="cuello-negro"' "$landing"
+grep -Fq 'id="cn-window" data-state="gate"' "$landing"
+grep -Fq 'id="cn-shop" inert' "$landing"
+grep -Fq 'El consumo nocivo de alcohol daña tu salud.' "$landing"
+test "$(grep -c 'data-age="' "$landing")" -eq 2
+test "$(grep -c "cn_origin:'" "$landing")" -eq 3
+grep -Fq 'data-target="cuello-negro"' "$landing"
+for variant in 68936927936808 68936927969576 68936928002344 68936922038568 68936922071336 68936922104104 68936922136872 68936922169640; do
+  grep -Fq "'$variant'" "$landing"
+done
+
 node scripts/test-exoleon-ui.js
 node scripts/test-exoleon-orbit.js
 
