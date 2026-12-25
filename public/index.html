@@ -3141,6 +3141,7 @@ html.deck-mode #deck-counter { display: flex; align-items: baseline; gap: 2px; }
     <a class="vb-item" data-id="nexus"   href="https://nexus.vibraalto.cl/va">NEXUS</a>
     <a class="vb-item" data-id="observatorio" href="https://nerhia.cl">OBSERVATORIO</a>
     <a class="vb-item" data-id="hub"     href="https://hub.vibraalto.cl">HUB</a>
+    <a class="vb-item" data-id="cuello-negro" href="#cuello-negro">CUELLO NEGRO</a>
     <a class="vb-item" data-id="jarvis"  href="https://jarvis-vibraaltoai.web.app/">J.A.R.V.I.S</a>
     <a class="vb-item" data-id="lc"      href="https://lc.vibraalto.cl">LC</a>
     <a class="vb-item vb-admin" data-id="aura" href="https://vibrahalo-mempalace.vercel.app/public">AURA <span class="vb-lock">&middot;</span></a>
@@ -4372,6 +4373,420 @@ html.deck-mode .va-chapters{ display:none; }
 </div>
 
 
+
+<!-- ═══ CUELLO NEGRO · CERVEZA DE VALDIVIA EN EL ECOSISTEMA VIBRAALTO ═══ -->
+<style>
+/* CUELLO NEGRO · bandera de Valdivia en tela viva + "arma tu caja de 24" con aviso +18 */
+.cn-strip{
+  --cn-red:#d7191f;--cn-red-2:#ff4a4e;--cn-paper:#f4f1ea;
+  position:relative;overflow:hidden;background:#070707;isolation:isolate;
+  border-block:1px solid rgba(215,25,31,0.22);
+}
+.cn-strip::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 55% 70% at 22% 45%,rgba(215,25,31,0.14),transparent 70%);
+}
+.cn-inner{
+  max-width:var(--maxw);margin:0 auto;padding:56px 24px;width:100%;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;
+}
+@media(max-width:960px){.cn-inner{grid-template-columns:minmax(0,1fr);gap:36px;max-width:640px}}
+@media(max-width:480px){.cn-inner{padding:48px 16px}}
+
+/* Bandera */
+.cn-flag{position:relative;width:100%;aspect-ratio:3/2.15;margin:0 0 20px}
+.cn-flag canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.cn-wordmark{
+  font-family:'Syne',var(--f-sans);font-weight:800;line-height:0.9;text-transform:uppercase;
+  font-size:clamp(44px,7vw,84px);color:var(--cn-paper);margin:0;
+}
+.cn-wordmark span{display:block}
+.cn-flag.is-cloth .cn-wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cn-origin{font-family:var(--f-mono);font-size:12px;letter-spacing:0.08em;color:rgba(255,255,255,0.72)}
+.cn-manifesto{margin-top:12px;font-size:clamp(18px,1.9vw,22px);line-height:1.42;color:var(--fg-1);max-width:30em;text-wrap:pretty}
+.cn-manifesto em{font-style:normal;color:#fff;font-weight:600}
+.cn-ship{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;line-height:1.45;color:var(--fg-2);border-top:1px solid rgba(255,255,255,0.1);padding-top:18px}
+.cn-ship dt{color:#fff;font-weight:600}
+.cn-ship dd{margin:0}
+
+/* Ventana */
+.cn-window{
+  position:relative;border-radius:10px;overflow:hidden;background:#0c0b0a;
+  border:1px solid rgba(255,255,255,0.12);box-shadow:0 30px 80px -24px rgba(0,0,0,0.9);
+}
+.cn-bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:rgba(255,255,255,0.03)}
+.cn-dots{display:flex;gap:5px}
+.cn-dots span{width:9px;height:9px;border-radius:50%}
+.cn-path{flex:1;font-family:var(--f-mono);font-size:11px;color:rgba(255,255,255,0.6);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cn-badge{font-family:var(--f-mono);font-size:11px;font-weight:700;color:#fff;background:var(--cn-red);border-radius:3px;padding:2px 7px}
+
+/* Advertencia legal (Ley 19.925, art. 40 bis; reglamento DS 1/2023 Minsal, art. 7):
+   recuadro negro, letras blancas mayúsculas, esquina superior derecha, >=15% del aviso. */
+.cn-warning{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;
+  gap:4px;padding:14px 18px;background:#000;color:#fff;
+  border-block:1px solid #fff;text-transform:uppercase;font-family:var(--f-sans);min-height:100px;
+}
+.cn-warning strong{font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:0.06em}
+.cn-warning span{font-size:clamp(14px,1.45vw,17px);font-weight:700;letter-spacing:0.02em;line-height:1.25;max-width:30ch}
+
+.cn-body{position:relative;padding:18px}
+.cn-shop{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px 18px;transition:filter 500ms var(--ease-out),opacity 500ms var(--ease-out)}
+.cn-window:not([data-state="adult"]) .cn-shop{filter:blur(14px) saturate(0.4);opacity:0.35;pointer-events:none;user-select:none}
+.cn-shop fieldset{border:0;min-width:0}
+.cn-shop legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cn-shop input{position:absolute;opacity:0;width:1px;height:1px}
+
+.cn-format{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:#191715;border-radius:7px;padding:3px}
+.cn-format label{position:relative;display:block;cursor:pointer;text-align:center;font-size:14px;font-weight:600;color:var(--fg-2);padding:10px 6px;border-radius:5px;transition:background 180ms var(--ease-out),color 180ms var(--ease-out)}
+.cn-format label:hover{color:#fff}
+.cn-format label:has(:checked){background:var(--cn-paper);color:#0a0a0a}
+.cn-format label:has(:focus-visible),.cn-beer:has(:focus-visible){outline:2px solid var(--cn-red-2);outline-offset:2px}
+
+/* La caja: vista desde arriba, con su cara frontal */
+.cn-crate{align-self:start;container-type:inline-size}
+.cn-crate-in{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:1px;padding:7px;
+  background:#1c130b;border:7px solid #b98a55;border-bottom-color:#a67845;border-radius:5px 5px 0 0;
+  box-shadow:inset 0 10px 22px rgba(0,0,0,0.75);
+}
+.cn-slot{aspect-ratio:1;display:block;background:radial-gradient(circle,rgba(0,0,0,0.55) 45%,transparent 72%)}
+.cn-slot svg{display:block;width:100%;height:100%;will-change:transform;transition:opacity 180ms var(--ease-out)}
+.cn-crate[data-focus] .cn-slot svg{opacity:0.22}
+.cn-crate[data-focus="ambar"] .cn-slot[data-b="ambar"] svg,
+.cn-crate[data-focus="stout"] .cn-slot[data-b="stout"] svg,
+.cn-crate[data-focus="ipa"] .cn-slot[data-b="ipa"] svg,
+.cn-crate[data-focus="lager"] .cn-slot[data-b="lager"] svg{opacity:1}
+.cn-crate-front{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 4cqw 10px;
+  background:linear-gradient(#c89a63,#b18049);color:#1a0f06;border-radius:0 0 5px 5px;
+  font-family:'Syne',var(--f-sans);font-weight:800;font-size:clamp(9px,4.5cqw,15px);line-height:1.2;text-transform:uppercase;white-space:nowrap;
+}
+.cn-crate-front span:last-child{font-family:var(--f-mono);font-size:clamp(10px,4.2cqw,13px);font-weight:700;text-transform:none;white-space:nowrap}
+
+.cn-beers{display:flex;flex-direction:column;gap:4px}
+.cn-beer{
+  position:relative;display:grid;grid-template-columns:14px 1fr;column-gap:10px;align-items:center;cursor:pointer;
+  padding:7px 10px;border-radius:6px;border:1px solid transparent;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out);
+}
+.cn-beer[hidden]{display:none}
+.cn-beers[data-n="3"] .cn-beer{padding-block:17px}
+.cn-beer:hover{background:rgba(255,255,255,0.05)}
+.cn-beer:has(:checked){background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4)}
+.cn-beer i{width:14px;height:14px;border-radius:50%;background:var(--b);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28)}
+.cn-beer b{font-size:14px;font-weight:600;color:#fff;line-height:1.3}
+.cn-beer small{grid-column:2;font-size:12px;line-height:1.35;color:var(--fg-2)}
+
+.cn-buy{grid-column:1/-1;display:flex;align-items:center;gap:14px;border-top:1px solid rgba(255,255,255,0.1);padding-top:16px}
+.cn-thumb{width:76px;height:76px;border-radius:6px;object-fit:cover;background:#1a1715;flex-shrink:0}
+.cn-price{flex:1;min-width:0}
+.cn-price b{display:block;font-size:26px;line-height:1.1;color:#fff;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.cn-price small{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:var(--fg-2)}
+.cn-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;
+  background:var(--cn-red);color:#fff;text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap;
+  transition:background 150ms var(--ease-out),transform 150ms var(--ease-out);
+}
+.cn-btn:hover{background:#b91218}
+.cn-btn:active{transform:scale(0.98)}
+.cn-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cn-note{grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--fg-2)}
+.cn-note a{color:#fff;text-underline-offset:3px}
+@media(max-width:520px){
+  .cn-body{padding:14px}
+  .cn-shop{grid-template-columns:minmax(0,1fr)}
+  .cn-beer{padding-block:9px}
+  .cn-beers[data-n="3"] .cn-beer{padding-block:11px}
+  .cn-buy{flex-wrap:wrap}
+  .cn-btn{width:100%}
+}
+
+/* Aviso +18 */
+.cn-gate{position:absolute;inset:18px;z-index:3;display:flex;align-items:center;justify-content:center}
+.cn-window[data-state="adult"] .cn-gate{display:none}
+.cn-gate-card{width:min(380px,100%);text-align:center;background:#0b0a09;border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:24px 22px 22px}
+@media(max-width:520px){.cn-gate{inset:14px;align-items:flex-start}}
+.cn-gate-seal{display:block;width:72px;height:72px;margin:0 auto 14px}
+.cn-gate h3{font-size:19px;font-weight:700;color:#fff;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.cn-gate p{font-size:14px;color:var(--fg-2);line-height:1.5;margin:0 0 18px}
+.cn-gate-actions{display:flex;flex-direction:column;gap:8px}
+.cn-gate-btn{width:100%;min-height:46px;padding:0 16px;border-radius:6px;cursor:pointer;font-family:var(--f-sans);font-size:15px;font-weight:600;transition:background 150ms var(--ease-out),border-color 150ms var(--ease-out)}
+.cn-gate-btn.yes{background:#fff;color:#000;border:1px solid #fff}
+.cn-gate-btn.yes:hover{background:#dedbd4}
+.cn-gate-btn.no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.28)}
+.cn-gate-btn.no:hover{border-color:rgba(255,255,255,0.6)}
+.cn-gate-btn:focus-visible{outline:2px solid var(--cn-red-2);outline-offset:2px}
+.cn-gate-minor{display:none}
+.cn-window[data-state="minor"] .cn-gate-ask{display:none}
+.cn-window[data-state="minor"] .cn-gate-minor{display:block}
+.cn-gate-minor p{margin-bottom:0}
+html.deck-mode .cn-inner{padding-block:44px 16px}
+</style>
+
+<section class="cn-strip" id="cuello-negro" aria-labelledby="cn-title">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="cnShine" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></radialGradient>
+      <linearGradient id="cnAlu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f2f3"/><stop offset="0.5" stop-color="#a9adb1"/><stop offset="1" stop-color="#d9dbdd"/></linearGradient>
+      <symbol id="cnCap" viewBox="0 0 48 48"><path fill="currentColor" d="M45.0 22.5Q46.5 24.0 45.0 25.5Q43.6 27.0 44.5 28.8Q45.5 30.6 43.7 31.6Q41.8 32.6 42.2 34.6Q42.6 36.7 40.6 37.1Q38.5 37.5 38.3 39.5Q38.0 41.6 36.0 41.4Q33.9 41.1 33.1 43.0Q32.2 44.9 30.3 44.1Q28.4 43.3 27.0 44.9Q25.7 46.4 24.1 45.1Q22.5 43.7 20.8 44.8Q19.0 45.9 17.9 44.2Q16.8 42.4 14.8 43.0Q12.8 43.5 12.2 41.5Q11.7 39.5 9.6 39.4Q7.5 39.3 7.6 37.2Q7.6 35.2 5.7 34.5Q3.7 33.8 4.4 31.8Q5.1 29.8 3.4 28.6Q1.8 27.4 3.0 25.7Q4.2 24.0 3.0 22.3Q1.8 20.6 3.4 19.4Q5.1 18.2 4.4 16.2Q3.7 14.2 5.7 13.5Q7.6 12.8 7.6 10.8Q7.5 8.7 9.6 8.6Q11.7 8.5 12.2 6.5Q12.7 4.5 14.8 5.0Q16.8 5.6 17.9 3.8Q19.0 2.1 20.8 3.2Q22.5 4.3 24.1 2.9Q25.7 1.6 27.0 3.1Q28.4 4.7 30.3 3.9Q32.2 3.1 33.1 5.0Q33.9 6.9 36.0 6.6Q38.0 6.4 38.3 8.5Q38.5 10.5 40.6 10.9Q42.6 11.3 42.2 13.4Q41.8 15.4 43.7 16.4Q45.5 17.4 44.5 19.2Q43.6 21.0 45.0 22.5Z"/><circle cx="24" cy="24" r="16.5" fill="currentColor" stroke="#000" stroke-opacity="0.35"/><path d="M16.5 19 31.5 29M31.5 19 16.5 29" stroke="#f4f1ea" stroke-width="3.2" stroke-linecap="round"/><path fill="url(#cnShine)" d="M45.0 22.5Q46.5 24.0 45.0 25.5Q43.6 27.0 44.5 28.8Q45.5 30.6 43.7 31.6Q41.8 32.6 42.2 34.6Q42.6 36.7 40.6 37.1Q38.5 37.5 38.3 39.5Q38.0 41.6 36.0 41.4Q33.9 41.1 33.1 43.0Q32.2 44.9 30.3 44.1Q28.4 43.3 27.0 44.9Q25.7 46.4 24.1 45.1Q22.5 43.7 20.8 44.8Q19.0 45.9 17.9 44.2Q16.8 42.4 14.8 43.0Q12.8 43.5 12.2 41.5Q11.7 39.5 9.6 39.4Q7.5 39.3 7.6 37.2Q7.6 35.2 5.7 34.5Q3.7 33.8 4.4 31.8Q5.1 29.8 3.4 28.6Q1.8 27.4 3.0 25.7Q4.2 24.0 3.0 22.3Q1.8 20.6 3.4 19.4Q5.1 18.2 4.4 16.2Q3.7 14.2 5.7 13.5Q7.6 12.8 7.6 10.8Q7.5 8.7 9.6 8.6Q11.7 8.5 12.2 6.5Q12.7 4.5 14.8 5.0Q16.8 5.6 17.9 3.8Q19.0 2.1 20.8 3.2Q22.5 4.3 24.1 2.9Q25.7 1.6 27.0 3.1Q28.4 4.7 30.3 3.9Q32.2 3.1 33.1 5.0Q33.9 6.9 36.0 6.6Q38.0 6.4 38.3 8.5Q38.5 10.5 40.6 10.9Q42.6 11.3 42.2 13.4Q41.8 15.4 43.7 16.4Q45.5 17.4 44.5 19.2Q43.6 21.0 45.0 22.5Z"/></symbol>
+      <symbol id="cnCan" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="currentColor"/><circle cx="24" cy="24" r="18" fill="url(#cnAlu)" stroke="#5d6165" stroke-width="0.8"/><circle cx="24" cy="24" r="15" fill="none" stroke="#6f7478" stroke-width="0.9"/><path d="M17.5 17.500a6.5 5 0 0 1 13 0c0 3-3 4.5-6.5 4.500s-6.5-1.5-6.5-4.500Z" fill="none" stroke="#6f7478" stroke-width="1"/><rect x="19.5" y="21" width="9" height="14" rx="4.5" fill="currentColor" stroke="#000" stroke-opacity="0.4" stroke-width="0.8"/><circle cx="24" cy="30.5" r="2.3" fill="#8d9296"/></symbol>
+    </defs>
+  </svg>
+  <div class="cn-inner">
+    <div class="cn-left">
+      <div class="cn-flag" id="cn-flag"><h2 class="cn-wordmark" id="cn-title"><span>Cuello</span> <span>Negro</span></h2></div>
+      <p class="cn-origin" data-i="cn_origin">Cerveza artesanal hecha en Valdivia</p>
+      <p class="cn-manifesto" data-i="cn_manifesto">Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em></p>
+      <dl class="cn-ship">
+        <dt data-i="cn_rm">Región Metropolitana</dt><dd data-i="cn_rm_t">4 a 6 días hábiles</dd>
+        <dt data-i="cn_reg">Principales ciudades de regiones</dt><dd data-i="cn_reg_t">5 a 7 días hábiles</dd>
+      </dl>
+    </div>
+
+    <div class="cn-window" id="cn-window" data-state="gate">
+      <div class="cn-bar">
+        <div class="cn-dots" aria-hidden="true"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+        <span class="cn-path">vibraalto / cuello-negro</span>
+        <span class="cn-badge">+18</span>
+      </div>
+
+      <div class="cn-warning" role="note" lang="es">
+        <strong>Advertencia</strong>
+        <span>El consumo nocivo de alcohol daña tu salud.</span>
+      </div>
+
+      <div class="cn-body" id="cn-body">
+        <div class="cn-shop" id="cn-shop" inert>
+          <fieldset class="cn-format">
+            <legend data-i="cn_l_format">Formato</legend>
+            <label><input type="radio" name="cn-format" value="botella" checked><span data-i="cn_bottle">Botella 330 cc</span></label>
+            <label><input type="radio" name="cn-format" value="lata"><span data-i="cn_can">Lata 473 ml</span></label>
+          </fieldset>
+
+          <div class="cn-crate" id="cn-crate" role="img" aria-label="Caja de 24">
+            <div class="cn-crate-in" id="cn-slots"></div>
+            <div class="cn-crate-front"><span>Cuello Negro</span><span id="cn-count"></span></div>
+          </div>
+
+          <fieldset class="cn-beers" id="cn-beers">
+            <legend data-i="cn_l_beer">Variedad de la caja</legend>
+            <label class="cn-beer" data-beer="mixta" style="--b:conic-gradient(#d0262b 0 25%,#e3a91b 0 50%,#a8bf22 0 75%,#1f1e20 0)"><input type="radio" name="cn-beer" value="mixta" checked><i></i><b></b><small></small></label>
+            <label class="cn-beer" data-beer="ambar" style="--b:#d0262b"><input type="radio" name="cn-beer" value="ambar"><i></i><b></b><small></small></label>
+            <label class="cn-beer" data-beer="stout" style="--b:#1f1e20"><input type="radio" name="cn-beer" value="stout"><i></i><b></b><small></small></label>
+            <label class="cn-beer" data-beer="ipa" style="--b:#a8bf22"><input type="radio" name="cn-beer" value="ipa"><i></i><b></b><small></small></label>
+            <label class="cn-beer" data-beer="lager" style="--b:#e3a91b"><input type="radio" name="cn-beer" value="lager"><i></i><b></b><small></small></label>
+          </fieldset>
+
+          <div class="cn-buy">
+            <img class="cn-thumb" id="cn-thumb" alt="" width="76" height="76" loading="lazy" decoding="async">
+            <div class="cn-price" aria-live="polite"><b id="cn-price"></b><small id="cn-unit"></small></div>
+            <a class="cn-btn" id="cn-buy" href="https://etsm9p-h1.myshopify.com/?utm_source=vibraalto&amp;utm_medium=landing&amp;utm_campaign=cuello_negro" target="_blank" rel="noopener" data-i="cn_buy">Comprar esta caja</a>
+          </div>
+          <p class="cn-note" data-i="cn_note">Venta por encargo, solo a mayores de 18 años. Bebe con moderación.</p>
+        </div>
+
+        <div class="cn-gate" role="group" aria-labelledby="cn-gate-title" aria-describedby="cn-gate-desc">
+          <div class="cn-gate-card">
+            <svg class="cn-gate-seal" viewBox="0 0 72 72" aria-hidden="true"><path d="M22 2h28l20 20v28L50 70H22L2 50V22Z" fill="#000" stroke="#fff" stroke-width="3"/><text x="36" y="46" text-anchor="middle" font-family="Geist,sans-serif" font-weight="800" font-size="27" fill="#fff">+18</text></svg>
+            <div class="cn-gate-ask">
+              <h3 id="cn-gate-title" data-i="cn_gate_h">¿Eres mayor de 18 años?</h3>
+              <p id="cn-gate-desc" data-i="cn_gate_p">Confírmalo para armar tu caja. En Chile está prohibida la venta de alcohol a menores de 18 años.</p>
+              <div class="cn-gate-actions">
+                <button type="button" class="cn-gate-btn yes" data-age="adult" data-i="cn_gate_yes">Soy mayor de 18 años</button>
+                <button type="button" class="cn-gate-btn no" data-age="minor" data-i="cn_gate_no">Soy menor de 18</button>
+              </div>
+            </div>
+            <div class="cn-gate-minor" aria-live="polite">
+              <h3 data-i="cn_minor_h">Gracias por tu honestidad</h3>
+              <p data-i="cn_minor_p">Esta sección es solo para mayores de 18 años. Sigue explorando el resto de VibraAlto, que es para todos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  'use strict';
+  var win=document.getElementById('cn-window');
+  if(!win)return;
+  var $=function(id){return document.getElementById(id);};
+  var shop=$('cn-shop'),body=$('cn-body'),crate=$('cn-crate'),slots=$('cn-slots'),beers=$('cn-beers');
+  var warn=win.querySelector('.cn-warning');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var KEY='va-cn-age';
+
+  // Catálogo: copia de los productos activos en Shopify (precio, variantes y fichas).
+  // Si cambia un precio o una variante en la tienda, se actualiza aquí.
+  var SHOP='https://etsm9p-h1.myshopify.com/products/',CDN='https://cdn.shopify.com/s/files/1/1026/6784/5928/files/';
+  var UTM='utm_source=vibraalto&utm_medium=landing&utm_campaign=cuello_negro';
+  var COLOR={ambar:'#d0262b',stout:'#1f1e20',ipa:'#a8bf22',lager:'#e3a91b'};
+  var NAME={ambar:'Ámbar',stout:'Stout',ipa:'IPA',lager:'Lager'};
+  var BOX={
+    botella:{handle:'caja-mixta-cuello-negro-botellas-12-ambar-12-stout',price:67200,unit:2800,mix:['ambar','stout'],
+      variant:{mixta:'68936927936808',ambar:'68936927969576',stout:'68936928002344'},
+      spec:{ambar:'Pale Ale, 5,8°',stout:'Foreign Extra, 8°'},
+      img:{mixta:'cn-botellas-ambar-stout.jpg',ambar:'cn-botella-ambar.jpg',stout:'cn-botella-stout.jpg'}},
+    lata:{handle:'caja-mixta-cuello-negro-latas-12-ambar-12-stout',price:79200,unit:3300,mix:['ambar','stout','ipa','lager'],
+      variant:{mixta:'68936922038568',ambar:'68936922071336',stout:'68936922104104',ipa:'68936922136872',lager:'68936922169640'},
+      spec:{ambar:'English Pale Ale, 5,8°, 47 IBU',stout:'Foreign Extra, 8°, 56 IBU',ipa:'Session, 4,7°, 31 IBU',lager:'Czech Pils, 4,9°, 25 IBU'},
+      img:{mixta:'cn-latas-ambar-stout-ipa-lager.jpg',ambar:'cn-lata-ambar.jpg',stout:'cn-lata-stout.jpg',ipa:'cn-lata-ipa.jpg',lager:'cn-lata-lager.jpg'}}
+  };
+  var TX={
+    es:{mix:'Mixta',each:'{n} de cada una',only:'24 {b}',un:{botella:'24 botellas',lata:'24 latas'},per:{botella:'por botella',lata:'por lata'},tax:'IVA e ILA incluidos',box:'Caja de {u}: {c}'},
+    en:{mix:'Mixed',each:'{n} of each',only:'24 {b}',un:{botella:'24 bottles',lata:'24 cans'},per:{botella:'per bottle',lata:'per can'},tax:'taxes included',box:'Box of {u}: {c}'},
+    zh:{mix:'混合装',each:'每种 {n} 个',only:'24 × {b}',un:{botella:'24 瓶',lata:'24 罐'},per:{botella:'每瓶',lata:'每罐'},tax:'含税',box:'{u}：{c}'}
+  };
+  var fmt='botella',beer='mixta';
+  function tx(){return TX[(document.documentElement.lang||'es').slice(0,2)]||TX.es;}
+  function clp(n){return '$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');}
+  function track(event,detail){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:event,cn_detail:detail||''});}
+
+  // 24 posiciones fijas; solo cambia qué hay en cada una.
+  var cells=[];
+  for(var i=0;i<24;i++){
+    var s=document.createElement('span');s.className='cn-slot';
+    s.innerHTML='<svg><use/></svg>';slots.appendChild(s);cells.push(s);
+  }
+  function contents(){
+    var m=BOX[fmt].mix;
+    return cells.map(function(_,i){
+      if(beer!=='mixta')return beer;
+      return m.length===2?m[i%6<3?0:1]:m[Math.floor(i/6)];   // mitad y mitad, o una fila por variedad
+    });
+  }
+  function render(drop){
+    var t=tx(),b=BOX[fmt],list=contents();
+    cells.forEach(function(c,i){
+      var id=fmt+list[i],changed=c.dataset.k!==id,svg=c.firstChild;
+      c.dataset.k=id;c.dataset.b=list[i];svg.style.color=COLOR[list[i]];
+      svg.firstChild.setAttribute('href',fmt==='botella'?'#cnCap':'#cnCan');
+      if((drop||changed)&&!still.matches&&svg.animate&&win.dataset.state==='adult'){
+        svg.animate([{transform:'translateY(-70%) scale(1.35)',opacity:0},{transform:'none',opacity:1,offset:0.7},{transform:'scale(0.95)',offset:0.84},{transform:'none',opacity:1}],
+          {duration:380,delay:(i%6)*28+Math.floor(i/6)*70,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards'});
+      }
+    });
+    beers.querySelectorAll('.cn-beer').forEach(function(l){
+      var k=l.dataset.beer,mix=k==='mixta';
+      l.hidden=!b.variant[k];
+      l.querySelector('input').checked=k===beer;
+      l.querySelector('b').textContent=mix?t.mix:NAME[k];
+      l.querySelector('small').textContent=mix?t.each.replace('{n}',24/b.mix.length):b.spec[k];
+    });
+    beers.dataset.n=b.mix.length+1;
+    beers.querySelector('i').style.background='conic-gradient('+b.mix.map(function(k,i){var w=100/b.mix.length;return COLOR[k]+' '+i*w+'% '+(i+1)*w+'%';}).join(',')+')';
+    var what=beer==='mixta'?b.mix.map(function(k){return 24/b.mix.length+' '+NAME[k];}).join(', '):t.only.replace('{b}',NAME[beer]);
+    crate.setAttribute('aria-label',t.box.replace('{u}',t.un[fmt]).replace('{c}',what));
+    $('cn-count').textContent=t.un[fmt];
+    $('cn-price').textContent=clp(b.price);
+    $('cn-unit').textContent=clp(b.unit)+' '+t.per[fmt]+', '+t.tax;
+    $('cn-buy').href=SHOP+b.handle+'?variant='+b.variant[beer]+'&'+UTM+'&utm_content='+fmt+'_'+beer;
+    if(win.dataset.state==='adult')$('cn-thumb').src=CDN+b.img[beer]+'?width=200';
+  }
+  shop.addEventListener('change',function(ev){
+    if(ev.target.name==='cn-format'){fmt=ev.target.value;if(!BOX[fmt].variant[beer])beer='mixta';}
+    else beer=ev.target.value;
+    crate.removeAttribute('data-focus');
+    render(false);track('cn_box_select',fmt+'_'+beer);
+  });
+  // En la caja mixta, pasar por una variedad muestra dónde está dentro de la caja.
+  beers.addEventListener('pointerover',function(ev){
+    var l=ev.target.closest('.cn-beer');
+    if(ev.pointerType==='mouse'&&l&&beer==='mixta'&&l.dataset.beer!=='mixta')crate.dataset.focus=l.dataset.beer;
+    else crate.removeAttribute('data-focus');
+  });
+  beers.addEventListener('pointerleave',function(){crate.removeAttribute('data-focus');});
+  $('cn-buy').addEventListener('click',function(){track('cn_shop_click',fmt+'_'+beer);});
+
+  function setState(s){win.dataset.state=s;shop.inert=s!=='adult';render(s==='adult');}
+  var saved=null;try{saved=sessionStorage.getItem(KEY);}catch(e){}
+  setState(saved==='adult'?'adult':'gate');
+  win.addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-age]');
+    if(!b)return;
+    var s=b.dataset.age;
+    try{if(s==='adult')sessionStorage.setItem(KEY,'adult');}catch(e){}
+    setState(s);track('cn_age_gate',s);
+    if(s==='adult')shop.querySelector('input:checked').focus({preventScroll:true});
+  });
+  new MutationObserver(function(){render(false);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  // El recuadro ADVERTENCIA cubre al menos el 15% de la ventana del aviso (usamos 16%).
+  function sizeWarning(){
+    var rest=win.offsetHeight-warn.offsetHeight;
+    warn.style.minHeight=Math.max(100,Math.ceil(rest*0.16/0.84))+'px';
+  }
+  sizeWarning();
+  if('ResizeObserver' in window)new ResizeObserver(sizeWarning).observe(body);
+  else window.addEventListener('resize',sizeWarning);
+
+  // ── Bandera de Valdivia: tela dibujada por franjas, con el nombre impreso ──
+  (function(){
+    var box=$('cn-flag'),cv=document.createElement('canvas'),g=cv.getContext('2d');
+    if(!g)return;
+    cv.setAttribute('aria-hidden','true');
+    var TW=1200,TH=800,tex=document.createElement('canvas');tex.width=TW;tex.height=TH;
+    function paint(){
+      var c=tex.getContext('2d');
+      c.fillStyle='#f4f1ea';c.fillRect(0,0,TW,TH);
+      c.fillStyle='#c8141b';
+      [-1,1].forEach(function(d){
+        c.save();c.translate(TW/2,TH/2);c.rotate(d*Math.atan2(TH,TW));
+        c.fillRect(-800,-38,1600,76);
+        for(var x=-740,n=0;x<=740;x+=100,n++){c.beginPath();c.arc(x,(n%2?1:-1)*42,25,0,7);c.fill();}
+        c.restore();
+      });
+      c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+      c.font="800 200px Syne, Geist, sans-serif";
+      var size=200*TW*0.86/Math.max(c.measureText('CUELLO').width,c.measureText('NEGRO').width);
+      c.font='800 '+size+'px Syne, Geist, sans-serif';
+      [['CUELLO',TH/2-size*0.43],['NEGRO',TH/2+size*0.47]].forEach(function(l){
+        c.strokeStyle='#f4f1ea';c.lineWidth=30;c.strokeText(l[0],TW/2,l[1]);
+        c.fillStyle='#0a0a0a';c.fillText(l[0],TW/2,l[1]);
+      });
+    }
+    var W=0,H=0,t=2.2,wind=1,gust=0,raf=0,last=0,seen=false;
+    function size(){
+      var r=Math.min(window.devicePixelRatio||1,2);
+      W=cv.width=Math.round(box.clientWidth*r);H=cv.height=Math.round(box.clientHeight*r);
+    }
+    function draw(){
+      if(!W)return;
+      g.clearRect(0,0,W,H);
+      var pole=Math.round(W*0.014),fw=W*0.965-pole,fh=fw*TH/TW*0.97,top=(H-fh)/2,step=Math.max(2,Math.round(W/500)),a=H*0.034*wind;
+      for(var x=0;x<fw;x+=step){
+        var u=x/fw,p=u*7.6-t*2.1,q=u*13-t*3.1,env=Math.min(1,u*2.4)*(0.55+u*0.45);
+        var y=(Math.sin(p)+0.32*Math.sin(q))*a*env+u*u*H*0.012;
+        var slope=(Math.cos(p)+0.5*Math.cos(q))*env*Math.min(1.5,wind);
+        g.drawImage(tex,u*TW,0,Math.min(step/fw*TW,TW-u*TW),TH,pole+x,top+y,step,fh);
+        g.fillStyle=slope>0?'rgba(12,6,4,'+(slope*0.3).toFixed(3)+')':'rgba(255,255,255,'+(-slope*0.13).toFixed(3)+')';
+        g.fillRect(pole+x,top+y,step,fh);
+      }
+      var m=g.createLinearGradient(0,0,pole,0);m.addColorStop(0,'#3a3835');m.addColorStop(0.4,'#b9b4ab');m.addColorStop(1,'#2a2826');
+      g.fillStyle=m;g.fillRect(0,top-H*0.035,pole,H-top+H*0.035);
+    }
+    function loop(now){
+      raf=0;if(!seen||still.matches)return;
+      var dt=Math.min(0.05,(now-last)/1000);last=now;
+      gust*=Math.pow(0.35,dt);wind+=(1+gust-wind)*Math.min(1,dt*3);t+=dt*(0.85+wind*0.35);
+      draw();raf=requestAnimationFrame(loop);
+    }
+    function wake(){if(seen&&!still.matches&&!raf){last=performance.now();raf=requestAnimationFrame(loop);}}
+    box.addEventListener('pointermove',function(ev){gust=Math.min(1.1,gust+Math.abs(ev.movementX||0)*0.012);},{passive:true});
+    function start(){
+      paint();box.appendChild(cv);box.classList.add('is-cloth');size();draw();
+      // Syne puede llegar después del primer dibujo: se vuelve a imprimir la tela.
+      if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){paint();draw();});
+      if('ResizeObserver' in window)new ResizeObserver(function(){size();draw();}).observe(box);
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;wake();}).observe(box);
+      else{seen=true;wake();}
+    }
+    if(document.fonts&&document.fonts.load)document.fonts.load('800 100px Syne','CUELLO NEGRO').then(start,start);
+    else start();
+  })();
+})();
+</script>
 
 <!-- ═══ EXOLEÓN · ECC COGNITIVE ATTENTION FIELD ═══ -->
 <style>
@@ -5890,6 +6305,7 @@ html.deck-mode .va-chapters{ display:none; }
 <script>
 const T = {
   es:{
+    cn_origin:'Cerveza artesanal hecha en Valdivia',cn_manifesto:'Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em>',cn_rm:'Región Metropolitana',cn_rm_t:'4 a 6 días hábiles',cn_reg:'Principales ciudades de regiones',cn_reg_t:'5 a 7 días hábiles',cn_l_format:'Formato',cn_l_beer:'Variedad de la caja',cn_bottle:'Botella 330 cc',cn_can:'Lata 473 ml',cn_buy:'Comprar esta caja',cn_note:'Venta por encargo, solo a mayores de 18 años. Bebe con moderación.',cn_gate_h:'¿Eres mayor de 18 años?',cn_gate_p:'Confírmalo para armar tu caja. En Chile está prohibida la venta de alcohol a menores de 18 años.',cn_gate_yes:'Soy mayor de 18 años',cn_gate_no:'Soy menor de 18',cn_minor_h:'Gracias por tu honestidad',cn_minor_p:'Esta sección es solo para mayores de 18 años. Sigue explorando el resto de VibraAlto, que es para todos.',
     eyebrow:'Vibraalto Lab · Sistemas experimentales · EST 2025',
     headline_sub:'Eleva tu frecuencia',
     lede:'Un taller de sistemas compuestos. Afinamos 3D, IA, código y craft a la misma frecuencia hasta que el conjunto suena como una sola cosa. Aquí no se ensamblan herramientas — se compone software con oído.',
@@ -5951,6 +6367,7 @@ const T = {
     twin_launch:'El gemelo digital se abre en nerhia.com, a pantalla completa.',
   },
   en:{
+    cn_origin:'Craft beer brewed in Valdivia, Chile',cn_manifesto:'Support our free technology and help open the digital age to everyone. <em>Choose Cuello Negro beer.</em>',cn_rm:'Santiago Metropolitan Region',cn_rm_t:'4 to 6 business days',cn_reg:'Main cities in other regions',cn_reg_t:'5 to 7 business days',cn_l_format:'Format',cn_l_beer:'Beer in the box',cn_bottle:'330 cc bottle',cn_can:'473 ml can',cn_buy:'Buy this box',cn_note:'Made to order, for adults over 18 only. Drink in moderation.',cn_gate_h:'Are you over 18?',cn_gate_p:'Confirm to build your box. Selling alcohol to anyone under 18 is prohibited in Chile.',cn_gate_yes:'I am over 18',cn_gate_no:'I am under 18',cn_minor_h:'Thanks for being honest',cn_minor_p:'This section is only for adults over 18. Keep exploring the rest of VibraAlto, which is for everyone.',
     eyebrow:'Vibraalto Lab · Experimental Systems · EST 2025',
     headline_sub:'Elevate your frequency',
     lede:'A compound systems workshop. We tune 3D, AI, code and craft to the same frequency until the whole thing sounds like one thing. We don\'t assemble tools — we compose software by ear.',
@@ -6012,6 +6429,7 @@ const T = {
     twin_launch:'The digital twin opens on nerhia.com, fullscreen.',
   },
   zh:{
+    cn_origin:'智利瓦尔迪维亚精酿啤酒',cn_manifesto:'支持我们的免费技术，让数字时代惠及每一个人。<em>选择 Cuello Negro 啤酒。</em>',cn_rm:'圣地亚哥首都大区',cn_rm_t:'4 至 6 个工作日',cn_reg:'其他大区主要城市',cn_reg_t:'5 至 7 个工作日',cn_l_format:'规格',cn_l_beer:'箱内品种',cn_bottle:'330 cc 瓶装',cn_can:'473 ml 罐装',cn_buy:'购买这一箱',cn_note:'按订单供货，仅限 18 岁以上成年人购买。请适量饮酒。',cn_gate_h:'您已年满 18 岁吗？',cn_gate_p:'请确认后再选购。智利禁止向 18 岁以下人士出售酒类。',cn_gate_yes:'我已年满 18 岁',cn_gate_no:'我未满 18 岁',cn_minor_h:'感谢您的诚实',cn_minor_p:'本区域仅限 18 岁以上人士。欢迎继续浏览 VibraAlto 的其他内容。',
     eyebrow:'Vibraalto Lab · 实验系统 · EST 2025',
     headline_sub:'提升你的频率',
     lede:'一个复合系统工作室。我们将3D、AI、代码和工艺调谐到同一频率，直到整体听起来像一件事。我们不组装工具——我们用耳朵创作软件。',
@@ -7382,7 +7800,7 @@ atTick();
   // ═══ CHAPTER SIDEBAR — SCROLL TRACKING ═══
   document.addEventListener('DOMContentLoaded',function(){
     var chs=document.querySelectorAll('.ch');
-    var sectionIds=['hero','nerhia-live','protocol','manifesto','dmf-signal','mempalace','experiments','kaldi','nexus-va','licencia-va','contact'];
+    var sectionIds=['hero','nerhia-live','protocol','manifesto','dmf-signal','mempalace','experiments','kaldi','nexus-va','cuello-negro','licencia-va','contact'];
 
     // Click → smooth scroll
     chs.forEach(function(ch){
@@ -7425,8 +7843,9 @@ atTick();
   <div class="ch" data-target="experiments"><span class="ch-label">VII · Lab</span><span class="ch-dot"></span></div>
   <div class="ch" data-target="kaldi"><span class="ch-label">VIII · Kaldi</span><span class="ch-dot"></span></div>
   <div class="ch" data-target="nexus-va"><span class="ch-label">IX · Nexus</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="licencia-va"><span class="ch-label">X · Licencia</span><span class="ch-dot"></span></div>
-  <div class="ch" data-target="contact"><span class="ch-label">XI · Contacto</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="cuello-negro"><span class="ch-label">X · Cuello Negro</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="licencia-va"><span class="ch-label">XI · Licencia</span><span class="ch-dot"></span></div>
+  <div class="ch" data-target="contact"><span class="ch-label">XII · Contacto</span><span class="ch-dot"></span></div>
 </nav>
 
 <!-- ═══ LICENCIA VA SCRIPT ═══ -->
