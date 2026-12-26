@@ -154,7 +154,7 @@ async function meta(request, env) {
   return reply(200, 'ok');
 }
 
-export default {
+const app = {
   async fetch(request, env) {
     const url = new URL(request.url);
     const route = request.method + ' ' + url.pathname;
@@ -168,5 +168,17 @@ export default {
       console.error('error interno', e?.name); // sin datos del cliente
       return reply(500, 'error interno');
     }
+  },
+};
+
+// Registro para diagnosticar, sin datos del cliente: evento, código y motivo.
+export default {
+  async fetch(request, env) {
+    const res = await app.fetch(request, env);
+    const path = new URL(request.url).pathname;
+    if (request.method === 'POST' && (path === '/shopify' || path === '/whatsapp')) {
+      console.log(path, (request.headers.get('x-shopify-topic') || '').slice(0, 40), res.status, await res.clone().text());
+    }
+    return res;
   },
 };
