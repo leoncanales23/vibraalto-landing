@@ -4417,6 +4417,14 @@ html.deck-mode .va-chapters{ display:none; }
 .cn-strip:has([data-state="adult"]) .cn-item.pick img{filter:none}
 .cn-strip:has([data-state="adult"]) .cn-lineup::before{opacity:1}
 .cn-strip:has([data-state="minor"]) .cn-lineup{opacity:0}
+/* Loops: entran al confirmar la edad y relevan a la portada fija. Sin video o con movimiento reducido, queda la portada. */
+.cn-loops{position:absolute;left:-4%;right:-4%;top:-6%;aspect-ratio:4/3;pointer-events:none;opacity:0;transition:opacity 900ms var(--ease-out);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 84%,transparent);mask-composite:intersect}
+.cn-loops video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 700ms var(--ease-out)}
+.cn-loops video.show{opacity:1}
+.cn-loops i{position:absolute;inset:0;opacity:0;transition:opacity 400ms var(--ease-out);background:linear-gradient(90deg,rgba(7,7,7,0.74) calc(var(--a) - 3%),transparent var(--a),transparent var(--b),rgba(7,7,7,0.74) calc(var(--b) + 3%))}
+.cn-loops i.one{opacity:1}
+.cn-stage.live .cn-loops{opacity:1}
+.cn-stage.live .cn-lineup,.cn-stage.live .cn-cross{opacity:0!important}
 .cn-mark.cn-title{width:min(100%,470px);height:auto;margin:0;color:var(--cn-paper)}
 .cn-manifesto{margin-top:18px;font-size:clamp(18px,1.9vw,22px);line-height:1.42;color:var(--fg-1);max-width:30em;text-wrap:pretty}
 .cn-manifesto em{font-style:normal;color:#fff;font-weight:600}
@@ -4614,6 +4622,7 @@ html.deck-mode .va-chapters{ display:none; }
       <div class="cn-stage">
         <svg class="cn-cross" viewBox="0 0 800 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M-66 10-40-46 840 366l-26 56Z"/><path d="M866 10 840-46-40 366l26 56Z"/><circle cx="116" cy="20" r="29"/><circle cx="684" cy="20" r="29"/><circle cx="196" cy="140" r="29"/><circle cx="604" cy="140" r="29"/></g></svg>
         <div class="cn-lineup" id="cn-lineup" aria-hidden="true"></div>
+        <div class="cn-loops" id="cn-loops" aria-hidden="true"><i></i></div>
       </div>
       <h2 class="cn-mark cn-title" id="cn-title">Cuello Negro</h2>
       <p class="cn-manifesto" data-i="cn_manifesto">Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em></p>
@@ -4765,7 +4774,35 @@ html.deck-mode .va-chapters{ display:none; }
   function stage(){
     var list=beer==='mixta'?BOX[fmt].mix:[beer];
     [].forEach.call(lineup.children,function(d){d.classList.toggle('pick',d.dataset.f===fmt&&list.indexOf(d.dataset.k)>=0);});
+    loops();
   }
+  // Un loop por formato. Se descarga solo tras confirmar la edad y se reproduce solo con la portada a la vista.
+  var loopBox=$('cn-loops'),stageBox=loopBox.parentNode,dim=loopBox.querySelector('i'),clips={},inView=false;
+  var FOCO={botella:{ambar:[30.7,47.8],stout:[52.3,69.3]},lata:{ipa:[7.2,27.2],ambar:[29.1,49.1],stout:[50.9,70.9],lager:[72.8,92.8]}};
+  var ligero=navigator.connection&&navigator.connection.saveData;
+  function loops(){
+    var on=win.dataset.state==='adult'&&!still.matches&&!ligero,f=FOCO[fmt][beer],v=clips[fmt];
+    if(!on){stageBox.classList.remove('live');for(var k in clips)clips[k].pause();return;}
+    if(!inView){for(var j in clips)clips[j].pause();return;}
+    if(!v){
+      v=clips[fmt]=document.createElement('video');v.dataset.f=fmt;
+      v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.disablePictureInPicture=true;
+      v.addEventListener('playing',function(){
+        if(this.dataset.f!==fmt||win.dataset.state!=='adult')return;
+        for(var q in clips)clips[q].classList.toggle('show',q===fmt);
+        stageBox.classList.add('live');
+      });
+      v.src=ART+'loop-'+fmt+'s.mp4';loopBox.insertBefore(v,dim);
+    }
+    for(var o in clips)if(o!==fmt)clips[o].pause();
+    if(!v.classList.contains('show'))stageBox.classList.remove('live');
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+    if(!v.paused&&v.readyState>2)v.dispatchEvent(new Event('playing'));
+    if(f){loopBox.style.setProperty('--a',f[0]+'%');loopBox.style.setProperty('--b',f[1]+'%');}
+    dim.className=f?'one':'';
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){inView=e[0].isIntersecting;loops();},{threshold:0.05}).observe(stageBox);
+  if(still.addEventListener)still.addEventListener('change',loops);
   function render(drop){
     stage();
     var t=tx(),b=BOX[fmt],list=contents();
