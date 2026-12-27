@@ -30,9 +30,9 @@ async function signed(secret, body, signature, format) {
   return crypto.subtle.verify('HMAC', await key(secret, 'verify'), sig, body);
 }
 
-// El teléfono nunca se guarda: solo una huella con sal, para respetar las bajas.
-async function phoneHash(env, phone) {
-  return hex(new Uint8Array(await crypto.subtle.sign('HMAC', await key(env.PHONE_SALT, 'sign'), enc.encode(phone))));
+// Ni el teléfono ni el identificador de Meta (que puede contenerlo) se guardan: solo su huella con sal.
+async function huella(env, value) {
+  return hex(new Uint8Array(await crypto.subtle.sign('HMAC', await key(env.PHONE_SALT, 'sign'), enc.encode(value))));
 }
 
 // Solo celulares chilenos: Meta limita los mensajes por país.
@@ -87,7 +87,7 @@ async function shopify(request, env) {
   const allowed = String(env.TEST_RECIPIENTS || '').split(',').map(chileanMobile).filter(Boolean);
   const mustSend = live || allowed.includes(p.phone);
   if (!env.PHONE_SALT || (mustSend && !(env.WHATSAPP_TOKEN && env.PHONE_NUMBER_ID))) return reply(503, 'sin configurar');
-  if (await env.DB.prepare('SELECT 1 FROM bajas WHERE huella = ?').bind(await phoneHash(env, p.phone)).first()) return reply(200, 'cliente dado de baja');
+  if (await env.DB.prepare('SELECT 1 FROM bajas WHERE huella = ?').bind(await huella(env, p.phone)).first()) return reply(200, 'cliente dado de baja');
 
   // Reserva única por pedido: Shopify puede repetir el mismo evento. Solo se reintenta si Meta lo rechazó, porque ese mensaje nunca salió.
   const claim = await env.DB.prepare("INSERT INTO avisos (pedido, estado) VALUES (?, ?) ON CONFLICT (pedido) DO UPDATE SET estado = excluded.estado WHERE avisos.estado LIKE 'error %'").bind(p.id, mustSend ? 'enviando' : 'simulado').run();
@@ -113,7 +113,8 @@ async function shopify(request, env) {
     return reply(200, 'resultado incierto');
   }
   if (res.ok) {
-    await setState(env, p.id, 'enviado', data.messages?.[0]?.id);
+    const wamid = data.messages?.[0]?.id;
+    await setState(env, p.id, 'enviado', wamid ? await huella(env, wamid) : null);
     return reply(200, 'enviado');
   }
   if (res.status === 429) {
@@ -144,11 +145,11 @@ async function meta(request, env) {
     if (v.metadata?.phone_number_id !== env.PHONE_NUMBER_ID) continue;
     for (const m of v.messages || []) {
       const said = m.text?.body || m.button?.text || '';
-      if (m.from && STOP.test(said)) await env.DB.prepare('INSERT OR IGNORE INTO bajas (huella) VALUES (?)').bind(await phoneHash(env, m.from)).run();
+      if (m.from && STOP.test(said)) await env.DB.prepare('INSERT OR IGNORE INTO bajas (huella) VALUES (?)').bind(await huella(env, m.from)).run();
     }
     for (const s of v.statuses || []) {
-      if (s.status === 'delivered' || s.status === 'read') await env.DB.prepare("UPDATE avisos SET estado = 'entregado' WHERE wamid = ?").bind(s.id).run();
-      if (s.status === 'failed') await env.DB.prepare("UPDATE avisos SET estado = ? WHERE wamid = ? AND estado != 'entregado'").bind(('fallido ' + (Number(s.errors?.[0]?.code) || '')).trim(), s.id).run();
+      if (s.status === 'delivered' || s.status === 'read') await env.DB.prepare("UPDATE avisos SET estado = 'entregado' WHERE wamid = ?").bind(await huella(env, s.id)).run();
+      if (s.status === 'failed') await env.DB.prepare("UPDATE avisos SET estado = ? WHERE wamid = ? AND estado != 'entregado'").bind(('fallido ' + (Number(s.errors?.[0]?.code) || '')).trim(), await huella(env, s.id)).run();
     }
   }
   return reply(200, 'ok');

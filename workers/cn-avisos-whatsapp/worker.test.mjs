@@ -78,6 +78,7 @@ test('fallos de Meta: límite reintenta, rechazo y corte no duplican', async () 
 });
 test('registra la entrega y verifica el webhook de Meta', async () => {
   const s = setup(); await shop(s.env, order());
+  assert.match(s.db.prepare('SELECT wamid FROM avisos').get().wamid, /^[0-9a-f]{64}$/); // el original puede contener el teléfono
   await wa(s.env, { statuses: [{ id: 'wamid.1', status: 'delivered' }] }); assert.equal(s.state(), 'entregado');
   const get = async (t) => { const r = await worker.fetch(new Request(`https://w/whatsapp?hub.mode=subscribe&hub.verify_token=${t}&hub.challenge=123`), s.env); return [r.status, await r.text()]; };
   assert.deepEqual(await get('v'), [200, '123']); assert.equal((await get('malo'))[0], 403);
