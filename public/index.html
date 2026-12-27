@@ -4773,7 +4773,11 @@ html.deck-mode .va-chapters{ display:none; }
   // Si cambia un precio o una variante en la tienda, se actualiza aquí.
   var SHOP='https://etsm9p-h1.myshopify.com/products/',CDN='https://cdn.shopify.com/s/files/1/1026/6784/5928/files/';
   var ART='/assets/cuello-negro/',V='?v=2';
-  var UTM='utm_source=vibraalto&utm_medium=landing&utm_campaign=cuello_negro';
+  // Origen de la venta: si la visita llega desde un anuncio, sus utm_* siguen hasta Shopify. Si no, los de siempre.
+  var qs=new URLSearchParams(location.search);
+  function origen(k,d){return (qs.get(k)||'').replace(/[^\w.-]/g,'').slice(0,40)||d;}
+  var UTM='utm_source='+origen('utm_source','vibraalto')+'&utm_medium='+origen('utm_medium','landing')+'&utm_campaign='+origen('utm_campaign','cuello_negro');
+  var PIEZA=origen('utm_content','');
   var COLOR={ambar:'#d0262b',stout:'#1f1e20',ipa:'#a8bf22',lager:'#e3a91b'};
   var NAME={ambar:'Ámbar',stout:'Stout',ipa:'IPA',lager:'Lager'};
   var BOX={
@@ -4879,7 +4883,7 @@ html.deck-mode .va-chapters{ display:none; }
     $('cn-count').textContent=t.un[fmt];
     $('cn-price').textContent=clp(b.price);
     $('cn-unit').textContent=clp(b.unit)+' '+t.per[fmt]+', '+t.tax;
-    $('cn-buy').href=SHOP+b.handle+'?variant='+b.variant[beer]+'&'+UTM+'&utm_content='+fmt+'_'+beer;
+    $('cn-buy').href=SHOP+b.handle+'?variant='+b.variant[beer]+'&'+UTM+'&utm_content='+(PIEZA?PIEZA+'_':'')+fmt+'_'+beer;
     if(win.dataset.state==='adult')$('cn-thumb').src=b.mini?ART+'mini-lata-'+beer+'.webp':CDN+b.img[beer]+'?width=200';
   }
   shop.addEventListener('change',function(ev){
