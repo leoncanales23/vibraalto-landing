@@ -131,6 +131,7 @@ footer{padding:26px 0 36px;font-size:14px}footer .w{display:flex;justify-content
   $('form').addEventListener('submit',function(e){e.preventDefault();var t=que.value.trim();if(!t){que.focus();return}aviso('formulario');window.open(wa('Hola, vi vibraalto.cl/tiendas y quiero una propuesta. Vendo: '+t+'. Hoy vendo así: '+$('como').value.toLowerCase()+'.'),'_blank','noopener')});
   var vs=[].slice.call(document.querySelectorAll('video'));vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});
   centro();pinta();
+  var previa=document.querySelector('[name=vende][value="'+(q.get('vende')||'').replace(/[^a-z]/g,'')+'"]');if(previa)previa.click();
 })();
 </script>
 </body>
