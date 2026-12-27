@@ -4381,13 +4381,13 @@ html.deck-mode .va-chapters{ display:none; }
 
 <!-- ═══ CUELLO NEGRO · CERVEZA DE VALDIVIA EN EL ECOSISTEMA VIBRAALTO ═══ -->
 <style>
-/* CUELLO NEGRO · bandera de Valdivia en tela viva + "arma tu caja de 24" con aviso +18 */
+/* CUELLO NEGRO · portada con la gama completa + "arma tu caja de 24" con aviso +18 */
 .cn-strip{
   --cn-red:#d7191f;--cn-red-2:#ff4a4e;--cn-paper:#f4f1ea;
   position:relative;overflow:hidden;background:#070707;isolation:isolate;
   border-block:1px solid rgba(215,25,31,0.22);
 }
-/* Una sola luz: nace bajo la sección y baña bandera y panel. Sube al entrar y se apaga si es menor. */
+/* Una sola luz: nace bajo la sección y baña portada y panel. Sube al entrar y se apaga si es menor. */
 .cn-strip::before,.cn-strip::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity 900ms var(--ease-out)}
 .cn-strip::before{background:radial-gradient(ellipse 80% 52% at 50% 108%,rgba(215,25,31,0.34),rgba(215,25,31,0.1) 48%,transparent 72%)}
 .cn-strip::after{opacity:0;background:radial-gradient(ellipse 95% 80% at 50% 112%,rgba(255,74,78,0.3),rgba(215,25,31,0.13) 46%,transparent 74%)}
@@ -4400,32 +4400,25 @@ html.deck-mode .va-chapters{ display:none; }
 @media(max-width:960px){.cn-inner{grid-template-columns:minmax(0,1fr);gap:36px;max-width:640px}}
 @media(max-width:480px){.cn-inner{padding:48px 16px}}
 
-/* Bandera */
-/* Escenario: la bandera es el telón y las botellas van delante, como producto y título en un mismo plano. */
-.cn-stage{position:relative;aspect-ratio:1/0.84;margin:0 0 20px}
-.cn-flag{position:relative;width:86%;aspect-ratio:3/2.15}
-.cn-lineup{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-end;pointer-events:none;transition:opacity 500ms var(--ease-out)}
-.cn-lineup::before{content:'';position:absolute;right:-10%;bottom:-16%;width:72%;height:42%;background:radial-gradient(closest-side,rgba(255,74,78,0.5),rgba(215,25,31,0.18) 50%,transparent);opacity:0.55;transition:opacity 900ms var(--ease-out)}
-.cn-lineup[data-n="4"]::before{width:100%}
-.cn-lineup[data-n="1"]{padding-right:5%}
-.cn-lineup[data-n="1"]::before{width:56%;right:-12%}
-.cn-lineup img{position:relative;display:block;width:auto;height:94%;margin-left:-3%;opacity:0;transform:translateY(14px);filter:brightness(0.4) saturate(0.8) drop-shadow(0 14px 16px rgba(0,0,0,0.6));transition:opacity 420ms var(--ease-out),transform 520ms var(--ease-out),filter 900ms var(--ease-out)}
-.cn-lineup img:nth-child(even){z-index:1}
-.cn-lineup img.on{opacity:1;transform:none}
-.cn-lineup[data-f="lata"] img{height:66%;margin-left:0}
-.cn-lineup[data-n="4"] img{height:46%;margin-left:-1.5%}
-.cn-lineup[data-f="lata"][data-n="1"] img{height:72%}
-.cn-strip:has([data-state="adult"]) .cn-lineup img{filter:brightness(1) saturate(1) drop-shadow(0 14px 16px rgba(0,0,0,0.6))}
+/* Portada: la gama completa sobre la cruz de Valdivia, como en la tienda. Lo que lleva la caja queda encendido. */
+.cn-stage{position:relative;aspect-ratio:1/0.66;margin:0 0 26px}
+.cn-cross{position:absolute;left:50%;top:-24%;width:150%;height:104%;transform:translateX(-50%);pointer-events:none;color:#74141a;opacity:0.62;transition:opacity 900ms var(--ease-out);-webkit-mask:radial-gradient(ellipse 50% 74% at 50% 34%,#000 42%,transparent 100%);mask:radial-gradient(ellipse 50% 74% at 50% 34%,#000 42%,transparent 100%)}
+.cn-strip:has([data-state="adult"]) .cn-cross{opacity:0.85}
+.cn-strip:has([data-state="minor"]) .cn-cross{opacity:0.25}
+.cn-lineup{position:absolute;inset:0 0 13%;display:flex;justify-content:center;align-items:flex-end;gap:1.6%;pointer-events:none;transition:opacity 500ms var(--ease-out)}
+.cn-lineup::before{content:'';position:absolute;left:-6%;right:-6%;bottom:-17%;height:38%;background:radial-gradient(closest-side,rgba(255,74,78,0.46),rgba(215,25,31,0.17) 52%,transparent);opacity:0.6;transition:opacity 900ms var(--ease-out)}
+.cn-item{position:relative;flex:0 0 auto;opacity:0;transform:translateY(16px);transition:opacity 420ms var(--ease-out),transform 520ms var(--ease-out)}
+.cn-item[data-f="botella"]{width:14.6%}
+.cn-item[data-f="lata"]{width:15.2%}
+.cn-item.on{opacity:1;transform:none}
+.cn-item img{display:block;width:100%;height:auto;filter:brightness(0.5) saturate(0.85);transition:filter 600ms var(--ease-out)}
+.cn-item img+img{position:absolute;left:0;top:calc(100% - 1px);transform:scaleY(-1);opacity:0.3;-webkit-mask:linear-gradient(to top,#000,transparent 24%);mask:linear-gradient(to top,#000,transparent 24%)}
+.cn-strip:has([data-state="adult"]) .cn-item img{filter:brightness(0.46) saturate(0.7)}
+.cn-strip:has([data-state="adult"]) .cn-item.pick img{filter:none}
 .cn-strip:has([data-state="adult"]) .cn-lineup::before{opacity:1}
 .cn-strip:has([data-state="minor"]) .cn-lineup{opacity:0}
-.cn-flag canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.cn-wordmark{
-  font-family:'Syne',var(--f-sans);font-weight:800;line-height:0.9;text-transform:uppercase;
-  font-size:clamp(44px,7vw,84px);color:var(--cn-paper);margin:0;
-}
-.cn-wordmark span{display:block}
-.cn-flag.is-cloth .cn-wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.cn-manifesto{margin-top:12px;font-size:clamp(18px,1.9vw,22px);line-height:1.42;color:var(--fg-1);max-width:30em;text-wrap:pretty}
+.cn-mark.cn-title{width:min(100%,470px);height:auto;margin:0;color:var(--cn-paper)}
+.cn-manifesto{margin-top:18px;font-size:clamp(18px,1.9vw,22px);line-height:1.42;color:var(--fg-1);max-width:30em;text-wrap:pretty}
 .cn-manifesto em{font-style:normal;color:#fff;font-weight:600}
 .cn-ship{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;line-height:1.45;color:var(--fg-2);border-top:1px solid rgba(255,255,255,0.1);padding-top:18px}
 .cn-ship dt{color:#fff;font-weight:600}
@@ -4619,9 +4612,10 @@ html.deck-mode .va-chapters{ display:none; }
   <div class="cn-inner">
     <div class="cn-left">
       <div class="cn-stage">
-      <div class="cn-flag" id="cn-flag"><h2 class="cn-wordmark" id="cn-title"><span>Cuello</span> <span>Negro</span></h2></div>
-      <div class="cn-lineup" id="cn-lineup" aria-hidden="true"></div>
+        <svg class="cn-cross" viewBox="0 0 800 380" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M-66 10-40-46 840 366l-26 56Z"/><path d="M866 10 840-46-40 366l26 56Z"/><circle cx="116" cy="20" r="29"/><circle cx="684" cy="20" r="29"/><circle cx="196" cy="140" r="29"/><circle cx="604" cy="140" r="29"/></g></svg>
+        <div class="cn-lineup" id="cn-lineup" aria-hidden="true"></div>
       </div>
+      <h2 class="cn-mark cn-title" id="cn-title">Cuello Negro</h2>
       <p class="cn-manifesto" data-i="cn_manifesto">Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em></p>
       <dl class="cn-ship">
         <dt data-i="cn_rm">Región Metropolitana</dt><dd data-i="cn_rm_t">4 a 6 días hábiles</dd>
@@ -4719,6 +4713,7 @@ html.deck-mode .va-chapters{ display:none; }
   // Catálogo: copia de los productos activos en Shopify (precio, variantes y fichas).
   // Si cambia un precio o una variante en la tienda, se actualiza aquí.
   var SHOP='https://etsm9p-h1.myshopify.com/products/',CDN='https://cdn.shopify.com/s/files/1/1026/6784/5928/files/';
+  var ART='/assets/cuello-negro/',V='?v=2';
   var UTM='utm_source=vibraalto&utm_medium=landing&utm_campaign=cuello_negro';
   var COLOR={ambar:'#d0262b',stout:'#1f1e20',ipa:'#a8bf22',lager:'#e3a91b'};
   var NAME={ambar:'Ámbar',stout:'Stout',ipa:'IPA',lager:'Lager'};
@@ -4730,7 +4725,7 @@ html.deck-mode .va-chapters{ display:none; }
     lata:{handle:'caja-mixta-cuello-negro-latas-12-ambar-12-stout',price:79200,unit:3300,mix:['ambar','stout','ipa','lager'],
       variant:{mixta:'68936922038568',ambar:'68936922071336',stout:'68936922104104',ipa:'68936922136872',lager:'68936922169640'},
       spec:{ambar:'English Pale Ale, 5,8°, 47 IBU',stout:'Foreign Extra, 8°, 56 IBU',ipa:'Session, 4,7°, 31 IBU',lager:'Czech Pils, 4,9°, 25 IBU'},
-      img:{mixta:'cn-latas-ambar-stout-ipa-lager.jpg',ambar:'cn-lata-ambar.jpg',stout:'cn-lata-stout.jpg',ipa:'cn-lata-ipa.jpg',lager:'cn-lata-lager.jpg'}}
+      mini:true}
   };
   var TX={
     es:{mix:'Mixta',each:'{n} de cada una',only:'24 {b}',un:{botella:'24 botellas',lata:'24 latas'},per:{botella:'por botella',lata:'por lata'},tax:'IVA e ILA incluidos',box:'Caja de {u}: {c}'},
@@ -4755,18 +4750,21 @@ html.deck-mode .va-chapters{ display:none; }
       return m.length===2?m[i%6<3?0:1]:m[Math.floor(i/6)];   // mitad y mitad, o una fila por variedad
     });
   }
-  // Botellas o latas delante de la bandera: siempre lo mismo que hay en la caja elegida.
-  var lineup=$('cn-lineup'),SIZE={'botella-ambar':286,'botella-stout':284,'lata-ambar':396,'lata-stout':400,'lata-ipa':374,'lata-lager':366};
+  // Portada: la gama completa, siempre en el mismo orden. Queda encendido lo que lleva la caja elegida.
+  var lineup=$('cn-lineup');
+  [['lata','ipa',298,720],['lata','ambar',298,720],['botella','ambar',287,1000],['botella','stout',285,1000],['lata','stout',297,720],['lata','lager',297,720]].forEach(function(p,i){
+    var d=document.createElement('div');d.className='cn-item';d.dataset.f=p[0];d.dataset.k=p[1];
+    d.style.transitionDelay=i*60+'ms';
+    [0,1].forEach(function(r){
+      var m=new Image();m.alt='';m.loading='lazy';m.decoding='async';m.width=p[2];m.height=p[3];
+      if(!r)m.onload=function(){requestAnimationFrame(function(){d.classList.add('on');});};
+      d.appendChild(m);m.src=ART+p[0]+'-'+p[1]+'.webp'+V;
+    });
+    lineup.appendChild(d);
+  });
   function stage(){
-    var list=beer==='mixta'?BOX[fmt].mix:[beer],key=fmt+list;
-    if(lineup.dataset.k===key)return;
-    lineup.dataset.k=key;lineup.dataset.f=fmt;lineup.dataset.n=list.length;
-    lineup.replaceChildren.apply(lineup,list.map(function(k,i){
-      var m=new Image();m.alt='';m.loading='lazy';m.decoding='async';m.height=1000;m.width=SIZE[fmt+'-'+k];
-      m.style.transitionDelay=i*60+'ms,'+i*60+'ms,0ms';
-      m.onload=function(){requestAnimationFrame(function(){m.classList.add('on');});};
-      m.src='/assets/cuello-negro/'+fmt+'-'+k+'.webp';return m;
-    }));
+    var list=beer==='mixta'?BOX[fmt].mix:[beer];
+    [].forEach.call(lineup.children,function(d){d.classList.toggle('pick',d.dataset.f===fmt&&list.indexOf(d.dataset.k)>=0);});
   }
   function render(drop){
     stage();
@@ -4795,7 +4793,7 @@ html.deck-mode .va-chapters{ display:none; }
     $('cn-price').textContent=clp(b.price);
     $('cn-unit').textContent=clp(b.unit)+' '+t.per[fmt]+', '+t.tax;
     $('cn-buy').href=SHOP+b.handle+'?variant='+b.variant[beer]+'&'+UTM+'&utm_content='+fmt+'_'+beer;
-    if(win.dataset.state==='adult')$('cn-thumb').src=CDN+b.img[beer]+'?width=200';
+    if(win.dataset.state==='adult')$('cn-thumb').src=b.mini?ART+'mini-lata-'+beer+'.webp':CDN+b.img[beer]+'?width=200';
   }
   shop.addEventListener('change',function(ev){
     if(ev.target.name==='cn-format'){fmt=ev.target.value;if(!BOX[fmt].variant[beer])beer='mixta';}
@@ -4839,75 +4837,6 @@ html.deck-mode .va-chapters{ display:none; }
   sizeWarning();
   if('ResizeObserver' in window)new ResizeObserver(sizeWarning).observe(body);
   else window.addEventListener('resize',sizeWarning);
-
-  // ── Bandera de Valdivia: tela dibujada por franjas, con el nombre impreso ──
-  (function(){
-    var box=$('cn-flag'),cv=document.createElement('canvas'),g=cv.getContext('2d');
-    if(!g)return;
-    cv.setAttribute('aria-hidden','true');
-    var TW=1200,TH=800,tex=document.createElement('canvas');tex.width=TW;tex.height=TH;
-    function paint(){
-      var c=tex.getContext('2d');
-      c.fillStyle='#f4f1ea';c.fillRect(0,0,TW,TH);
-      c.fillStyle='#c8141b';
-      [-1,1].forEach(function(d){
-        c.save();c.translate(TW/2,TH/2);c.rotate(d*Math.atan2(TH,TW));
-        c.fillRect(-800,-38,1600,76);
-        for(var x=-740,n=0;x<=740;x+=100,n++){c.beginPath();c.arc(x,(n%2?1:-1)*42,25,0,7);c.fill();}
-        c.restore();
-      });
-      print(c);
-    }
-    // Nombre oficial impreso en negro, sobre un borde del color de la tela: la cruz no se asoma entre las letras ni dentro de las O.
-    var name=new Image();
-    function ink(color){
-      var k=document.createElement('canvas'),q=k.getContext('2d');k.width=name.naturalWidth;k.height=name.naturalHeight;
-      q.drawImage(name,0,0);q.globalCompositeOperation='source-in';q.fillStyle=color;q.fillRect(0,0,k.width,k.height);return k;
-    }
-    function print(c){
-      var w=TW*0.67,h=w*name.naturalHeight/name.naturalWidth,x=TW*0.05,y=(TH-h)/2,halo=ink('#f4f1ea');
-      c.fillStyle='#f4f1ea';c.fillRect(x+w*0.02,y+h*0.02,w*0.9,h*0.96);c.fillRect(x+w*0.9,y+h*0.1,w*0.08,h*0.18);
-      c.beginPath();c.arc(x+w*0.965,y+h*0.08,w*0.05,0,7);c.fill();
-      for(var i=0;i<32;i++)c.drawImage(halo,x+Math.cos(i*Math.PI/16)*18,y+Math.sin(i*Math.PI/16)*18,w,h);
-      c.drawImage(ink('#0a0a0a'),x,y,w,h);
-    }
-    var W=0,H=0,t=2.2,wind=1,gust=0,raf=0,last=0,seen=false;
-    function size(){
-      var r=Math.min(window.devicePixelRatio||1,2);
-      W=cv.width=Math.round(box.clientWidth*r);H=cv.height=Math.round(box.clientHeight*r);
-    }
-    function draw(){
-      if(!W)return;
-      g.clearRect(0,0,W,H);
-      var pole=Math.round(W*0.014),fw=W*0.965-pole,fh=fw*TH/TW*0.97,top=(H-fh)/2,step=Math.max(2,Math.round(W/500)),a=H*0.034*wind;
-      for(var x=0;x<fw;x+=step){
-        var u=x/fw,p=u*7.6-t*2.1,q=u*13-t*3.1,env=Math.min(1,u*2.4)*(0.55+u*0.45);
-        var y=(Math.sin(p)+0.32*Math.sin(q))*a*env+u*u*H*0.012;
-        var slope=(Math.cos(p)+0.5*Math.cos(q))*env*Math.min(1.5,wind);
-        g.drawImage(tex,u*TW,0,Math.min(step/fw*TW,TW-u*TW),TH,pole+x,top+y,step,fh);
-        g.fillStyle=slope>0?'rgba(12,6,4,'+(slope*0.3).toFixed(3)+')':'rgba(255,255,255,'+(-slope*0.13).toFixed(3)+')';
-        g.fillRect(pole+x,top+y,step,fh);
-      }
-      var m=g.createLinearGradient(0,0,pole,0);m.addColorStop(0,'#3a3835');m.addColorStop(0.4,'#b9b4ab');m.addColorStop(1,'#2a2826');
-      g.fillStyle=m;g.fillRect(0,top-H*0.035,pole,H-top+H*0.035);
-    }
-    function loop(now){
-      raf=0;if(!seen||still.matches)return;
-      var dt=Math.min(0.05,(now-last)/1000);last=now;
-      gust*=Math.pow(0.35,dt);wind+=(1+gust-wind)*Math.min(1,dt*3);t+=dt*(0.85+wind*0.35);
-      draw();raf=requestAnimationFrame(loop);
-    }
-    function wake(){if(seen&&!still.matches&&!raf){last=performance.now();raf=requestAnimationFrame(loop);}}
-    box.addEventListener('pointermove',function(ev){gust=Math.min(1.1,gust+Math.abs(ev.movementX||0)*0.012);},{passive:true});
-    function start(){
-      paint();box.appendChild(cv);box.classList.add('is-cloth');size();draw();
-      if('ResizeObserver' in window)new ResizeObserver(function(){size();draw();}).observe(box);
-      if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;wake();}).observe(box);
-      else{seen=true;wake();}
-    }
-    // Si el nombre no carga, queda el título en texto y no una bandera sin marca.
-    name.onload=start;name.src='/assets/cuello-negro/nombre.webp';
-  })();
 })();
 </script>
 
