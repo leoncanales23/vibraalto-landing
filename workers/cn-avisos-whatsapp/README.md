@@ -4,7 +4,7 @@ Cuando un pedido pagado de la tienda Shopify tiene seguimiento, avisa al cliente
 
 **Estado: prueba.** Con `MODE = prueba` solo escribe a los números de `TEST_RECIPIENTS`; el resto queda como `simulado`.
 
-Avisa solo si el pedido está pagado, no cancelado, va a un celular chileno, tiene un enlace https de seguimiento y trae el atributo `Avisos por WhatsApp` = `Sí`. Máximo un aviso por pedido. Si el cliente responde BAJA, no se le escribe más. No guarda teléfonos ni nombres.
+Avisa solo si el pedido está pagado, no cancelado, va a un celular chileno, tiene un enlace https de seguimiento y trae el atributo `Avisos por WhatsApp` = `Sí`. Máximo un aviso por pedido; si Meta lo rechaza, se reintenta al siguiente cambio del pedido. Si el cliente responde BAJA, no se le escribe más. No guarda teléfonos ni nombres.
 
 ## Secretos (en Cloudflare, nunca en el repo ni en un chat)
 

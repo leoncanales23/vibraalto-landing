@@ -89,8 +89,8 @@ async function shopify(request, env) {
   if (!env.PHONE_SALT || (mustSend && !(env.WHATSAPP_TOKEN && env.PHONE_NUMBER_ID))) return reply(503, 'sin configurar');
   if (await env.DB.prepare('SELECT 1 FROM bajas WHERE huella = ?').bind(await phoneHash(env, p.phone)).first()) return reply(200, 'cliente dado de baja');
 
-  // Reserva única por pedido: Shopify puede repetir el mismo evento.
-  const claim = await env.DB.prepare('INSERT OR IGNORE INTO avisos (pedido, estado) VALUES (?, ?)').bind(p.id, mustSend ? 'enviando' : 'simulado').run();
+  // Reserva única por pedido: Shopify puede repetir el mismo evento. Solo se reintenta si Meta lo rechazó, porque ese mensaje nunca salió.
+  const claim = await env.DB.prepare("INSERT INTO avisos (pedido, estado) VALUES (?, ?) ON CONFLICT (pedido) DO UPDATE SET estado = excluded.estado WHERE avisos.estado LIKE 'error %'").bind(p.id, mustSend ? 'enviando' : 'simulado').run();
   if (!claim.meta.changes) return reply(200, 'ya avisado');
   if (!mustSend) return reply(200, 'simulado');
 

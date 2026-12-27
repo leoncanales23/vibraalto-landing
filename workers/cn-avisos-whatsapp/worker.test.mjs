@@ -73,6 +73,7 @@ test('BAJA detiene los avisos y no guarda el teléfono', async () => {
 test('fallos de Meta: límite reintenta, rechazo y corte no duplican', async () => {
   let s = setup({}, () => new Response('{}', { status: 429 })); assert.equal((await shop(s.env, order()))[0], 503); assert.equal(s.state(), undefined);
   s = setup({}, () => Response.json({ error: { code: 132001 } }, { status: 404 })); await shop(s.env, order()); assert.equal(s.state(), 'error 132001');
+  globalThis.fetch = async () => Response.json({ messages: [{ id: 'wamid.2' }] }); assert.deepEqual(await shop(s.env, order()), [200, 'enviado']); assert.deepEqual(await shop(s.env, order()), [200, 'ya avisado']);
   s = setup({}, () => { throw new Error('corte'); }); await shop(s.env, order()); assert.equal(s.state(), 'incierto'); await shop(s.env, order()); assert.equal(s.calls.length, 1);
 });
 test('registra la entrega y verifica el webhook de Meta', async () => {
