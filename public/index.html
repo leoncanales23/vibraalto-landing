@@ -3124,6 +3124,9 @@ html.deck-mode #deck-counter { display: flex; align-items: baseline; gap: 2px; }
     else { setTimeout(dismiss,540); }
   }
 
+  // Quien llega directo a la cerveza (enlace /cerveza) no espera la intro.
+  if(location.hash==='#cuello-negro'){ done=true; entryEl.style.display='none'; return; }
+
   var start=function(){ requestAnimationFrame(tick); };
   if(document.fonts&&document.fonts.ready){
     document.fonts.ready.then(function(){ setTimeout(start,80); });
@@ -3146,6 +3149,7 @@ html.deck-mode #deck-counter { display: flex; align-items: baseline; gap: 2px; }
     <a class="vb-item" data-id="nexus"   href="https://nexus.vibraalto.cl/va">NEXUS</a>
     <a class="vb-item" data-id="observatorio" href="https://nerhia.cl">OBSERVATORIO</a>
     <a class="vb-item" data-id="hub"     href="https://hub.vibraalto.cl">HUB</a>
+    <a class="vb-item" data-id="kombucha" href="/kombucha">KOMBUCHA</a>
     <a class="vb-item" data-id="cuello-negro" href="#cuello-negro">CUELLO NEGRO</a>
     <a class="vb-item" data-id="jarvis"  href="https://jarvis-vibraaltoai.web.app/">J.A.R.V.I.S</a>
     <a class="vb-item" data-id="lc"      href="https://lc.vibraalto.cl">LC</a>
@@ -3528,7 +3532,8 @@ html.deck-mode .va-chapters{ display:none; }
 .carousel-arrow.next{right:52px;}
 @media(max-width:768px){
   .carousel-arrow{width:36px;height:36px;font-size:14px;}
-  .carousel-arrow.prev{left:8px;}
+  .carousel-arrow{top:190px;}
+  .carousel-arrow.prev{left:auto;right:84px;}
   .carousel-arrow.next{right:40px;}
 }
 
@@ -3921,10 +3926,18 @@ html.deck-mode .va-chapters{ display:none; }
 
     <p class="hero-lede" data-i="lede">Un taller de sistemas compuestos. Afinamos 3D, IA, código y craft a la misma frecuencia hasta que el conjunto suena como una sola cosa.</p>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#mempalace"><span data-i="btn_mempalace">Conoce MemPalace</span> →</a>
+    <div class="cta-row cta-shop">
+      <a class="btn btn-primary" href="/kombucha"><span data-i="btn_kom">Comprar kombucha</span></a>
+      <a class="btn btn-beer" href="#cuello-negro"><span data-i="btn_beer">Comprar cerveza</span> <small>+18</small></a>
     </div>
     <div class="cta-row">
+      <a class="btn btn-wa" href="#mempalace">
+        <span class="btn-icon">◎</span>
+        <span class="btn-text">
+          <span class="btn-label" data-i="btn_mempalace">Conoce MemPalace</span>
+          <span class="btn-sub" data-i="btn_mempalace_s">Memoria para agentes</span>
+        </span>
+      </a>
       <a class="btn btn-wa" href="https://wa.me/56971747072" target="_blank" rel="noopener">
         <span class="btn-icon">⬡</span>
         <span class="btn-text">
@@ -4378,6 +4391,43 @@ html.deck-mode .va-chapters{ display:none; }
 </div>
 
 
+
+<!-- ═══ KOMBUCHA HAZY · SIN ALCOHOL, PARA DEPORTISTAS. Va fuera del aviso +18 porque no es cerveza ═══ -->
+<style>
+@font-face{font-family:Montserrat;src:url(/assets/kombucha/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.btn-beer{border:1px solid rgba(255,255,255,0.32);color:#fff;background:rgba(10,10,12,0.5)}
+.btn-beer:hover{border-color:#fff}
+.btn-beer small{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-left:4px}
+.kz{position:relative;isolation:isolate;overflow:hidden;background:#12301f;color:#f6e8c3;font-family:Montserrat,system-ui,sans-serif}
+.kz-pista{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.kz-in{max-width:var(--maxw);margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center}
+.kz h2{font:900 clamp(36px,5vw,66px)/1 Montserrat,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;color:inherit}
+.kz h2 em{font-style:normal;color:#ff8a3c}
+.kz p{margin-top:18px;font-size:clamp(16px,1.5vw,19px);line-height:1.5;font-weight:500;max-width:29em}
+.kz-c{margin-top:28px;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
+.kz-c b{font-size:32px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kz-c small{display:block;font-size:14px;font-weight:600}
+.kz-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:12px;background:#f6e8c3;color:#1b1a14;font-weight:800;font-size:17px;text-decoration:none;transition:background .2s}
+.kz-btn:hover{background:#fff}
+.kz-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.kz img{display:block;justify-self:center;width:min(100%,290px);height:auto;filter:drop-shadow(0 22px 18px rgba(0,0,0,.42))}
+@media(max-width:760px){.kz-in{grid-template-columns:minmax(0,1fr);padding:48px 24px 36px;gap:28px}.kz img{width:min(48vw,200px)}.kz-btn{width:100%}.kz-pista{top:auto;height:330px}
+  .cta-shop .btn{flex:1 1 0;justify-content:center;padding-inline:8px;white-space:nowrap;font-size:14px}}
+</style>
+<section class="kz" id="kombucha" aria-labelledby="kz-t">
+  <svg class="kz-pista" viewBox="0 0 1440 620" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"><circle cx="1210" cy="860" r="700" fill="#d9571a"/><g fill="none" stroke="#f6e8c3" stroke-width="4"><circle cx="1210" cy="860" r="700"/><circle cx="1210" cy="860" r="620"/><circle cx="1210" cy="860" r="540"/><circle cx="1210" cy="860" r="460"/></g></svg>
+  <div class="kz-in">
+    <div>
+      <h2 id="kz-t" data-i="kz_h">Terminaste de entrenar. <em>Abre una Hazy.</em></h2>
+      <p data-i="kz_p">Kombucha sin alcohol: té fermentado con maracuyá, hecho en Valdivia.</p>
+      <div class="kz-c">
+        <div><b>$79.200</b><small data-i="kz_u">Caja de 24 latas de 473 ml</small></div>
+        <a class="kz-btn" href="/kombucha" data-i="kz_b">Comprar kombucha</a>
+      </div>
+    </div>
+    <img src="/assets/kombucha/lata-420.webp" width="420" height="719" alt="Lata de Kombucha Hazy sin alcohol" loading="lazy" decoding="async">
+  </div>
+</section>
 
 <!-- ═══ CUELLO NEGRO · CERVEZA DE VALDIVIA EN EL ECOSISTEMA VIBRAALTO ═══ -->
 <style>
@@ -6394,7 +6444,7 @@ html.deck-mode .va-chapters{ display:none; }
 <script>
 const T = {
   es:{
-    cn_origin:'Cerveza artesanal hecha en Valdivia.',cn_manifesto:'Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em>',cn_rm:'Región Metropolitana',cn_rm_t:'4 a 6 días hábiles',cn_reg:'Principales ciudades de regiones',cn_reg_t:'5 a 7 días hábiles',cn_l_format:'Formato',cn_l_beer:'Variedad de la caja',cn_bottle:'Botella 330 cc',cn_can:'Lata 473 ml',cn_buy:'Comprar esta caja',cn_note:'Venta por encargo, solo a mayores de 18 años. Bebe con moderación.',cn_gate_h:'¿Eres mayor de 18 años?',cn_gate_p:'Confirma tu edad para acceder a nuestra selección de cervezas artesanales.',cn_gate_law:'En Chile está prohibida la venta de alcohol a menores de 18 años.',cn_head:'Cerveza artesanal · Valdivia, Chile',cn_minor_go:'Conocer a los agentes',cn_gate_yes:'Sí, soy mayor de 18 años',cn_gate_no:'Soy menor de 18 años',cn_minor_h:'Gracias por tu honestidad',cn_minor_p:'Esta sección es solo para mayores de 18 años. Sigue explorando el resto de VibraAlto, que es para todos.',
+    btn_kom:'Comprar kombucha',btn_beer:'Comprar cerveza',btn_mempalace_s:'Memoria para agentes',kz_h:'Terminaste de entrenar. <em>Abre una Hazy.</em>',kz_p:'Kombucha sin alcohol: té fermentado con maracuyá, hecho en Valdivia.',kz_u:'Caja de 24 latas de 473 ml',kz_b:'Comprar kombucha',cn_origin:'Cerveza artesanal hecha en Valdivia.',cn_manifesto:'Apoya nuestras tecnologías gratuitas, democratizando la era digital para todos. <em>Prefiere cerveza Cuello Negro.</em>',cn_rm:'Región Metropolitana',cn_rm_t:'4 a 6 días hábiles',cn_reg:'Principales ciudades de regiones',cn_reg_t:'5 a 7 días hábiles',cn_l_format:'Formato',cn_l_beer:'Variedad de la caja',cn_bottle:'Botella 330 cc',cn_can:'Lata 473 ml',cn_buy:'Comprar esta caja',cn_note:'Venta por encargo, solo a mayores de 18 años. Bebe con moderación.',cn_gate_h:'¿Eres mayor de 18 años?',cn_gate_p:'Confirma tu edad para acceder a nuestra selección de cervezas artesanales.',cn_gate_law:'En Chile está prohibida la venta de alcohol a menores de 18 años.',cn_head:'Cerveza artesanal · Valdivia, Chile',cn_minor_go:'Conocer a los agentes',cn_gate_yes:'Sí, soy mayor de 18 años',cn_gate_no:'Soy menor de 18 años',cn_minor_h:'Gracias por tu honestidad',cn_minor_p:'Esta sección es solo para mayores de 18 años. Sigue explorando el resto de VibraAlto, que es para todos.',
     eyebrow:'Vibraalto Lab · Sistemas experimentales · EST 2025',
     headline_sub:'Eleva tu frecuencia',
     lede:'Un taller de sistemas compuestos. Afinamos 3D, IA, código y craft a la misma frecuencia hasta que el conjunto suena como una sola cosa. Aquí no se ensamblan herramientas — se compone software con oído.',
@@ -6456,7 +6506,7 @@ const T = {
     twin_launch:'El gemelo digital se abre en nerhia.com, a pantalla completa.',
   },
   en:{
-    cn_origin:'Craft beer brewed in Valdivia, Chile.',cn_manifesto:'Support our free technology and help open the digital age to everyone. <em>Choose Cuello Negro beer.</em>',cn_rm:'Santiago Metropolitan Region',cn_rm_t:'4 to 6 business days',cn_reg:'Main cities in other regions',cn_reg_t:'5 to 7 business days',cn_l_format:'Format',cn_l_beer:'Beer in the box',cn_bottle:'330 cc bottle',cn_can:'473 ml can',cn_buy:'Buy this box',cn_note:'Made to order, for adults over 18 only. Drink in moderation.',cn_gate_h:'Are you over 18?',cn_gate_p:'Confirm your age to access our selection of craft beers.',cn_gate_law:'Selling alcohol to anyone under 18 is prohibited in Chile.',cn_head:'Craft beer · Valdivia, Chile',cn_minor_go:'Meet the agents',cn_gate_yes:'Yes, I am over 18',cn_gate_no:'I am under 18',cn_minor_h:'Thanks for being honest',cn_minor_p:'This section is only for adults over 18. Keep exploring the rest of VibraAlto, which is for everyone.',
+    btn_kom:'Buy kombucha',btn_beer:'Buy beer',btn_mempalace_s:'Memory for agents',kz_h:'Training done. <em>Open a Hazy.</em>',kz_p:'Alcohol-free kombucha: fermented tea with passion fruit, made in Valdivia, Chile.',kz_u:'Box of 24 cans, 473 ml each',kz_b:'Buy kombucha',cn_origin:'Craft beer brewed in Valdivia, Chile.',cn_manifesto:'Support our free technology and help open the digital age to everyone. <em>Choose Cuello Negro beer.</em>',cn_rm:'Santiago Metropolitan Region',cn_rm_t:'4 to 6 business days',cn_reg:'Main cities in other regions',cn_reg_t:'5 to 7 business days',cn_l_format:'Format',cn_l_beer:'Beer in the box',cn_bottle:'330 cc bottle',cn_can:'473 ml can',cn_buy:'Buy this box',cn_note:'Made to order, for adults over 18 only. Drink in moderation.',cn_gate_h:'Are you over 18?',cn_gate_p:'Confirm your age to access our selection of craft beers.',cn_gate_law:'Selling alcohol to anyone under 18 is prohibited in Chile.',cn_head:'Craft beer · Valdivia, Chile',cn_minor_go:'Meet the agents',cn_gate_yes:'Yes, I am over 18',cn_gate_no:'I am under 18',cn_minor_h:'Thanks for being honest',cn_minor_p:'This section is only for adults over 18. Keep exploring the rest of VibraAlto, which is for everyone.',
     eyebrow:'Vibraalto Lab · Experimental Systems · EST 2025',
     headline_sub:'Elevate your frequency',
     lede:'A compound systems workshop. We tune 3D, AI, code and craft to the same frequency until the whole thing sounds like one thing. We don\'t assemble tools — we compose software by ear.',
@@ -6518,7 +6568,7 @@ const T = {
     twin_launch:'The digital twin opens on nerhia.com, fullscreen.',
   },
   zh:{
-    cn_origin:'智利瓦尔迪维亚精酿啤酒。',cn_manifesto:'支持我们的免费技术，让数字时代惠及每一个人。<em>选择 Cuello Negro 啤酒。</em>',cn_rm:'圣地亚哥首都大区',cn_rm_t:'4 至 6 个工作日',cn_reg:'其他大区主要城市',cn_reg_t:'5 至 7 个工作日',cn_l_format:'规格',cn_l_beer:'箱内品种',cn_bottle:'330 cc 瓶装',cn_can:'473 ml 罐装',cn_buy:'购买这一箱',cn_note:'按订单供货，仅限 18 岁以上成年人购买。请适量饮酒。',cn_gate_h:'您已年满 18 岁吗？',cn_gate_p:'请确认您的年龄，以浏览我们的精酿啤酒。',cn_gate_law:'智利禁止向 18 岁以下人士出售酒类。',cn_head:'精酿啤酒 · 智利瓦尔迪维亚',cn_minor_go:'认识智能体',cn_gate_yes:'是，我已年满 18 岁',cn_gate_no:'我未满 18 岁',cn_minor_h:'感谢您的诚实',cn_minor_p:'本区域仅限 18 岁以上人士。欢迎继续浏览 VibraAlto 的其他内容。',
+    btn_kom:'购买康普茶',btn_beer:'购买啤酒',btn_mempalace_s:'智能体的记忆',kz_h:'训练结束，<em>来一罐 Hazy。</em>',kz_p:'无酒精康普茶：百香果发酵茶，产自智利瓦尔迪维亚。',kz_u:'每箱 24 罐，每罐 473 毫升',kz_b:'购买康普茶',cn_origin:'智利瓦尔迪维亚精酿啤酒。',cn_manifesto:'支持我们的免费技术，让数字时代惠及每一个人。<em>选择 Cuello Negro 啤酒。</em>',cn_rm:'圣地亚哥首都大区',cn_rm_t:'4 至 6 个工作日',cn_reg:'其他大区主要城市',cn_reg_t:'5 至 7 个工作日',cn_l_format:'规格',cn_l_beer:'箱内品种',cn_bottle:'330 cc 瓶装',cn_can:'473 ml 罐装',cn_buy:'购买这一箱',cn_note:'按订单供货，仅限 18 岁以上成年人购买。请适量饮酒。',cn_gate_h:'您已年满 18 岁吗？',cn_gate_p:'请确认您的年龄，以浏览我们的精酿啤酒。',cn_gate_law:'智利禁止向 18 岁以下人士出售酒类。',cn_head:'精酿啤酒 · 智利瓦尔迪维亚',cn_minor_go:'认识智能体',cn_gate_yes:'是，我已年满 18 岁',cn_gate_no:'我未满 18 岁',cn_minor_h:'感谢您的诚实',cn_minor_p:'本区域仅限 18 岁以上人士。欢迎继续浏览 VibraAlto 的其他内容。',
     eyebrow:'Vibraalto Lab · 实验系统 · EST 2025',
     headline_sub:'提升你的频率',
     lede:'一个复合系统工作室。我们将3D、AI、代码和工艺调谐到同一频率，直到整体听起来像一件事。我们不组装工具——我们用耳朵创作软件。',
