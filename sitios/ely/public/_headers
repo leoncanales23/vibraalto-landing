@@ -1,3 +1,5 @@
 /est/*
   Cache-Control: public, max-age=300
   X-Content-Type-Options: nosniff
+/est/fotos/*
+  Cache-Control: public, max-age=2592000

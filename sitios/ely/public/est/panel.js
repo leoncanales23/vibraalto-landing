@@ -67,19 +67,21 @@ async function subir(f) {
 }
 const elegir = (acepta, f) => { const i = h('input', { type: 'file', accept: acepta }); i.onchange = con(async () => { if (i.files[0]) await f(await subir(i.files[0])); }); i.click(); };
 const FOTO = 'image/jpeg,image/png,image/webp,image/gif', TODO = FOTO + ',audio/mpeg,audio/mp4,.m4a,application/pdf';
-function selFoto(id, cambia) {
+function selFoto(id, cambia, editorial) {
   const z = h('div', { className: 'barra' }), pon = (n) => { id = n; cambia(n); sucio = true; dib(); };
-  const dib = () => z.replaceChildren(...[id && h('img', { src: '/a/' + id, alt: 'Foto elegida', width: 120 }), h('button', { type: 'button', className: 'sec', onclick: () => elegir(FOTO, (a) => pon(a.id)) }, id ? 'Cambiar foto' : 'Subir foto'), id && h('button', { type: 'button', className: 'sec', onclick: () => pon('') }, 'Quitar foto')].filter(Boolean));
+  const dib = () => z.replaceChildren(...[(/^\w{24}$/.test(id) || (!id && editorial)) && h('img', { src: id ? '/a/' + id : `/est/fotos/${editorial}-640.webp`, alt: 'Foto elegida', width: 120 }), h('button', { type: 'button', className: 'sec', onclick: () => elegir(FOTO, (a) => pon(a.id)) }, (id && id !== 'sin') || (!id && editorial) ? 'Cambiar foto' : 'Subir foto'), (editorial ? id !== 'sin' : id) && h('button', { type: 'button', className: 'sec', onclick: () => pon(editorial ? 'sin' : '') }, 'Quitar foto'), editorial && id && h('button', { type: 'button', className: 'sec', onclick: () => pon('') }, 'Volver a la foto original')].filter(Boolean));
   dib(); return z;
 }
 function editor(t) {
   let img = t.imagen || '';
+  const secc = h('select', { name: 'seccion' }, h('option', { value: '' }, 'Sin sección'), D.secciones.map((s) => h('option', { value: s }, s))); secc.value = t.seccion || '';
   const c = area('cuerpo', t.cuerpo, 18), f = h('form', { onsubmit: con(async (ev) => guarda(ev.submitter.value)) },
     campo('Título', caja('titulo', t.titulo, { required: true, maxLength: 200 })), campo('Reseña corta (aparece en la portada)', area('resena', t.resena, 2, { maxLength: 600 })), campo('Texto', c),
     h('p', { className: 'tenue' }, 'Deja una línea en blanco entre párrafos. *Así* queda en cursiva y **así** en negrita.'),
     h('button', { type: 'button', className: 'sec', onclick: () => elegir(TODO, (a) => { const p = c.selectionEnd ?? c.value.length; c.value = `${c.value.slice(0, p).trimEnd()}\n\n[[archivo:${a.id}]]\n\n${c.value.slice(p).trimStart()}`.trim(); sucio = true; }) }, 'Agregar foto, audio o PDF en el texto'),
     h('div', { className: 'dos' }, campo('Canción que acompaña', caja('cancion', t.cancion, { maxLength: 160, placeholder: 'Canción — Artista' })), campo('Fecha', caja('fecha', t.fecha, { type: 'date', required: true }))),
-    h('div', {}, 'Foto principal (opcional)', selFoto(img, (n) => { img = n; })),
+    campo('Frase destacada (opcional). Cópiala tal como está en el texto', area('frase', t.frase, 2, { maxLength: 400 })), campo('Sección', secc),
+    h('div', {}, 'Foto principal', selFoto(img, (n) => { img = n; }, D.editoriales.includes(t.slug) && t.slug)),
     h('div', { className: 'barra' }, h('button', { value: 'publicado' }, t.estado === 'publicado' ? 'Guardar cambios' : 'Publicar'), h('button', { className: 'sec', value: 'borrador' }, t.estado === 'publicado' ? 'Ocultar de la página' : 'Guardar borrador'),
       t.id && t.estado !== 'papelera' && h('button', { className: 'sec', value: 'papelera' }, 'Mover a la papelera'), h('button', { type: 'button', className: 'sec', onclick: () => ir('textos') }, 'Volver')));
   async function guarda(estado) {
@@ -95,11 +97,12 @@ function resenas() {
     h('div', { className: 'barra' }, r.estado === 'visible' ? h('button', { type: 'button', className: 'sec', onclick: pon(r, 'pendiente') }, 'Ocultar') : h('button', { type: 'button', onclick: pon(r, 'visible') }, 'Publicar'), h('button', { type: 'button', className: 'sec', onclick: pon(r, 'borrar') }, 'Borrar'))));
 }
 function pagina() {
-  const a = D.ajustes; let foto = a.foto || '';
+  const a = D.ajustes; let foto = a.foto || '', portada = a.portada || '';
+  const bu = h('select', { name: 'buscadores' }, h('option', { value: 'no' }, 'No, solo quien tenga el enlace'), h('option', { value: 'si' }, 'Sí, que aparezca en Google')); bu.value = a.buscadores || 'no';
   const ab = h('select', { name: 'resenas_abiertas' }, h('option', { value: 'si' }, 'Sí, yo apruebo cada una'), h('option', { value: 'no' }, 'No recibir reseñas')); ab.value = a.resenas_abiertas || 'si';
-  const f = h('form', { onsubmit: con(async () => { await api('ajustes', { ...Object.fromEntries(new FormData(f)), foto }); await refresca(); di('Guardado. Ya se ve en tu página.'); }) },
-    campo('Título de la página', caja('titulo', a.titulo, { required: true })), campo('Frase bajo el título', caja('lema', a.lema)), campo('Sobre ti (opcional)', area('sobre', a.sobre, 6)), h('div', {}, 'Tu foto (opcional)', selFoto(foto, (n) => { foto = n; })),
-    campo('Correo público (opcional)', caja('correo', a.correo, { type: 'email' })), campo('Redes, una por línea: nombre y enlace', area('enlaces', a.enlaces, 3, { placeholder: 'Instagram https://instagram.com/tu-cuenta' })), campo('¿Recibir reseñas de lectores?', ab), h('button', {}, 'Guardar cambios'));
+  const f = h('form', { onsubmit: con(async () => { await api('ajustes', { ...Object.fromEntries(new FormData(f)), foto, portada }); await refresca(); di('Guardado. Ya se ve en tu página.'); }) },
+    campo('Título de la página', caja('titulo', a.titulo, { required: true })), campo('Frase bajo el título', caja('lema', a.lema)), campo('Invitación a leer', caja('intro', a.intro ?? 'Textos breves para leer sin apuro. Cada uno trae su canción.')), h('div', {}, 'Foto de portada (si no subes una, se usa la original)', selFoto(portada, (n) => { portada = n; })), campo('Sobre ti (opcional)', area('sobre', a.sobre, 6)), h('div', {}, 'Tu foto (opcional)', selFoto(foto, (n) => { foto = n; }, 'autora')),
+    campo('Correo público (opcional)', caja('correo', a.correo, { type: 'email' })), campo('Redes, una por línea: nombre y enlace', area('enlaces', a.enlaces, 3, { placeholder: 'Instagram https://instagram.com/tu-cuenta' })), campo('¿Recibir reseñas de lectores?', ab), campo('¿Aparecer en buscadores?', bu), h('button', {}, 'Guardar cambios'));
   return [f];
 }
 function archivos() {
