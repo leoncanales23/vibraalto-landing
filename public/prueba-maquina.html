@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prueba de máquina | VibraAlto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,Arial,sans-serif;background:#fff;color:#111;padding:24px;font-size:20px;line-height:1.4;max-width:1080px;margin:0 auto}
+h1{font-size:38px;line-height:1.1}
+h2{font-size:26px;margin:32px 0 12px}
+p{margin:10px 0}
+table{width:100%;border-collapse:collapse}
+td{border-bottom:1px solid #ccc;padding:10px 6px;vertical-align:top;word-break:break-word}
+td:first-child{width:38%;font-weight:bold}
+button{font:bold 22px Roboto,Arial,sans-serif;background:#ffd02e;color:#111;border:3px solid #111;border-radius:14px;padding:18px 22px;margin:8px 8px 8px 0;min-height:64px}
+.si{color:#176b37;font-weight:bold}.no{color:#b3261e;font-weight:bold}
+video{display:block;width:100%;max-width:640px;background:#111;margin-top:12px}
+#zona{height:240px;border:3px dashed #111;border-radius:14px;background:#fff8dc;position:relative;overflow:hidden;touch-action:none}
+#zona i{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#ff9d00}
+</style>
+</head>
+<body>
+<h1>Prueba de máquina</h1>
+<p>Esta página no guarda ni envía nada. Al terminar, toma una foto de los resultados.</p>
+<h2>1. Equipo</h2>
+<table id="equipo"></table>
+<h2>2. Pantalla táctil</h2>
+<p>Toca las cuatro esquinas y el centro del recuadro.</p>
+<div id="zona"></div>
+<p id="toques">Toques: 0</p>
+<h2>3. Cámara</h2>
+<p>Prueba esto sin público delante. La imagen se queda en esta pantalla.</p>
+<button id="ver" type="button">Probar cámara</button><button id="otra" type="button" hidden>Otra cámara</button><button id="parar" type="button" hidden>Apagar cámara</button>
+<p id="cam" aria-live="polite">Sin probar.</p>
+<video id="video" autoplay muted playsinline hidden></video>
+<h2>4. Sonido</h2>
+<button id="son" type="button">Tocar sonido</button>
+<p id="sonr">Sin probar.</p>
+<h2>5. Internet</h2>
+<button id="red" type="button">Medir conexión</button>
+<p id="redr" aria-live="polite">Sin probar.</p>
+<script>
+(function(){"use strict";
+function $(i){return document.getElementById(i)}
+function fila(n,v,ok){var r=$("equipo").insertRow(-1);r.insertCell(0).textContent=n;var c=r.insertCell(1);c.textContent=v;if(ok===true)c.className="si";if(ok===false)c.className="no"}
+var u=navigator.userAgent,a=/Android ([\d.]+)/.exec(u),c=/Chrome\/(\d+)/.exec(u);
+fila("Android",a?a[1]:"No se detecta");
+fila("Motor web (Chrome)",c?c[1]:"No se detecta");
+fila("Pantalla",screen.width+" × "+screen.height+" (densidad "+(window.devicePixelRatio||1)+")");
+fila("Área visible",window.innerWidth+" × "+window.innerHeight);
+fila("Memoria",navigator.deviceMemory?"Aprox. "+navigator.deviceMemory+" GB":"No la informa");
+fila("Núcleos",navigator.hardwareConcurrency||"No los informa");
+var gl=null,g="No";
+try{gl=document.createElement("canvas").getContext("webgl");if(gl){g="Sí";var e=gl.getExtension("WEBGL_debug_renderer_info");if(e)g+=" · "+gl.getParameter(e.UNMASKED_RENDERER_WEBGL)}}catch(x){}
+fila("Gráficos 3D (WebGL)",g,!!gl);
+var wa=typeof WebAssembly==="object";fila("WebAssembly (IA en el equipo)",wa?"Sí":"No",wa);
+var md=navigator.mediaDevices,gm=!!(md&&md.getUserMedia);
+fila("Permite usar cámara",gm?"Sí":"No",gm);
+var vz=!!(window.SpeechRecognition||window.webkitSpeechRecognition);fila("Reconocimiento de voz",vz?"Disponible, falta probarlo":"No",vz?undefined:false);
+var ls=false;try{localStorage.setItem("_p","1");localStorage.removeItem("_p");ls=true}catch(x){}
+fila("Guarda datos locales",ls?"Sí":"No",ls);
+fila("Fecha y hora",new Date().toString());
+fila("Navegador completo",u);
+
+var n=0,z=$("zona"),max=0;
+function punto(x,y){var r=z.getBoundingClientRect(),p=document.createElement("i");p.style.left=(x-r.left)+"px";p.style.top=(y-r.top)+"px";z.appendChild(p);n++}
+function cuenta(){$("toques").textContent="Toques: "+n+(max?" · dedos a la vez: "+max:"")}
+z.addEventListener("touchstart",function(e){e.preventDefault();max=Math.max(max,e.touches.length);for(var i=0;i<e.changedTouches.length;i++)punto(e.changedTouches[i].clientX,e.changedTouches[i].clientY);cuenta()},{passive:false});
+z.addEventListener("mousedown",function(e){punto(e.clientX,e.clientY);cuenta()});
+
+var s=null,ids=[],k=0,ocupada=false,v=$("video");
+function apagar(){if(s)s.getTracks().forEach(function(t){t.stop()});s=null;v.srcObject=null;v.hidden=true;$("parar").hidden=true}
+function camara(id){
+if(!gm){$("cam").className="no";$("cam").textContent="Este navegador no permite usar la cámara.";return}
+if(ocupada)return;ocupada=true;apagar();$("cam").className="";$("cam").textContent="Buscando cámara…";
+md.getUserMedia({audio:false,video:id?{deviceId:{exact:id},width:{ideal:1920},height:{ideal:1080}}:{width:{ideal:1920},height:{ideal:1080}}}).then(function(m){
+s=m;v.srcObject=m;v.hidden=false;$("parar").hidden=false;
+return md.enumerateDevices().then(function(d){
+ids=d.filter(function(x){return x.kind==="videoinput"}).map(function(x){return x.deviceId});$("otra").hidden=ids.length<2;
+var t=m.getVideoTracks()[0],nom=t.label||"sin nombre";
+function info(){$("cam").className="si";$("cam").textContent="Funciona: "+nom+" · "+v.videoWidth+" × "+v.videoHeight+" · cámaras encontradas: "+ids.length}
+if(v.videoWidth)info();else v.onloadedmetadata=info})
+}).catch(function(e){apagar();$("cam").className="no";$("cam").textContent="No funcionó: "+({NotFoundError:"no hay cámara conectada",NotAllowedError:"falta dar permiso",NotReadableError:"otra aplicación la está usando"}[e.name]||"error")+" ("+e.name+")"}).then(function(){ocupada=false})}
+$("ver").onclick=function(){camara()};
+$("otra").onclick=function(){k=(k+1)%ids.length;camara(ids[k])};
+$("parar").onclick=function(){apagar();$("cam").className="";$("cam").textContent="Cámara apagada."};
+window.addEventListener("pagehide",apagar);
+
+$("son").onclick=function(){try{var A=window.AudioContext||window.webkitAudioContext,x=new A(),o=x.createOscillator(),q=x.createGain();q.gain.value=.2;o.frequency.value=660;o.connect(q);q.connect(x.destination);o.start();o.stop(x.currentTime+.8);o.onended=function(){x.close()};$("sonr").textContent="¿Lo escuchaste? Anota sí o no."}catch(e){$("sonr").textContent="No se pudo tocar."}};
+
+$("red").onclick=function(){var t=[],p=$("redr");p.className="";p.textContent="Midiendo…";
+(function una(){var i=Date.now(),x=new XMLHttpRequest();x.open("GET",location.pathname+"?p="+i);x.timeout=10000;
+x.onload=function(){t.push(Date.now()-i);if(t.length<5)una();else{t.sort(function(a,b){return a-b});p.className="si";p.textContent="Conectada · respuesta típica: "+t[2]+" ms"}};
+x.onerror=x.ontimeout=function(){p.className="no";p.textContent="Sin respuesta."};x.send()})()};
+})();
+</script>
+</body>
+</html>
