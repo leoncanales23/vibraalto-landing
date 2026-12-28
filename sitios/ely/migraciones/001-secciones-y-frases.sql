@@ -1,0 +1,13 @@
+-- Una sola vez, antes de publicar el rediseño: secciones y frases destacadas.
+ALTER TABLE textos ADD COLUMN seccion TEXT NOT NULL DEFAULT '';
+ALTER TABLE textos ADD COLUMN frase TEXT NOT NULL DEFAULT '';
+UPDATE textos SET seccion='Reflexiones personales', frase='quizás la vida no siempre nos está llevando hacia un lugar… quizás, simplemente, nos está llevando hacia alguien.' WHERE slug='la-tierra-prometida' AND instr(cuerpo,'quizás la vida no siempre nos está llevando hacia un lugar… quizás, simplemente, nos está llevando hacia alguien.')>0;
+UPDATE textos SET seccion='Encuentros', frase='Porque a veces no es el destino quien escribe la historia completa… a veces solo nos regala la oportunidad de encontrarnos.' WHERE slug='sincronias' AND instr(cuerpo,'Porque a veces no es el destino quien escribe la historia completa… a veces solo nos regala la oportunidad de encontrarnos.')>0;
+UPDATE textos SET seccion='Amor y vínculos', frase='Y entonces entiende que crecer también es eso: aprender a mirar desde la puerta, sonreír en silencio y agradecer haber sido el primer hogar desde donde su hijo aprendió a amar.' WHERE slug='refugio-de-adolescentes' AND instr(cuerpo,'Y entonces entiende que crecer también es eso: aprender a mirar desde la puerta, sonreír en silencio y agradecer haber sido el primer hogar desde donde su hijo aprendió a amar.')>0;
+UPDATE textos SET seccion='Pensamientos', frase='Me gusta no querer adelantar capítulos.' WHERE slug='a-las-3-de-la-tarde' AND instr(cuerpo,'Me gusta no querer adelantar capítulos.')>0;
+UPDATE textos SET seccion='Encuentros', frase='Esa noche, el tiempo dejó de existir.' WHERE slug='la-despedida' AND instr(cuerpo,'Esa noche, el tiempo dejó de existir.')>0;
+UPDATE textos SET seccion='Amor y vínculos', frase='se sienta, por fin, a salvo.' WHERE slug='a-salvo' AND instr(cuerpo,'se sienta, por fin, a salvo.')>0;
+UPDATE textos SET seccion='Silencios', frase='Una mirada que no pedía nada y, aun así, lo decía todo.' WHERE slug='la-mirada' AND instr(cuerpo,'Una mirada que no pedía nada y, aun así, lo decía todo.')>0;
+UPDATE textos SET seccion='Vida cotidiana', frase='Mientras tanto, yo voy contando mis repeticiones.' WHERE slug='ritual-silencioso' AND instr(cuerpo,'Mientras tanto, yo voy contando mis repeticiones.')>0;
+UPDATE textos SET seccion='Reflexiones personales', frase='La vida fue hecha para hacer poesía,' WHERE slug='mi-pijama-y-yo' AND instr(cuerpo,'La vida fue hecha para hacer poesía,')>0;
+UPDATE textos SET seccion='Silencios', frase='Hay una soledad que no pesa, sentada aquí.' WHERE slug='afuera-llueve' AND instr(cuerpo,'Hay una soledad que no pesa, sentada aquí.')>0;

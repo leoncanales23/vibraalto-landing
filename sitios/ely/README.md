@@ -8,6 +8,15 @@ Proyecto de Cloudflare Pages `ely-voz-alta`, con esta carpeta como raíz. Se pub
 - La clave la crea la autora con un enlace de un solo uso. Nadie más la conoce y se guarda solo su huella.
 - Si la olvida: guardar en `ajustes`, clave `_invitacion`, el valor `sha256(código):vencimiento en ms` y enviarle `/admin#invitacion=código`.
 
+## Diseño editorial
+
+- `src/fotos.js`: foto, forma, tono y descripción de cada historia, y las seis secciones. Si la autora sube otra foto en el panel, manda la suya; si la quita, el texto queda sin foto.
+- Las fotos de `public/est/fotos/` se crearon con inteligencia artificial y el pie de página lo dice mientras se usen. No son personas reales.
+- La frase destacada de cada texto se guarda en `textos.frase` y el servidor la rechaza si no está escrita igual dentro del texto.
+- La página no aparece en buscadores hasta que la autora lo activa en el panel (ajuste `buscadores`). Al activarlo se llena también `/sitemap.xml`.
+- Animaciones solo con CSS, desactivadas con `prefers-reduced-motion`. Todo se lee sin JavaScript.
+- Base ya creada: aplicar `migraciones/` antes de publicar el código que las usa.
+
 Probar en local:
 
 ```bash

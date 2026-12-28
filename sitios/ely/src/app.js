@@ -1,10 +1,10 @@
-import { pagina, lectura, panel, noEsta } from './vistas.js';
+import { B, pagina, lectura, panel, noEsta, mapa } from './vistas.js';
+import { FOTOS, SECCIONES } from './fotos.js';
 import semilla from './semilla.json';
 
-export const B = '/lo-que-no-digo-en-voz-alta';
 const DIA = 864e5, PARTE = 9e5, MAX = 10e6, TOTAL = 3e8;
 const TIPOS = { 'image/jpeg': 1, 'image/png': 1, 'image/webp': 1, 'image/gif': 1, 'audio/mpeg': 1, 'audio/mp4': 1, 'application/pdf': 1 };
-const AJUSTES = ['titulo', 'lema', 'sobre', 'foto', 'correo', 'enlaces', 'resenas_abiertas'];
+const AJUSTES = ['titulo', 'lema', 'sobre', 'foto', 'correo', 'enlaces', 'resenas_abiertas', 'intro', 'portada', 'buscadores'];
 const te = new TextEncoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 export const huella = async (s) => hex(await crypto.subtle.digest('SHA-256', te.encode(s)));
@@ -15,7 +15,8 @@ const SEG = {
   'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin', 'x-frame-options': 'DENY', 'x-robots-tag': 'noindex, nofollow',
   'content-security-policy': "default-src 'none'; img-src 'self' blob:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
 };
-const html = (h, status = 200) => new Response(h, { status, headers: { ...SEG, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+// Solo entra en buscadores si la autora lo activa en el panel.
+const html = (h, status = 200, a = {}) => { const c = { ...SEG, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }; if (a.buscadores === 'si') delete c['x-robots-tag']; return new Response(h, { status, headers: c }); };
 const js = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { ...SEG, 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
 const mal = (m, s = 400) => js({ error: m }, s);
 const cookie = (v, seg) => ({ 'set-cookie': `voz=${v}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${seg}` });
@@ -33,22 +34,23 @@ async function rutas(req, env, u) {
   const pon = (k, v) => q('INSERT INTO ajustes (clave,valor) VALUES (?,?) ON CONFLICT(clave) DO UPDATE SET valor=excluded.valor', k, v);
 
   if (!(await uno('_lista'))) await db.batch([
-    ...semilla.map((t, i) => q("INSERT OR IGNORE INTO textos (id,slug,titulo,resena,cuerpo,cancion,fecha,estado) VALUES (?,?,?,?,?,?,?,'publicado')", semilla.length - i, t.slug, t.titulo, t.resena, t.cuerpo, t.cancion, t.fecha)),
+    ...semilla.map((t, i) => q("INSERT OR IGNORE INTO textos (id,slug,titulo,resena,cuerpo,cancion,fecha,seccion,frase,estado) VALUES (?,?,?,?,?,?,?,?,?,'publicado')", semilla.length - i, t.slug, t.titulo, t.resena, t.cuerpo, t.cancion, t.fecha, t.seccion, t.frase)),
     ...Object.entries({ titulo: 'Lo que no digo en voz alta', lema: 'Pensamientos, Silencios y Pausas', _ip: azar(), _lista: '1' }).map(([k, v]) => q('INSERT OR IGNORE INTO ajustes VALUES (?,?)', k, v)),
   ]);
 
   if (ver) {
     if (p !== B && (!p || '/' + slug(decodeURIComponent(p)) === B)) return Response.redirect(u.origin + B, 302);
-    if (p === B) return html(pagina(await aj(), (await q("SELECT slug,titulo,resena,cancion,fecha,imagen FROM textos WHERE estado='publicado' ORDER BY fecha DESC, id DESC").all()).results));
+    if (p === B) { const a = await aj(); return html(pagina(a, (await q("SELECT * FROM textos WHERE estado='publicado' ORDER BY fecha DESC, id DESC").all()).results, u.searchParams.get('seccion')), 200, a); }
+    if (p === '/sitemap.xml') return new Response(mapa((await aj()).buscadores === 'si' ? (await q("SELECT slug FROM textos WHERE estado='publicado'").all()).results : []), { headers: { ...SEG, 'content-type': 'application/xml' } });
     if (p === '/admin') return html(panel());
     if (p.startsWith(B + '/')) {
       const t = await q("SELECT * FROM textos WHERE slug=? AND estado='publicado'", p.slice(B.length + 1)).first(), a = await aj();
       if (!t) return html(noEsta(a), 404);
-      const lista = (await q("SELECT slug,titulo FROM textos WHERE estado='publicado' ORDER BY fecha DESC, id DESC").all()).results, i = lista.findIndex((x) => x.slug === t.slug);
+      const lista = (await q("SELECT * FROM textos WHERE estado='publicado' ORDER BY fecha DESC, id DESC").all()).results;
       const ids = [...t.cuerpo.matchAll(/\[\[archivo:([0-9a-f]{24})\]\]/g)].map((m) => m[1]).slice(0, 40);
       const arch = ids.length ? (await q(`SELECT id,nombre,tipo FROM archivos WHERE id IN (${ids.map(() => '?')})`, ...ids).all()).results : [];
       const res = (await q("SELECT nombre,mensaje FROM resenas WHERE texto_id=? AND estado='visible' ORDER BY id DESC LIMIT 100", t.id).all()).results;
-      return html(lectura(a, t, res, Object.fromEntries(arch.map((x) => [x.id, x])), lista[i + 1] || (i ? lista[0] : null)));
+      return html(lectura(a, t, res, Object.fromEntries(arch.map((x) => [x.id, x])), lista), 200, a);
     }
     if (p.startsWith('/a/')) return archivo(req, q, p.slice(3));
   }
@@ -104,7 +106,7 @@ async function rutas(req, env, u) {
   if (r === 'salir' && req.method === 'POST') { await q('DELETE FROM sesiones WHERE huella=?', hs).run(); return js({ ok: true }, 200, cookie('', 0)); }
   if (r === 'todo' && ver) {
     const [t, re, ar] = await db.batch([q('SELECT * FROM textos ORDER BY fecha DESC, id DESC'), q('SELECT r.*, t.titulo FROM resenas r LEFT JOIN textos t ON t.id=r.texto_id ORDER BY r.id DESC LIMIT 500'), q('SELECT * FROM archivos ORDER BY creado DESC')]);
-    return js({ ajustes: await aj(), textos: t.results, resenas: re.results, archivos: ar.results });
+    return js({ secciones: SECCIONES, editoriales: Object.keys(FOTOS), ajustes: await aj(), textos: t.results, resenas: re.results, archivos: ar.results });
   }
   if (r === 'ajustes' && req.method === 'POST') {
     const d = await cuerpo(); if (!d) return mal('Datos inválidos.');
@@ -114,14 +116,15 @@ async function rutas(req, env, u) {
   }
   if (r === 'texto' && req.method === 'POST') {
     const d = await cuerpo(); if (!d) return mal('El texto es demasiado largo.');
-    const t = [txt(d.titulo, 200), txt(d.resena, 600), txt(d.cuerpo, 2e5), txt(d.cancion, 160), /^\d{4}-\d\d-\d\d$/.test(d.fecha) ? d.fecha : new Date().toISOString().slice(0, 10), /^[0-9a-f]{24}$/.test(d.imagen) ? d.imagen : '', ['publicado', 'papelera'].includes(d.estado) ? d.estado : 'borrador'];
+    const t = [txt(d.titulo, 200), txt(d.resena, 600), txt(d.cuerpo, 2e5), txt(d.cancion, 160), /^\d{4}-\d\d-\d\d$/.test(d.fecha) ? d.fecha : new Date().toISOString().slice(0, 10), /^[0-9a-f]{24}$/.test(d.imagen) || d.imagen === 'sin' ? d.imagen : '', ['publicado', 'papelera'].includes(d.estado) ? d.estado : 'borrador', SECCIONES.includes(d.seccion) ? d.seccion : '', txt(d.frase, 400)];
     if (!t[0]) return mal('Falta el título.');
+    if (t[8] && !t[2].includes(t[8])) return mal('La frase destacada tiene que estar escrita igual dentro del texto.');
     if (d.id) {
-      const x = await q('UPDATE textos SET titulo=?,resena=?,cuerpo=?,cancion=?,fecha=?,imagen=?,estado=? WHERE id=?', ...t, +d.id).run();
+      const x = await q('UPDATE textos SET titulo=?,resena=?,cuerpo=?,cancion=?,fecha=?,imagen=?,estado=?,seccion=?,frase=? WHERE id=?', ...t, +d.id).run();
       return x.meta.changes ? js({ ok: true, id: +d.id }) : mal('Ese texto ya no existe.', 404);
     }
     let g = slug(t[0]); if (await q('SELECT 1 FROM textos WHERE slug=?', g).first()) g += '-' + azar(3);
-    const x = await q('INSERT INTO textos (titulo,resena,cuerpo,cancion,fecha,imagen,estado,slug) VALUES (?,?,?,?,?,?,?,?)', ...t, g).run();
+    const x = await q('INSERT INTO textos (titulo,resena,cuerpo,cancion,fecha,imagen,estado,seccion,frase,slug) VALUES (?,?,?,?,?,?,?,?,?,?)', ...t, g).run();
     return js({ ok: true, id: x.meta.last_row_id });
   }
   if (r === 'resena-estado' && req.method === 'POST') {
@@ -141,7 +144,7 @@ async function rutas(req, env, u) {
   }
   if (r === 'archivo-borrar' && req.method === 'POST') {
     const d = await cuerpo(), id = txt(d?.id, 24); if (!id) return mal('Datos inválidos.');
-    if (await q("SELECT 1 FROM textos WHERE imagen=? OR instr(cuerpo, ?) UNION SELECT 1 FROM ajustes WHERE clave='foto' AND valor=?", id, `[[archivo:${id}]]`, id).first()) return mal('Ese archivo se está usando en la página. Quítalo de ahí primero.', 409);
+    if (await q("SELECT 1 FROM textos WHERE imagen=? OR instr(cuerpo, ?) UNION SELECT 1 FROM ajustes WHERE clave IN ('foto','portada') AND valor=?", id, `[[archivo:${id}]]`, id).first()) return mal('Ese archivo se está usando en la página. Quítalo de ahí primero.', 409);
     await db.batch([q('DELETE FROM partes WHERE archivo=?', id), q('DELETE FROM archivos WHERE id=?', id)]); return js({ ok: true });
   }
   return mal('No existe.', 404);
