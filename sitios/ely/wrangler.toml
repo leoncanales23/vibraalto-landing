@@ -1,0 +1,8 @@
+name = "ely-voz-alta"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ely-voz-alta"
+database_id = "002225fe-164e-4dad-8bd9-a31fe43fc885"

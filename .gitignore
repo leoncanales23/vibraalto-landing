@@ -3,3 +3,5 @@ firebase-debug.log
 *.local
 public/assets/dmf-studio-optimized-59ce574c.glb
 public/assets/dmf-manufacturing-proof.json
+.wrangler/
+node_modules/
