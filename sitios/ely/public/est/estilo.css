@@ -41,7 +41,7 @@ img{display:block;max-width:100%;height:auto}audio{width:100%}
 .sinfoto{background:color-mix(in srgb,var(--tono) 28%,var(--f));padding:3rem 1.75rem}
 .historias>*+*{margin-top:4rem}.historias>.secciones{margin-top:1.25rem}.par{display:grid;gap:4rem}
 .par .carta:nth-child(2n){margin-left:3rem}.par.inv .carta:nth-child(2n){margin-left:0;margin-right:3rem}
-.sobre{margin-top:7rem;display:flex;flex-wrap:wrap;gap:2rem}.sobre img{width:14rem;object-fit:cover}.sobre div{flex:1 1 18rem;max-width:36rem}.sobre p+p{margin-top:1.2em}
+.sobre{margin-top:7rem;display:flex;flex-wrap:wrap;gap:2rem clamp(2rem,6vw,6rem);align-items:end}.sobre img{width:min(100%,33rem)}.sobre div{flex:1 1 16rem;max-width:36rem}.sobre h2{font-size:clamp(2.25rem,6vw,3.5rem)}.sobre h2+p{margin-top:1.25rem}.sobre p+p{margin-top:1.2em}
 .pie{padding:7rem 0 3rem}.pie p+p{margin-top:.75rem}.pie a{display:inline-block;padding:.35rem 0;margin-right:1.25rem}.firma{font:italic 500 1.75rem/1.2 var(--serif)}.firma a{text-decoration:none}
 
 .lectura{background:color-mix(in srgb,var(--tono) 9%,var(--f))}

@@ -1,8 +1,9 @@
 import { FOTOS, SECCIONES } from './fotos.js';
 
 export const B = '/lo-que-no-digo-en-voz-alta';
-const V = '3', DOM = 'https://ely.vibraalto.cl';
+const V = '4', DOM = 'https://ely.vibraalto.cl';
 const INTRO = 'Textos breves para leer sin apuro. Cada uno trae su canción.';
+const AUTORA = '<img src="/est/fotos/autora-640.webp" width="541" height="621" alt="La autora, de espaldas sobre una moto, frente a una carretera al atardecer." loading="lazy" decoding="async">';
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
 const dia = (f) => { const [a, m, d] = f.split('-'); return `<time datetime="${e(f)}">${+d} de ${MES[m - 1]} de ${a}</time>`; };
@@ -47,7 +48,7 @@ const voz = (t) => { const w = t.split(/\s+/), k = w.length > 4 ? Math.ceil(w.le
 const pie = (a, ia) => {
   const enl = (a.enlaces || '').split('\n').map((l) => /^(.*?)\s*(https:\/\/\S+)$/.exec(l.trim())).filter(Boolean).map((m) => `<a href="${e(m[2])}" target="_blank" rel="noopener noreferrer">${e(m[1] || m[2].replace('https://', ''))}</a>`);
   if (/^[^\s@]+@[^\s@]+\.\w+$/.test(a.correo || '')) enl.unshift(`<a href="mailto:${e(a.correo)}">${e(a.correo)}</a>`);
-  return `<footer class="pie"><p class="firma"><a href="${B}">${e(a.titulo)}</a></p>${enl.length ? `<p>${enl.join(' ')}</p>` : ''}<p class="tenue">${ia ? 'Imágenes creadas con inteligencia artificial. ' : ''}<a href="#arriba">Volver al inicio</a> <a href="/admin" rel="nofollow">Entrar</a></p></footer>`;
+  return `<footer class="pie"><p class="firma"><a href="${B}">${e(a.titulo)}</a></p>${enl.length ? `<p>${enl.join(' ')}</p>` : ''}<p class="tenue">${ia ? 'Las fotos de portada y de las historias se crearon con inteligencia artificial. ' : ''}<a href="#arriba">Volver al inicio</a> <a href="/admin" rel="nofollow">Entrar</a></p></footer>`;
 };
 const cinta = (a, sigue = '') => `<header class="cinta" id="arriba"><a href="${B}">${e(a.titulo)}</a>${sigue}</header>`;
 
@@ -75,7 +76,7 @@ export function pagina(a, textos, sec) {
 <section class="historias" id="historias"><h2>${elegida ? e(elegida) : 'Historias'}</h2>
 ${usadas.length > 1 ? `<nav class="secciones" aria-label="Secciones"><a href="${B}#historias"${elegida ? '' : ' aria-current="page"'}>Todas</a>${usadas.map((s) => `<a href="${B}?seccion=${ancla(s)}#historias"${s === elegida ? ' aria-current="page"' : ''}>${e(s)}</a>`).join('')}</nav>` : ''}
 ${textos.length ? galeria(lista) : '<p>Pronto habrá textos aquí.</p>'}</section>
-${a.sobre || a.foto ? `<section class="sobre">${subida(a.foto)}<div>${cuerpo(a.sobre || '')}</div></section>` : ''}</main>${pie(a, !propia || textos.some(edit))}` });
+${a.sobre || a.foto !== 'sin' ? `<section class="sobre">${a.foto === 'sin' ? '' : subida(a.foto, 'La autora') || AUTORA}<div><h2>Quien escribe</h2>${cuerpo(a.sobre || '')}</div></section>` : ''}</main>${pie(a, !propia || textos.some(edit))}` });
 }
 
 export function lectura(a, t, res, arch, todos) {
