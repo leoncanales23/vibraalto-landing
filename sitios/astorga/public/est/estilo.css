@@ -124,6 +124,11 @@ input[type=file]{width:100%;font:inherit;color:var(--plata)}
 .opciones label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
 .miniaturas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .miniaturas img{width:76px;height:76px;object-fit:cover}
+.recibidas{min-height:100svh}
+.recibidas p{margin-top:14px;color:var(--plata)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:32px}
+.fotos img{width:100%}
+.boton:disabled{background:#6c6f76;color:#fff;cursor:progress}
 .nota{font-size:15px;color:var(--plata)}
 #nota-fotos{margin-top:8px}
 .error{color:var(--amarillo);font-weight:600}
