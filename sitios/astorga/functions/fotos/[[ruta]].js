@@ -7,7 +7,7 @@ const POR_HORA = 10;
 
 const SEGURO = { 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
 const json = (dato, status = 200) => Response.json(dato, { status, headers: { ...SEGURO, 'Cache-Control': 'no-store' } });
-const pagina = (cuerpo, status = 200) => new Response(`<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fotos de la consulta | Astorga</title><link rel="icon" href="/est/icono.png"><link rel="stylesheet" href="/est/estilo.css?v=4"><body><main class="banda recibidas">${cuerpo}</main></body></html>`, {
+const pagina = (cuerpo, status = 200) => new Response(`<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fotos de la consulta | Astorga</title><link rel="icon" href="/est/icono.png"><link rel="stylesheet" href="/est/estilo.css?v=5"><body><main class="banda recibidas">${cuerpo}</main></body></html>`, {
   status,
   headers: { ...SEGURO, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
 });
