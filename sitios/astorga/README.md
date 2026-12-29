@@ -1,9 +1,19 @@
 # Astorga, desabolladura y pintura automotriz
 
-Sitio del taller: https://astorga.vibraalto.cl
+Sitio estático para `astorga.vibraalto.cl`. Cloudflare Pages: proyecto `astorga`, raíz `sitios/astorga`, salida `public`. Sin compilación ni dependencias.
 
-Proyecto de Cloudflare Pages `astorga`, con esta carpeta como raíz y `public` como salida. No necesita compilar. Se publica al hacer merge a `main`.
+## Qué se edita
 
-- WhatsApp e Instagram del taller: `CONTACTO`, al inicio de `public/est/sitio.js`. Sin WhatsApp, la página muestra un aviso de vista previa.
-- Los textos, el logo, la foto y el video son del taller. No agregar garantías, años de experiencia, precios ni reseñas sin que el taller los confirme.
-- El formulario solo arma un mensaje de WhatsApp. No guarda datos.
+- `public/est/sitio.js`, arriba: `CONTACTO` (WhatsApp, Instagram, dirección, horario) y `TRABAJOS` (pares antes y después).
+- Mientras `TRABAJOS` está vacío, el comparador muestra un ejemplo rotulado solo en las vistas previas. En `astorga.vibraalto.cl` no aparece.
+- Mientras falta el WhatsApp, aparece el aviso «Vista previa».
+
+## Reglas del contenido
+
+- No publicar garantías, años de experiencia, certificaciones, precios ni opiniones sin confirmación del taller.
+- Solo los cuatro servicios confirmados.
+- Los trabajos deben ser reales, con permiso del cliente y la patente tapada.
+- La portada y las fotos de servicios son de ambiente, creadas con IA; el pie de página lo dice.
+- Las fotos del formulario no se suben: la persona las agrega en el chat de WhatsApp.
+
+Colores: negro `#050505` (elegancia y autoridad), amarillo `#FFD400` (energía y carácter), plata `#C5C7CB` (precisión y calidad), blanco `#FFFFFF`.
