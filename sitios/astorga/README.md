@@ -8,6 +8,8 @@ Sitio estático para `astorga.vibraalto.cl`. Cloudflare Pages: proyecto `astorga
 - Mientras `TRABAJOS` está vacío, el comparador muestra un ejemplo rotulado solo en las vistas previas. En `astorga.vibraalto.cl` no aparece.
 - Mientras falta el WhatsApp, aparece el aviso «Vista previa».
 
+- **Al cambiar cualquier archivo de `est/`, subir el número `?v=` en `index.html` y en `functions/fotos/`.** Los navegadores guardan esos archivos por horas; sin el número nuevo mezclan la página nueva con estilos viejos.
+
 ## Reglas del contenido
 
 - Mensaje central: atención a domicilio. No asegurar que todo trabajo se hace en terreno; si necesita taller, decirlo.
