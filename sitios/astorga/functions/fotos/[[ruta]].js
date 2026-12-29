@@ -1,6 +1,6 @@
-// Fotos que el cliente adjunta a su consulta. Se guardan 30 días en KV (FOTOS)
+// Fotos que el cliente adjunta a su consulta. Se guardan 7 días en KV (FOTOS)
 // y se ven en un enlace con código aleatorio que viaja dentro del mensaje de WhatsApp.
-const DIAS = 30;
+const DIAS = 7;
 const MAX_FOTOS = 6;
 const MAX_FOTO = 1_500_000;
 const POR_HORA = 10;
@@ -50,13 +50,13 @@ export async function onRequestPost({ request, env, params }) {
 
 export async function onRequestGet({ env, params }) {
   const [id, numero, sobra] = params.ruta || [];
-  const vencida = () => pagina('<h1>Estas fotos ya no están disponibles</h1><p>Se borran a los 30 días. Pídelas de nuevo por WhatsApp.</p>', 404);
+  const vencida = () => pagina('<h1>Estas fotos ya no están disponibles</h1><p>Se borran a los 7 días. Pídelas de nuevo por WhatsApp.</p>', 404);
   if (!/^[0-9a-f]{24}$/.test(id || '') || sobra) return vencida();
   const { value, metadata } = await env.FOTOS.getWithMetadata(id, 'arrayBuffer');
   if (!value) return vencida();
   const { pesos } = metadata;
   if (numero === undefined) {
-    return pagina(`<h1>Fotos de la consulta</h1><p>Se borran a los 30 días. Toca una para verla completa.</p><div class="fotos">${pesos.map((_, i) => `<a href="/fotos/${id}/${i + 1}"><img src="/fotos/${id}/${i + 1}" alt="Foto ${i + 1} del vehículo"></a>`).join('')}</div>`);
+    return pagina(`<h1>Fotos de la consulta</h1><p>Se borran a los 7 días. Toca una para verla completa.</p><div class="fotos">${pesos.map((_, i) => `<a href="/fotos/${id}/${i + 1}"><img src="/fotos/${id}/${i + 1}" alt="Foto ${i + 1} del vehículo"></a>`).join('')}</div>`);
   }
   const n = /^[1-6]$/.test(numero) ? Number(numero) : 0;
   if (!n || n > pesos.length) return vencida();

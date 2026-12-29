@@ -29,16 +29,33 @@
     'Maletero': 'M95 399Q150 411 205 399L207 463Q150 479 93 463Z',
     'Parachoques trasero': 'M65 479L92 470Q150 486 208 470L235 479Q232 505 208 510Q150 520 92 510Q68 505 65 479Z',
   };
+  const LUGARES = ['Mi domicilio', 'Mi lugar de trabajo', 'Necesito orientación'];
   const TIPOS = ['Desabolladura', 'Pintura', 'Parachoques', 'Restauración estética', 'No estoy seguro'];
 
   const $ = (id) => document.getElementById(id);
   const marcadas = new Set();
   const enlace = (texto) => `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(texto)}`;
 
-  // Botones de WhatsApp
+  // Datos que la persona ya completó en el formulario, listos para el mensaje.
+  const elegidos = (nombre) => [...document.querySelectorAll(`input[name=${nombre}]:checked`)].map((c) => c.value).join(', ');
+  const valor = (id) => $(id).value.trim();
+  const resumen = () => [
+    ['Lugar del servicio', elegidos('lugar')],
+    ['Comuna', valor('comuna')],
+    ['Dirección o sector', valor('direccion')],
+    ['Vehículo', valor('vehiculo')],
+    ['Reparación', elegidos('tipo')],
+    ['Partes dañadas', [...marcadas].join(', ')],
+    ['Daño', valor('detalle')],
+    ['Mi teléfono', valor('telefono')],
+  ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+  const saludo = (servicio) => `Hola Astorga, ${valor('nombre') ? `soy ${valor('nombre')} y ` : ''}quiero coordinar una visita${servicio ? ` por: ${servicio}` : ''}.`;
+
+  // Botones de WhatsApp: al tocarlos llevan lo que ya esté escrito en el formulario.
   for (const a of document.querySelectorAll('[data-consulta]')) {
-    const servicio = a.dataset.consulta;
-    a.href = enlace(servicio ? `Hola Astorga, quiero consultar por: ${servicio}.` : 'Hola Astorga, quiero cotizar un trabajo para mi vehículo.');
+    const preparar = () => { a.href = enlace([saludo(a.dataset.consulta), ...resumen()].join('\n')); };
+    preparar();
+    a.addEventListener('click', preparar);
     a.target = '_blank';
     a.rel = 'noopener';
   }
@@ -109,13 +126,17 @@
   }
 
   // Formulario: arma el mensaje y abre WhatsApp
-  for (const tipo of TIPOS) {
-    const etiqueta = document.createElement('label');
-    const entrada = document.createElement('input');
-    Object.assign(entrada, { type: 'checkbox', name: 'tipo', value: tipo });
-    etiqueta.append(entrada, tipo);
-    $('tipos').append(etiqueta);
-  }
+  const opciones = (caja, nombre, tipo, valores) => {
+    for (const texto of valores) {
+      const etiqueta = document.createElement('label');
+      const entrada = Object.assign(document.createElement('input'), { type: tipo, name: nombre, value: texto });
+      etiqueta.append(entrada, texto);
+      $(caja).append(etiqueta);
+    }
+  };
+  opciones('lugares', 'lugar', 'radio', LUGARES);
+  opciones('tipos', 'tipo', 'checkbox', TIPOS);
+  document.querySelector('input[name=lugar]').checked = true;
   const MAX_FOTOS = 6;
   const elegidas = () => [...$('fotos').files].slice(0, MAX_FOTOS);
   let miniaturas = [];
@@ -154,18 +175,23 @@
     return `${location.origin}/fotos/${(await r.json()).id}`;
   };
 
+  $('pedido').addEventListener('input', (e) => {
+    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim()) {
+      e.target.setAttribute('aria-invalid', 'false');
+      avisar('');
+    }
+  });
   $('pedido').addEventListener('submit', async (e) => {
     e.preventDefault();
     if ($('enviar').disabled) return;
-    const obligatorios = [$('nombre'), $('vehiculo')];
+    const obligatorios = [$('nombre'), $('comuna'), $('vehiculo')];
     const faltan = obligatorios.filter((c) => !c.value.trim());
     obligatorios.forEach((c) => c.setAttribute('aria-invalid', String(faltan.includes(c))));
-    avisar(faltan.length ? `Falta completar: ${faltan.map((c) => c.labels[0].textContent.toLowerCase()).join(' y ')}.` : '');
+    avisar(faltan.length ? `Falta completar: ${faltan.map((c) => c.labels[0].textContent.toLowerCase()).join(', ')}.` : '');
     if (faltan.length) {
       faltan[0].focus();
       return;
     }
-    const tipos = [...document.querySelectorAll('input[name=tipo]:checked')].map((c) => c.value);
     const fotos = elegidas();
     let enlaceFotos = '';
     if (fotos.length) {
@@ -181,12 +207,8 @@
       $('enviar').textContent = texto;
     }
     const lineas = [
-      `Hola Astorga, soy ${$('nombre').value.trim()} y quiero cotizar una reparación.`,
-      `Vehículo: ${$('vehiculo').value.trim()}`,
-      tipos.length && `Reparación: ${tipos.join(', ')}`,
-      marcadas.size && `Partes dañadas: ${[...marcadas].join(', ')}`,
-      $('detalle').value.trim() && `Daño: ${$('detalle').value.trim()}`,
-      $('telefono').value.trim() && `Mi número: ${$('telefono').value.trim()}`,
+      saludo(),
+      ...resumen(),
       fotos.length && (enlaceFotos ? `Fotos (${fotos.length}): ${enlaceFotos}` : 'Te envío las fotos por aquí.'),
     ].filter(Boolean);
     const url = enlace(lineas.join('\n'));
@@ -194,6 +216,17 @@
     const ventana = fotos.length ? null : window.open(url, '_blank');
     if (ventana) ventana.opener = null; else location.href = url;
   });
+
+  // En pantallas chicas el botón flotante se guarda mientras se ve otro botón igual, para no taparlo.
+  if ('IntersectionObserver' in window) {
+    const visibles = new Set();
+    const vigia = new IntersectionObserver((cambios) => {
+      for (const c of cambios) visibles[c.isIntersecting ? 'add' : 'delete'](c.target);
+      document.querySelector('.flotante').classList.toggle('guardado', visibles.size > 0);
+    });
+    vigia.observe(document.querySelector('.dicho'));
+    vigia.observe($('pedido'));
+  }
 
   // El video parte solo al verse, salvo que la persona prefiera menos movimiento.
   const video = $('video');
