@@ -80,7 +80,7 @@ function editor(t) {
     h('p', { className: 'tenue' }, 'Deja una línea en blanco entre párrafos. *Así* queda en cursiva y **así** en negrita.'),
     h('button', { type: 'button', className: 'sec', onclick: () => elegir(TODO, (a) => { const p = c.selectionEnd ?? c.value.length; c.value = `${c.value.slice(0, p).trimEnd()}\n\n[[archivo:${a.id}]]\n\n${c.value.slice(p).trimStart()}`.trim(); sucio = true; }) }, 'Agregar foto, audio o PDF en el texto'),
     h('div', { className: 'dos' }, campo('Canción que acompaña', caja('cancion', t.cancion, { maxLength: 160, placeholder: 'Canción — Artista' })), campo('Fecha', caja('fecha', t.fecha, { type: 'date', required: true }))),
-    campo('Frase destacada (opcional). Cópiala tal como está en el texto', area('frase', t.frase, 2, { maxLength: 400 })), campo('Sección', secc),
+    campo('Frase destacada (sale sobre la foto y dentro del texto). Cópiala tal como está escrita', area('frase', t.frase, 2, { maxLength: 400 })), campo('Sección', secc),
     h('div', {}, 'Foto principal', selFoto(img, (n) => { img = n; }, D.editoriales.includes(t.slug) && t.slug)),
     h('div', { className: 'barra' }, h('button', { value: 'publicado' }, t.estado === 'publicado' ? 'Guardar cambios' : 'Publicar'), h('button', { className: 'sec', value: 'borrador' }, t.estado === 'publicado' ? 'Ocultar de la página' : 'Guardar borrador'),
       t.id && t.estado !== 'papelera' && h('button', { className: 'sec', value: 'papelera' }, 'Mover a la papelera'), h('button', { type: 'button', className: 'sec', onclick: () => ir('textos') }, 'Volver')));

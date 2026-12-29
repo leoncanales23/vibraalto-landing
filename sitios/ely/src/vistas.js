@@ -1,7 +1,7 @@
 import { FOTOS, SECCIONES } from './fotos.js';
 
 export const B = '/lo-que-no-digo-en-voz-alta';
-const V = '5', DOM = 'https://ely.vibraalto.cl';
+const V = '6', DOM = 'https://ely.vibraalto.cl';
 const INTRO = 'Textos breves para leer sin apuro. Cada uno trae su canción.';
 // Cierre de la portada: foto de la autora con el paisaje ampliado. La frase es suya y solo sale si sigue escrita en ese texto.
 const C = '/est/fotos/cierre', FIN = { slug: 'mi-pijama-y-yo', frase: 'y si el destino tiene memoria,\nme debe un final bonito' };
@@ -52,11 +52,13 @@ const voz = (t) => { const w = t.split(/\s+/), k = w.length > 4 ? Math.ceil(w.le
 const pie = (a, ia, fin) => {
   const enl = (a.enlaces || '').split('\n').map((l) => /^(.*?)\s*(https:\/\/\S+)$/.exec(l.trim())).filter(Boolean).map((m) => `<a href="${e(m[2])}" target="_blank" rel="noopener noreferrer">${e(m[1] || m[2].replace('https://', ''))}</a>`);
   if (/^[^\s@]+@[^\s@]+\.\w+$/.test(a.correo || '')) enl.unshift(`<a href="mailto:${e(a.correo)}">${e(a.correo)}</a>`);
-  return `<footer class="pie"><p class="firma"><a href="${B}">${e(a.titulo)}</a></p>${enl.length ? `<p>${enl.join(' ')}</p>` : ''}<p class="tenue">${ia ? `Las fotos de portada y de las historias${fin ? ', y parte de este paisaje,' : ''} se crearon con inteligencia artificial. ` : ''}<a href="#arriba">Volver al inicio</a> <a href="/admin" rel="nofollow">Entrar</a></p></footer>`;
+  return `<footer class="pie"><p class="firma"><a href="${B}">${e(a.titulo)}</a></p>${enl.length ? `<p>${enl.join(' ')}</p>` : ''}<p class="tenue">${ia ? `Las fotos de portada y de las historias${fin ? ', y parte de este paisaje,' : ''} son creación de <a class="lab" href="https://vibraalto.cl" target="_blank" rel="noopener noreferrer">Lab VibraAlto.cl</a> con inteligencia artificial.<br>` : ''}<a href="#arriba">Volver al inicio</a> <a href="/admin" rel="nofollow">Entrar</a></p></footer>`;
 };
 const cinta = (a, sigue = '') => `<header class="cinta" id="arriba"><a href="${B}">${e(a.titulo)}</a>${sigue}</header>`;
 
-const tarjeta = (t, c, sizes) => `<article class="carta ${c} ${tono(t)}${forma(t) === 't' ? ' sinfoto' : ''}">${forma(t) === 't' ? '' : `<div class="marco">${foto(t, sizes, false, '')}</div>`}<div class="dice"><h3><a href="${B}/${t.slug}">${e(t.titulo)}</a></h3>${t.resena ? `<p>${e(t.resena)}</p>` : ''}${meta(t)}</div></article>`;
+// La frase destacada de cada historia, textual, sobre su foto.
+const cita = (t) => t.frase ? `<p class="cita${t.frase.length > 100 ? ' larga' : ''}"><q>${e(t.frase)}</q></p>` : '';
+const tarjeta = (t, c, sizes) => `<article class="carta ${c} ${tono(t)}${forma(t) === 't' ? ' sinfoto' : ''}">${forma(t) === 't' ? '' : `<div class="marco">${foto(t, sizes, false, '')}${cita(t)}</div>`}<div class="dice"><h3><a href="${B}/${t.slug}">${e(t.titulo)}</a></h3>${t.resena ? `<p>${e(t.resena)}</p>` : ''}${meta(t)}</div></article>`;
 // Compone la galería: las panorámicas van a todo el ancho, las demás de a dos; la que queda sola pone su texto al lado.
 export function galeria(l) {
   const h = []; let par = 0;
@@ -76,7 +78,7 @@ export function pagina(a, textos, sec) {
   const hero = propia ? `<img src="/a/${a.portada}" alt="" fetchpriority="high">` : `<picture><source media="(max-width:47.99rem)" srcset="${P}-m-480.webp 480w, ${P}-m-864.webp 864w" sizes="100vw" width="864" height="1536"><img src="${P}-1536.webp" srcset="${P}-1024.webp 1024w, ${P}-1536.webp 1536w" sizes="100vw" width="1536" height="864" alt="Una mujer, de espaldas, escribe en un cuaderno junto a la ventana al caer la tarde." fetchpriority="high"></picture>`;
   return base({ titulo: elegida ? `${elegida} | ${a.titulo}` : a.titulo, desc: `${a.lema}. ${a.intro ?? INTRO}`, url: B, og: '/est/fotos/og-portada.jpg', clase: 'inicio', dentro: `<a class="salta" href="#historias">Ir a las historias</a>
 <header class="portada" id="arriba">${hero}<div><h1>${voz(a.titulo)}</h1><p class="lema">${e(a.lema)}</p>${(a.intro ?? INTRO) ? `<p class="intro">${e(a.intro ?? INTRO)}</p>` : ''}</div></header>
-<main>${d && !elegida ? `<section class="destacada ${tono(d)}">${foto(d, '100vw')}<div><h2><a href="${B}/${d.slug}">${e(d.titulo)}</a></h2><div class="abre">${cuerpo(uno.replace(/\[\[.*?\]\]/g, ''))}${meta(d)}<a class="leer" href="${B}/${d.slug}" aria-label="Leer historia: ${e(d.titulo)}">Leer historia</a></div></div></section>` : ''}
+<main>${d && !elegida ? `<section class="destacada ${tono(d)}">${forma(d) === 't' ? '' : `<div class="marco">${foto(d, '100vw')}${cita(d)}</div>`}<div class="dentro"><h2><a href="${B}/${d.slug}">${e(d.titulo)}</a></h2><div class="abre">${cuerpo(uno.replace(/\[\[.*?\]\]/g, ''))}${meta(d)}<a class="leer" href="${B}/${d.slug}" aria-label="Leer historia: ${e(d.titulo)}">Leer historia</a></div></div></section>` : ''}
 <section class="historias" id="historias"><h2>${elegida ? e(elegida) : 'Historias'}</h2>
 ${usadas.length > 1 ? `<nav class="secciones" aria-label="Secciones"><a href="${B}#historias"${elegida ? '' : ' aria-current="page"'}>Todas</a>${usadas.map((s) => `<a href="${B}?seccion=${ancla(s)}#historias"${s === elegida ? ' aria-current="page"' : ''}>${e(s)}</a>`).join('')}</nav>` : ''}
 ${textos.length ? galeria(lista) : '<p>Pronto habrá textos aquí.</p>'}</section>
