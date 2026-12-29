@@ -116,25 +116,70 @@
     etiqueta.append(entrada, tipo);
     $('tipos').append(etiqueta);
   }
+  const MAX_FOTOS = 6;
+  const elegidas = () => [...$('fotos').files].slice(0, MAX_FOTOS);
   let miniaturas = [];
   $('fotos').addEventListener('change', () => {
     miniaturas.forEach((u) => URL.revokeObjectURL(u));
-    miniaturas = [...$('fotos').files].map((f) => URL.createObjectURL(f));
-    $('miniaturas').replaceChildren(...miniaturas.slice(0, 8).map((u) => Object.assign(document.createElement('img'), { src: u, alt: '' })));
+    miniaturas = elegidas().map((f) => URL.createObjectURL(f));
+    $('miniaturas').replaceChildren(...miniaturas.map((u) => Object.assign(document.createElement('img'), { src: u, alt: '' })));
+    avisar($('fotos').files.length > MAX_FOTOS ? `Se enviarán las primeras ${MAX_FOTOS} fotos.` : '');
   });
-  $('pedido').addEventListener('submit', (e) => {
+  const avisar = (texto) => { $('error').textContent = texto; $('error').hidden = !texto; };
+
+  // Achica la foto antes de subirla. Al redibujarla también se pierde la ubicación que guarda el celular.
+  const achicar = async (archivo) => {
+    const url = URL.createObjectURL(archivo);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const escala = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const lienzo = document.createElement('canvas');
+      lienzo.width = Math.round(img.naturalWidth * escala);
+      lienzo.height = Math.round(img.naturalHeight * escala);
+      lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
+      const foto = await new Promise((r) => lienzo.toBlob(r, 'image/jpeg', 0.8));
+      if (!foto) throw new Error('No se pudo leer la foto');
+      return foto;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  const subir = async (archivos) => {
+    const datos = new FormData();
+    for (const a of archivos) datos.append('foto', await achicar(a), 'foto.jpg');
+    const r = await fetch('/fotos', { method: 'POST', body: datos, signal: AbortSignal.timeout?.(60000) });
+    if (!r.ok) throw new Error(`Error ${r.status}`);
+    return `${location.origin}/fotos/${(await r.json()).id}`;
+  };
+
+  $('pedido').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('enviar').disabled) return;
     const obligatorios = [$('nombre'), $('vehiculo')];
     const faltan = obligatorios.filter((c) => !c.value.trim());
     obligatorios.forEach((c) => c.setAttribute('aria-invalid', String(faltan.includes(c))));
-    $('error').hidden = !faltan.length;
+    avisar(faltan.length ? `Falta completar: ${faltan.map((c) => c.labels[0].textContent.toLowerCase()).join(' y ')}.` : '');
     if (faltan.length) {
-      $('error').textContent = `Falta completar: ${faltan.map((c) => c.labels[0].textContent.toLowerCase()).join(' y ')}.`;
       faltan[0].focus();
       return;
     }
     const tipos = [...document.querySelectorAll('input[name=tipo]:checked')].map((c) => c.value);
-    const fotos = $('fotos').files.length;
+    const fotos = elegidas();
+    let enlaceFotos = '';
+    if (fotos.length) {
+      const texto = $('enviar').textContent;
+      $('enviar').disabled = true;
+      $('enviar').textContent = 'Subiendo fotos…';
+      try {
+        enlaceFotos = await subir(fotos);
+      } catch {
+        avisar('No pudimos subir las fotos. Adjúntalas tú en el chat de WhatsApp.');
+      }
+      $('enviar').disabled = false;
+      $('enviar').textContent = texto;
+    }
     const lineas = [
       `Hola Astorga, soy ${$('nombre').value.trim()} y quiero cotizar una reparación.`,
       `Vehículo: ${$('vehiculo').value.trim()}`,
@@ -142,10 +187,11 @@
       marcadas.size && `Partes dañadas: ${[...marcadas].join(', ')}`,
       $('detalle').value.trim() && `Daño: ${$('detalle').value.trim()}`,
       $('telefono').value.trim() && `Mi número: ${$('telefono').value.trim()}`,
-      fotos && (fotos === 1 ? 'Te envío 1 foto por aquí.' : `Te envío ${fotos} fotos por aquí.`),
+      fotos.length && (enlaceFotos ? `Fotos (${fotos.length}): ${enlaceFotos}` : 'Te envío las fotos por aquí.'),
     ].filter(Boolean);
     const url = enlace(lineas.join('\n'));
-    const ventana = window.open(url, '_blank');
+    // Después de subir fotos el navegador bloquearía una pestaña nueva, así que se abre en la misma.
+    const ventana = fotos.length ? null : window.open(url, '_blank');
     if (ventana) ventana.opener = null; else location.href = url;
   });
 
