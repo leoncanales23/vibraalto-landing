@@ -32,14 +32,16 @@ a{color:inherit}
 .consulta:hover{color:var(--amarillo)}
 
 .portada{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-.fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 60%;z-index:-1}
+.fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%;z-index:-1}
+/* Sombra solo detrás del titular, para que se lea sobre la foto en cualquier ancho. */
+.fondo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050505d9 18%,#05050500 46%)}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px max(5vw,20px)}
 .barra .logo{width:clamp(120px,11vw,164px);mix-blend-mode:lighten}
 nav{display:flex;gap:clamp(16px,2.4vw,36px);background:#050505;padding:4px 24px}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 nav a:hover{color:var(--amarillo)}
 .dicho{margin-block:auto;padding:12px 0 60px max(5vw,20px);max-width:calc(5vw + 38vw)}
-.dicho p:not(.botones){margin-top:22px;font-size:20px;max-width:31vw;text-shadow:0 1px 12px #000}
+.dicho p:not(.botones){margin-top:22px;font-size:20px;max-width:28vw;text-shadow:0 1px 12px #000}
 
 .tarjetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px}
 .tarjetas article{display:flex;flex-direction:column;background:var(--carbon);overflow:hidden}
@@ -174,7 +176,8 @@ dialog img{max-width:96vw;max-height:84vh}
   .barra .logo{width:148px}
   nav{display:none}
   .fondo{order:1;display:block}
-  .fondo img{position:static;height:auto;aspect-ratio:1/.72;max-height:52svh;object-position:60% 14%}
+  .fondo::after{content:none}
+  .fondo img{position:static;height:auto;aspect-ratio:1/.72;max-height:52svh;object-position:60% 60%}
   .dicho{order:2;max-width:none;margin:0;padding:24px 20px 32px}
   .dicho p:not(.botones){font-size:18px;margin-top:16px;max-width:34em}
   .botones{margin-top:24px}
