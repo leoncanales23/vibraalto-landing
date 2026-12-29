@@ -52,7 +52,7 @@ const voz = (t) => { const w = t.split(/\s+/), k = w.length > 4 ? Math.ceil(w.le
 const pie = (a, ia, fin) => {
   const enl = (a.enlaces || '').split('\n').map((l) => /^(.*?)\s*(https:\/\/\S+)$/.exec(l.trim())).filter(Boolean).map((m) => `<a href="${e(m[2])}" target="_blank" rel="noopener noreferrer">${e(m[1] || m[2].replace('https://', ''))}</a>`);
   if (/^[^\s@]+@[^\s@]+\.\w+$/.test(a.correo || '')) enl.unshift(`<a href="mailto:${e(a.correo)}">${e(a.correo)}</a>`);
-  return `<footer class="pie"><p class="firma"><a href="${B}">${e(a.titulo)}</a></p>${enl.length ? `<p>${enl.join(' ')}</p>` : ''}<p class="tenue">${ia ? `Las fotos de portada y de las historias${fin ? ', y parte de este paisaje,' : ''} son creación de <a class="lab" href="https://vibraalto.cl" target="_blank" rel="noopener noreferrer">Lab VibraAlto.cl</a> con inteligencia artificial.<br>` : ''}<a href="#arriba">Volver al inicio</a> <a href="/admin" rel="nofollow">Entrar</a></p></footer>`;
+  return `<footer class="pie"><p class="firma"><a href="${B}">${e(a.titulo)}</a></p>${enl.length ? `<p>${enl.join(' ')}</p>` : ''}<p class="tenue">${ia ? `Las fotos de portada y de las historias${fin ? ', y parte de este paisaje,' : ''} son creación de <a class="lab" href="https://vibraalto.cl/tiendas" target="_blank" rel="noopener noreferrer">Lab VibraAlto.cl</a> con inteligencia artificial.<br>` : ''}<a href="#arriba">Volver al inicio</a> <a href="/admin" rel="nofollow">Entrar</a></p></footer>`;
 };
 const cinta = (a, sigue = '') => `<header class="cinta" id="arriba"><a href="${B}">${e(a.titulo)}</a>${sigue}</header>`;
 
