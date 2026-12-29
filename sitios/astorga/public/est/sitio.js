@@ -1,8 +1,8 @@
 {
   // Datos del taller. Lo que quede vacío no se muestra.
   const CONTACTO = {
-    whatsapp: '', // solo números, con 56 adelante
-    instagram: '', // enlace completo
+    whatsapp: '56950825788', // solo números, con 56 adelante
+    instagram: 'https://www.instagram.com/taller.astorga/', // enlace completo
     direccion: '',
     horario: '',
   };
